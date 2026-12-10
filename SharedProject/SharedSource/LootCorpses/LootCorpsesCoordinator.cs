@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using ImprovedBots.AwayTeam;
 using ImprovedBots.Core.LootCorpses;
 using ImprovedBots.Loadout;
 using ImprovedBots.Scheduling;
@@ -220,6 +221,11 @@ public static class LootCorpsesCoordinator
             startMessage,
             identifier: "improvedbots.lootcorpses.starting".ToIdentifier(),
             minDurationBetweenSimilar: 5f);
+
+        if (AwayTeamCoordinator.IsMember(bot))
+        {
+            AwayTeamCoordinator.RemoveMember(bot, restoreOrders: true, speak: false);
+        }
 
         var objective = new LootCorpsesObjective(bot, issuer, homeSub, hai.ObjectiveManager);
         lock (StateLock)

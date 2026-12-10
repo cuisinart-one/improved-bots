@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ImprovedBots.AwayTeam;
 using ImprovedBots.Core.Loadout;
 using ImprovedBots.LootCorpses;
 using Barotrauma;
@@ -48,7 +49,11 @@ public sealed class LoadoutObjective : AIObjective
         AbandonIfDisallowed = false;
     }
 
-    public void SetTask(LoadoutTaskPlan? task, Item? targetItem, bool isGearUp)
+    public void SetTask(
+        LoadoutTaskPlan? task,
+        Item? targetItem,
+        bool isGearUp,
+        IReadOnlyList<(string PrefabId, int Count)>? plannedItems = null)
     {
         bool sameTask = _activeTask != null &&
                         task != null &&
@@ -76,7 +81,7 @@ public sealed class LoadoutObjective : AIObjective
         {
             _announcedGearUp = true;
             character.Speak(
-                Localization.Get("improvedbots.loadout.chat.gearup", "Gearing up!"),
+                LoadoutCoordinator.FormatGearUpMessage(plannedItems),
                 identifier: "improvedbots.loadout.gearup".ToIdentifier(),
                 minDurationBetweenSimilar: 5f);
         }
@@ -110,7 +115,7 @@ public sealed class LoadoutObjective : AIObjective
 
         if (LoadoutHelpers.ShouldSkipBot(character, IsGearUp, out var allowedSubs))
         {
-            if (character.Submarine == null || !allowedSubs.Contains(character.Submarine))
+            if (character.Submarine == null || (allowedSubs.Count > 0 && !allowedSubs.Contains(character.Submarine)))
             {
                 ClearTask();
                 IsGearUp = false;
@@ -121,6 +126,11 @@ public sealed class LoadoutObjective : AIObjective
         if (!IsGearUp && LootCorpsesCoordinator.IsBotLooting(character))
         {
             return 0f;
+        }
+
+        if (AwayTeamCoordinator.IsMember(character))
+        {
+            return AIObjectiveManager.HighestOrderPriority + 1f; // 71: outranks away-team Follow/Wait while aboard an allowed sub
         }
 
         return IsGearUp
@@ -181,7 +191,10 @@ public sealed class LoadoutObjective : AIObjective
         float dist = Vector2.Distance(character.WorldPosition, rootOwner.WorldPosition);
         if (dist <= AIObjectiveGetItem.MaxReach && character.CurrentHull == targetHull)
         {
-            ExecuteTransfer(_activeTask, _targetItem, allowedSubs);
+            if (!ExecuteTransfer(_activeTask, _targetItem, allowedSubs))
+            {
+                LoadoutCoordinator.RecordTaskFailure(character.ID, _activeTask.PrefabId, backoff: true);
+            }
             ClearTask();
             LoadoutCoordinator.EvaluateBot(character, IsGearUp);
             return;
@@ -209,7 +222,10 @@ public sealed class LoadoutObjective : AIObjective
                 Entity currentOwner = _targetItem.GetRootInventoryOwner() ?? _targetItem;
                 if (Vector2.Distance(character.WorldPosition, currentOwner.WorldPosition) <= AIObjectiveGetItem.MaxReach)
                 {
-                    ExecuteTransfer(_activeTask, _targetItem, allowedSubs);
+                    if (!ExecuteTransfer(_activeTask, _targetItem, allowedSubs))
+                    {
+                        LoadoutCoordinator.RecordTaskFailure(character.ID, _activeTask.PrefabId, backoff: true);
+                    }
                 }
                 else
                 {
@@ -256,11 +272,11 @@ public sealed class LoadoutObjective : AIObjective
         LoadoutCoordinator.EvaluateBot(character, IsGearUp);
     }
 
-    private void ExecuteTransfer(LoadoutTaskPlan task, Item targetItem, HashSet<Submarine> allowedSubs)
+    private bool ExecuteTransfer(LoadoutTaskPlan task, Item targetItem, HashSet<Submarine> allowedSubs)
     {
         if (targetItem.Removed || !LoadoutHelpers.IsAllowedSource(targetItem, character, allowedSubs))
         {
-            return;
+            return false;
         }
 
         ItemContainer? sourceContainer = targetItem.Container?.GetComponent<ItemContainer>();
@@ -306,7 +322,7 @@ public sealed class LoadoutObjective : AIObjective
             {
                 TryStoreGeneralItem(swapOutItem, desiredIds);
             }
-            return;
+            return false;
         }
 
         if (acquired && swapOutItem != null && !swapOutItem.Removed)
@@ -323,6 +339,8 @@ public sealed class LoadoutObjective : AIObjective
                 swapOutItem.Drop(character, createNetworkEvent: true);
             }
         }
+
+        return acquired;
     }
 
     private bool TryEquipWearableOwned(Item item, LoadoutSlot slot)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using ImprovedBots.AutoBuild;
+using ImprovedBots.AwayTeam;
 using ImprovedBots.Core.Loadout;
 using ImprovedBots.LootCorpses;
 using ImprovedBots.Scheduling;
@@ -98,6 +99,7 @@ public static class LoadoutCoordinator
         if (bot.AIController is not HumanAIController hai) { return; }
 
         Backoff.ClearBot(bot.ID);
+        ItemIndex.Rebuild();
         var objective = EnsureObjective(bot, hai, isGearUp: true);
         objective.IsGearUp = true;
         EvaluateBot(bot, isGearUp: true);
@@ -117,7 +119,7 @@ public static class LoadoutCoordinator
 
         if (LoadoutHelpers.ShouldSkipBot(bot, effectiveGearUp, out var allowedSubs))
         {
-            if (existingObj != null && (bot.Submarine == null || !allowedSubs.Contains(bot.Submarine)))
+            if (existingObj != null && (bot.Submarine == null || (allowedSubs.Count > 0 && !allowedSubs.Contains(bot.Submarine))))
             {
                 existingObj.ClearTask();
                 existingObj.IsGearUp = false;
@@ -151,7 +153,7 @@ public static class LoadoutCoordinator
             effective,
             ownedSnapshots,
             prefabId => GatherCandidates(bot, prefabId, allowedSubs, now),
-            prefabId => !effectiveGearUp && Backoff.IsInBackoff(bot.ID, prefabId, now));
+            prefabId => Backoff.IsInBackoff(bot.ID, prefabId, now));
 
         lock (DesiredCacheLock)
         {
@@ -171,7 +173,7 @@ public static class LoadoutCoordinator
                  Reservations.TryReserve(targetItem.ID, bot.ID, now)))
             {
                 var obj = EnsureObjective(bot, hai, effectiveGearUp);
-                obj.SetTask(plan.NextTask, targetItem, effectiveGearUp);
+                obj.SetTask(plan.NextTask, targetItem, effectiveGearUp, plan.PlannedItems);
                 if (effectiveGearUp || existingObj == null)
                 {
                     hai.ObjectiveManager.SortObjectives();
@@ -453,19 +455,36 @@ public static class LoadoutCoordinator
         return Entity.FindEntityByID(plan.TargetSourceItemId) as Item;
     }
 
-    private static void SendMissingChatSummary(Character bot, List<(string PrefabId, int MissingCount)> missing)
+    internal static string FormatGearUpMessage(IReadOnlyList<(string PrefabId, int Count)>? plannedItems)
     {
-        var parts = new List<string>(missing.Count);
-        for (int i = 0; i < missing.Count; i++)
+        if (plannedItems == null || plannedItems.Count == 0)
         {
-            var (prefabId, count) = missing[i];
+            return Localization.Get("improvedbots.loadout.chat.gearup", "Gearing up!");
+        }
+
+        string joined = FormatItemList(plannedItems);
+        string formatted = Localization.GetFormatted("improvedbots.loadout.chat.gearupitems", ("[items]", joined)).Value;
+        return string.IsNullOrWhiteSpace(formatted) ? $"Gearing up: {joined}" : formatted;
+    }
+
+    private static string FormatItemList(IReadOnlyList<(string PrefabId, int Count)> items)
+    {
+        var parts = new List<string>(items.Count);
+        for (int i = 0; i < items.Count; i++)
+        {
+            var (prefabId, count) = items[i];
             string displayName = ItemPrefab.Prefabs.TryGet(prefabId.ToIdentifier(), out var prefab)
                 ? prefab.Name.Value
                 : prefabId;
             parts.Add(count > 1 ? $"{displayName} x{count}" : displayName);
         }
 
-        string joined = string.Join(", ", parts);
+        return string.Join(", ", parts);
+    }
+
+    private static void SendMissingChatSummary(Character bot, List<(string PrefabId, int MissingCount)> missing)
+    {
+        string joined = FormatItemList(missing);
         string message = Localization.GetFormatted("improvedbots.loadout.chat.missing", ("[items]", joined)).Value;
         if (string.IsNullOrWhiteSpace(message))
         {

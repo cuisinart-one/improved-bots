@@ -40,6 +40,7 @@
   <improvedbots.loadout.chat.missing>Не удалось найти: [items]</improvedbots.loadout.chat.missing>
   <improvedbots.loadout.chat.upgrade>Меняю на более качественный предмет: [itemname].</improvedbots.loadout.chat.upgrade>
   <improvedbots.loadout.chat.gearup>Собираю снаряжение!</improvedbots.loadout.chat.gearup>
+  <improvedbots.loadout.chat.gearupitems>Собираю снаряжение: [items]</improvedbots.loadout.chat.gearupitems>
   <improvedbots.loadout.tooltip.loadouts>Наборы: [loadouts]</improvedbots.loadout.tooltip.loadouts>
   <improvedbots.loadout.tooltip.willpickup>Подберёт:</improvedbots.loadout.tooltip.willpickup>
   <improvedbots.loadout.tooltip.complete>Все предметы снаряжения уже при себе.</improvedbots.loadout.tooltip.complete>
@@ -122,4 +123,26 @@
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>Если включено, пустые ящики с боеприпасами турелей автоматически помечаются для разборки, чтобы боты с приказом уборки/разборки разобрали их.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Автоматически разбирать пустые грузовые ящики</improvedbots.autodeconstruct.settings.deliverycrates>
   <improvedbots.autodeconstruct.settings.deliverycrates.tooltip>Если включено, магазинные ящики доставки (даже если в них ещё есть предметы) и пустые ящики доставки автоматически помечаются для разборки, чтобы боты с приказом уборки/разборки разобрали их.</improvedbots.autodeconstruct.settings.deliverycrates.tooltip>
+  <improvedbots.command.awayteam>Выездная группа</improvedbots.command.awayteam>
+  <improvedbots.command.awayteam.description>Назначить члена экипажа в выездную группу. Участники следуют за тем членом группы, которым вы управляете, а в остальное время удерживают позицию.</improvedbots.command.awayteam.description>
+  <improvedbots.command.awayteam.status.description>Сейчас в выездной группе ([role]). Откройте, чтобы сменить роль, убрать или распустить группу.</improvedbots.command.awayteam.status.description>
+  <improvedbots.command.awayteam.security>Охрана</improvedbots.command.awayteam.security>
+  <improvedbots.command.awayteam.security.description>Назначить в выездную группу в роли Охраны. Активно атакует врагов в радиусе [range] м от лидера или удерживаемой позиции.</improvedbots.command.awayteam.security.description>
+  <improvedbots.command.awayteam.security.active.description>Сейчас назначен Охраной выездной группы. Нажмите, чтобы убрать из группы.</improvedbots.command.awayteam.security.active.description>
+  <improvedbots.command.awayteam.support>Поддержка</improvedbots.command.awayteam.support>
+  <improvedbots.command.awayteam.support.description>Назначить в выездную группу в роли Поддержки. Следует или удерживает позицию и отстреливается при угрозе.</improvedbots.command.awayteam.support.description>
+  <improvedbots.command.awayteam.support.active.description>Сейчас назначен Поддержкой выездной группы. Нажмите, чтобы убрать из группы.</improvedbots.command.awayteam.support.active.description>
+  <improvedbots.command.awayteam.disband>Распустить выездную группу</improvedbots.command.awayteam.disband>
+  <improvedbots.command.awayteam.disband.description>Убрать всех членов экипажа ([count]) из выездной группы и вернуть их прежние приказы.</improvedbots.command.awayteam.disband.description>
+  <improvedbots.awayteam.badge.tooltip>Выездная группа: [role]</improvedbots.awayteam.badge.tooltip>
+  <improvedbots.awayteam.settings.attackrange>Дальность атаки охраны выездной группы</improvedbots.awayteam.settings.attackrange>
+  <improvedbots.awayteam.settings.attackrange.tooltip>Максимальное расстояние (в метрах) от лидера или удерживаемой позиции, на котором охрана выездной группы будет преследовать врагов.</improvedbots.awayteam.settings.attackrange.tooltip>
+  <improvedbots.awayteam.settings.followdistance>Дистанция следования выездной группы</improvedbots.awayteam.settings.followdistance>
+  <improvedbots.awayteam.settings.followdistance.tooltip>Максимальная дистанция (в метрах), на которой члены выездной группы держатся позади лидера при следовании.</improvedbots.awayteam.settings.followdistance.tooltip>
+  <improvedbots.awayteam.chat.joinedsecurity>Вступаю в выездную группу в роли охраны.</improvedbots.awayteam.chat.joinedsecurity>
+  <improvedbots.awayteam.chat.joinedsupport>Вступаю в выездную группу.</improvedbots.awayteam.chat.joinedsupport>
+  <improvedbots.awayteam.chat.switchedsecurity>Перехожу в охрану выездной группы.</improvedbots.awayteam.chat.switchedsecurity>
+  <improvedbots.awayteam.chat.switchedsupport>Перехожу в поддержку выездной группы.</improvedbots.awayteam.chat.switchedsupport>
+  <improvedbots.awayteam.chat.left>Покидаю выездную группу.</improvedbots.awayteam.chat.left>
+  <improvedbots.awayteam.chat.disbanded>Выездная группа распущена.</improvedbots.awayteam.chat.disbanded>
 </infotexts>

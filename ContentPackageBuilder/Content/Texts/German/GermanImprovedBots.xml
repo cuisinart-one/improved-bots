@@ -40,6 +40,7 @@
   <improvedbots.loadout.chat.missing>Nicht gefunden: [items]</improvedbots.loadout.chat.missing>
   <improvedbots.loadout.chat.upgrade>Wechsle zu besserem Gegenstand: [itemname].</improvedbots.loadout.chat.upgrade>
   <improvedbots.loadout.chat.gearup>Rüste mich aus!</improvedbots.loadout.chat.gearup>
+  <improvedbots.loadout.chat.gearupitems>Rüste aus: [items]</improvedbots.loadout.chat.gearupitems>
   <improvedbots.loadout.tooltip.loadouts>Ausrüstungen: [loadouts]</improvedbots.loadout.tooltip.loadouts>
   <improvedbots.loadout.tooltip.willpickup>Wird einsammeln:</improvedbots.loadout.tooltip.willpickup>
   <improvedbots.loadout.tooltip.complete>Alle Ausrüstungsgegenstände bereits dabei.</improvedbots.loadout.tooltip.complete>
@@ -122,4 +123,26 @@
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>Wenn aktiviert, werden leere Geschütz-Munitionskisten automatisch zum Zerlegen markiert, sodass Bots mit dem Aufräum-/Zerlegen-Befehl sie zerlegen.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Leere Lieferkisten automatisch zerlegen</improvedbots.autodeconstruct.settings.deliverycrates>
   <improvedbots.autodeconstruct.settings.deliverycrates.tooltip>Wenn aktiviert, werden Laden-Lieferkisten (auch wenn sie noch Gegenstände enthalten) und leere Lieferkisten automatisch zum Zerlegen markiert, sodass Bots mit dem Aufräum-/Zerlegen-Befehl sie zerlegen.</improvedbots.autodeconstruct.settings.deliverycrates.tooltip>
+  <improvedbots.command.awayteam>Außenteam</improvedbots.command.awayteam>
+  <improvedbots.command.awayteam.description>Weist dieses Besatzungsmitglied dem Außenteam zu. Mitglieder folgen dem Außenteam-Mitglied, das du steuerst, und halten andernfalls ihre Position.</improvedbots.command.awayteam.description>
+  <improvedbots.command.awayteam.status.description>Derzeit im Außenteam ([role]). Öffnen, um Rolle zu wechseln, zu entfernen oder aufzulösen.</improvedbots.command.awayteam.status.description>
+  <improvedbots.command.awayteam.security>Sicherheit</improvedbots.command.awayteam.security>
+  <improvedbots.command.awayteam.security.description>Dem Außenteam als Sicherheit zuweisen. Greift Feinde innerhalb von [range] m um den Anführer oder die Halteposition aktiv an.</improvedbots.command.awayteam.security.description>
+  <improvedbots.command.awayteam.security.active.description>Derzeit als Außenteam-Sicherheit zugewiesen. Klicken, um aus dem Außenteam zu entfernen.</improvedbots.command.awayteam.security.active.description>
+  <improvedbots.command.awayteam.support>Unterstützung</improvedbots.command.awayteam.support>
+  <improvedbots.command.awayteam.support.description>Dem Außenteam als Unterstützung zuweisen. Folgt oder hält die Position und verteidigt sich bei Bedrohung.</improvedbots.command.awayteam.support.description>
+  <improvedbots.command.awayteam.support.active.description>Derzeit als Außenteam-Unterstützung zugewiesen. Klicken, um aus dem Außenteam zu entfernen.</improvedbots.command.awayteam.support.active.description>
+  <improvedbots.command.awayteam.disband>Außenteam auflösen</improvedbots.command.awayteam.disband>
+  <improvedbots.command.awayteam.disband.description>Entfernt alle Besatzungsmitglieder ([count]) aus dem Außenteam und stellt ihre vorherigen Befehle wieder her.</improvedbots.command.awayteam.disband.description>
+  <improvedbots.awayteam.badge.tooltip>Außenteam: [role]</improvedbots.awayteam.badge.tooltip>
+  <improvedbots.awayteam.settings.attackrange>Angriffsreichweite der Außenteam-Sicherheit</improvedbots.awayteam.settings.attackrange>
+  <improvedbots.awayteam.settings.attackrange.tooltip>Maximale Entfernung (in Metern) vom Anführer oder der Halteposition, bis zu der Außenteam-Sicherheitsmitglieder Feinde verfolgen.</improvedbots.awayteam.settings.attackrange.tooltip>
+  <improvedbots.awayteam.settings.followdistance>Folgedistanz des Außenteams</improvedbots.awayteam.settings.followdistance>
+  <improvedbots.awayteam.settings.followdistance.tooltip>Maximaler Abstand (in Metern), den Außenteam-Mitglieder beim Folgen hinter dem Anführer halten.</improvedbots.awayteam.settings.followdistance.tooltip>
+  <improvedbots.awayteam.chat.joinedsecurity>Schließe mich dem Außenteam als Sicherheit an.</improvedbots.awayteam.chat.joinedsecurity>
+  <improvedbots.awayteam.chat.joinedsupport>Schließe mich dem Außenteam an.</improvedbots.awayteam.chat.joinedsupport>
+  <improvedbots.awayteam.chat.switchedsecurity>Wechsle zu Außenteam-Sicherheit.</improvedbots.awayteam.chat.switchedsecurity>
+  <improvedbots.awayteam.chat.switchedsupport>Wechsle zu Außenteam-Unterstützung.</improvedbots.awayteam.chat.switchedsupport>
+  <improvedbots.awayteam.chat.left>Verlasse das Außenteam.</improvedbots.awayteam.chat.left>
+  <improvedbots.awayteam.chat.disbanded>Außenteam aufgelöst.</improvedbots.awayteam.chat.disbanded>
 </infotexts>

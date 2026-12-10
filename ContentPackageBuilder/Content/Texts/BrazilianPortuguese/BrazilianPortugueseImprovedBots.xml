@@ -40,6 +40,7 @@
   <improvedbots.loadout.chat.missing>Não encontrei: [items]</improvedbots.loadout.chat.missing>
   <improvedbots.loadout.chat.upgrade>Trocando por um(a) [itemname] melhor.</improvedbots.loadout.chat.upgrade>
   <improvedbots.loadout.chat.gearup>Me equipando!</improvedbots.loadout.chat.gearup>
+  <improvedbots.loadout.chat.gearupitems>Equipando: [items]</improvedbots.loadout.chat.gearupitems>
   <improvedbots.loadout.tooltip.loadouts>Equipamentos: [loadouts]</improvedbots.loadout.tooltip.loadouts>
   <improvedbots.loadout.tooltip.willpickup>Vai pegar:</improvedbots.loadout.tooltip.willpickup>
   <improvedbots.loadout.tooltip.complete>Todos os itens do equipamento já estão com o bot.</improvedbots.loadout.tooltip.complete>
@@ -122,4 +123,26 @@
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>Quando ativado, caixas de munição de torre vazias são marcadas automaticamente para desconstrução para que bots com a ordem de limpeza/desconstrução as desconstruam.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Desconstruir caixas de entrega vazias</improvedbots.autodeconstruct.settings.deliverycrates>
   <improvedbots.autodeconstruct.settings.deliverycrates.tooltip>Quando ativado, caixas de entrega da loja (mesmo que ainda contenham itens) e caixas de entrega vazias são marcadas automaticamente para desconstrução para que bots com a ordem de limpeza/desconstrução as desconstruam.</improvedbots.autodeconstruct.settings.deliverycrates.tooltip>
+  <improvedbots.command.awayteam>Equipe externa</improvedbots.command.awayteam>
+  <improvedbots.command.awayteam.description>Designa este tripulante para a equipe externa. Os membros seguem qualquer membro da equipe externa que você controlar e mantêm posição caso contrário.</improvedbots.command.awayteam.description>
+  <improvedbots.command.awayteam.status.description>Atualmente na equipe externa ([role]). Abra para trocar de função, remover ou dissolver.</improvedbots.command.awayteam.status.description>
+  <improvedbots.command.awayteam.security>Segurança</improvedbots.command.awayteam.security>
+  <improvedbots.command.awayteam.security.description>Designa para a equipe externa como Segurança. Ataca inimigos ativamente a até [range] m do líder ou da posição mantida.</improvedbots.command.awayteam.security.description>
+  <improvedbots.command.awayteam.security.active.description>Atualmente designado como Segurança da equipe externa. Clique para remover da equipe externa.</improvedbots.command.awayteam.security.active.description>
+  <improvedbots.command.awayteam.support>Suporte</improvedbots.command.awayteam.support>
+  <improvedbots.command.awayteam.support.description>Designa para a equipe externa como Suporte. Segue ou mantém posição e revida defensivamente quando ameaçado.</improvedbots.command.awayteam.support.description>
+  <improvedbots.command.awayteam.support.active.description>Atualmente designado como Suporte da equipe externa. Clique para remover da equipe externa.</improvedbots.command.awayteam.support.active.description>
+  <improvedbots.command.awayteam.disband>Dissolver equipe externa</improvedbots.command.awayteam.disband>
+  <improvedbots.command.awayteam.disband.description>Remove todos os tripulantes ([count]) da equipe externa e restaura suas ordens anteriores.</improvedbots.command.awayteam.disband.description>
+  <improvedbots.awayteam.badge.tooltip>Equipe externa: [role]</improvedbots.awayteam.badge.tooltip>
+  <improvedbots.awayteam.settings.attackrange>Alcance de Ataque da Segurança da Equipe Externa</improvedbots.awayteam.settings.attackrange>
+  <improvedbots.awayteam.settings.attackrange.tooltip>Distância máxima (em metros) do líder ou da posição mantida em que membros de Segurança da equipe externa perseguirão inimigos.</improvedbots.awayteam.settings.attackrange.tooltip>
+  <improvedbots.awayteam.settings.followdistance>Distância de Seguimento da Equipe de Campo</improvedbots.awayteam.settings.followdistance>
+  <improvedbots.awayteam.settings.followdistance.tooltip>Distância máxima (em metros) que os membros da equipe de campo mantêm atrás do líder ao segui-lo.</improvedbots.awayteam.settings.followdistance.tooltip>
+  <improvedbots.awayteam.chat.joinedsecurity>Entrando na equipe externa como segurança.</improvedbots.awayteam.chat.joinedsecurity>
+  <improvedbots.awayteam.chat.joinedsupport>Entrando na equipe externa.</improvedbots.awayteam.chat.joinedsupport>
+  <improvedbots.awayteam.chat.switchedsecurity>Mudando para segurança da equipe externa.</improvedbots.awayteam.chat.switchedsecurity>
+  <improvedbots.awayteam.chat.switchedsupport>Mudando para suporte da equipe externa.</improvedbots.awayteam.chat.switchedsupport>
+  <improvedbots.awayteam.chat.left>Saindo da equipe externa.</improvedbots.awayteam.chat.left>
+  <improvedbots.awayteam.chat.disbanded>Equipe externa dissolvida.</improvedbots.awayteam.chat.disbanded>
 </infotexts>

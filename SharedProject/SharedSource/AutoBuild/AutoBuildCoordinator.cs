@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ImprovedBots.AwayTeam;
 using ImprovedBots.Core.AutoBuild;
 using ImprovedBots.Loadout;
 using ImprovedBots.Scheduling;
@@ -393,7 +394,8 @@ public static class AutoBuildCoordinator
         for (int i = 0; i < chars.Count; i++)
         {
             var c = chars[i];
-            if (AutoBuildHelpers.IsSubmarineBotEligible(c, allowedSubs))
+            if (AutoBuildHelpers.IsSubmarineBotEligible(c, allowedSubs) &&
+                !AwayTeamCoordinator.IsMember(c))
             {
                 onSubBots.Add(c);
             }
@@ -597,6 +599,7 @@ public static class AutoBuildCoordinator
         if (job.PreferredCollectorBotId.HasValue &&
             Entity.FindEntityByID(job.PreferredCollectorBotId.Value) is Character preferred &&
             AutoBuildHelpers.IsSubmarineBotEligible(preferred, allowedSubs) &&
+            !AwayTeamCoordinator.IsMember(preferred) &&
             !IsBotBusyForAutoBuild(preferred, out _))
         {
             collector = preferred;
@@ -609,6 +612,7 @@ public static class AutoBuildCoordinator
             {
                 var c = chars[i];
                 if (AutoBuildHelpers.IsSubmarineBotEligible(c, allowedSubs) &&
+                    !AwayTeamCoordinator.IsMember(c) &&
                     !IsBotBusyForAutoBuild(c, out _))
                 {
                     collector = c;

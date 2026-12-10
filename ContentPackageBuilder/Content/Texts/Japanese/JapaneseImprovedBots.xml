@@ -40,6 +40,7 @@
   <improvedbots.loadout.chat.missing>見つかりませんでした: [items]</improvedbots.loadout.chat.missing>
   <improvedbots.loadout.chat.upgrade>より高品質な [itemname] に交換します。</improvedbots.loadout.chat.upgrade>
   <improvedbots.loadout.chat.gearup>装備を集めます！</improvedbots.loadout.chat.gearup>
+  <improvedbots.loadout.chat.gearupitems>装備を整えます: [items]</improvedbots.loadout.chat.gearupitems>
   <improvedbots.loadout.tooltip.loadouts>ロードアウト: [loadouts]</improvedbots.loadout.tooltip.loadouts>
   <improvedbots.loadout.tooltip.willpickup>回収予定:</improvedbots.loadout.tooltip.willpickup>
   <improvedbots.loadout.tooltip.complete>ロードアウトのアイテムはすべて所持しています。</improvedbots.loadout.tooltip.complete>
@@ -122,4 +123,26 @@
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>有効にすると、空のタレット弾薬箱が自動的に分解対象としてマークされ、片付け／分解指示を持つボットが分解するようになります。</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>空の配送クレートを自動分解</improvedbots.autodeconstruct.settings.deliverycrates>
   <improvedbots.autodeconstruct.settings.deliverycrates.tooltip>有効にすると、ショップの配送クレート（中身が残っている場合でも）および空の配送クレートが自動的に分解対象としてマークされ、片付け／分解指示を持つボットが分解するようになります。</improvedbots.autodeconstruct.settings.deliverycrates.tooltip>
+  <improvedbots.command.awayteam>船外班</improvedbots.command.awayteam>
+  <improvedbots.command.awayteam.description>この乗組員を船外班に割り当てます。メンバーは操作中の船外班メンバーに追従し、それ以外の時は現在位置で待機します。</improvedbots.command.awayteam.description>
+  <improvedbots.command.awayteam.status.description>現在、船外班に所属中（[role]）。開いて役割変更、解除、または解散します。</improvedbots.command.awayteam.status.description>
+  <improvedbots.command.awayteam.security>警備</improvedbots.command.awayteam.security>
+  <improvedbots.command.awayteam.security.description>船外班の警備として割り当てます。リーダーまたは待機位置から [range] m 以内の敵を積極的に攻撃します。</improvedbots.command.awayteam.security.description>
+  <improvedbots.command.awayteam.security.active.description>現在、船外班の警備に割り当てられています。クリックで船外班から外します。</improvedbots.command.awayteam.security.active.description>
+  <improvedbots.command.awayteam.support>支援</improvedbots.command.awayteam.support>
+  <improvedbots.command.awayteam.support.description>船外班の支援として割り当てます。追従または位置を維持し、脅威に対して防衛的に応戦します。</improvedbots.command.awayteam.support.description>
+  <improvedbots.command.awayteam.support.active.description>現在、船外班の支援に割り当てられています。クリックで船外班から外します。</improvedbots.command.awayteam.support.active.description>
+  <improvedbots.command.awayteam.disband>船外班を解散</improvedbots.command.awayteam.disband>
+  <improvedbots.command.awayteam.disband.description>すべての乗組員（[count]名）を船外班から外し、元の命令を復元します。</improvedbots.command.awayteam.disband.description>
+  <improvedbots.awayteam.badge.tooltip>船外班: [role]</improvedbots.awayteam.badge.tooltip>
+  <improvedbots.awayteam.settings.attackrange>船外班（警備）の交戦距離</improvedbots.awayteam.settings.attackrange>
+  <improvedbots.awayteam.settings.attackrange.tooltip>船外班の警備メンバーが敵を追跡する、リーダーまたは待機位置からの最大距離（メートル）。</improvedbots.awayteam.settings.attackrange.tooltip>
+  <improvedbots.awayteam.settings.followdistance>派遣チームの追従距離</improvedbots.awayteam.settings.followdistance>
+  <improvedbots.awayteam.settings.followdistance.tooltip>派遣チームのメンバーがリーダーを追従する際に保つ最大距離（メートル）。</improvedbots.awayteam.settings.followdistance.tooltip>
+  <improvedbots.awayteam.chat.joinedsecurity>警備として船外班に加わる。</improvedbots.awayteam.chat.joinedsecurity>
+  <improvedbots.awayteam.chat.joinedsupport>船外班に加わる。</improvedbots.awayteam.chat.joinedsupport>
+  <improvedbots.awayteam.chat.switchedsecurity>船外班の警備に切り替える。</improvedbots.awayteam.chat.switchedsecurity>
+  <improvedbots.awayteam.chat.switchedsupport>船外班の支援に切り替える。</improvedbots.awayteam.chat.switchedsupport>
+  <improvedbots.awayteam.chat.left>船外班から離脱する。</improvedbots.awayteam.chat.left>
+  <improvedbots.awayteam.chat.disbanded>船外班を解散した。</improvedbots.awayteam.chat.disbanded>
 </infotexts>

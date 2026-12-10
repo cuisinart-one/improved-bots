@@ -19,13 +19,13 @@
 All features must explicitly handle these runtime transitions:
 - **Death, revive & entity removal:** Immediately release reservations, caches, and active objectives on `Character.Kill` / `Character.Remove`; resume cleanly on revive or respawn.
 - **Crew firing & renames:** Clear live bot state immediately on `CrewManager.RemoveCharacterInfo` (before the bot despawns next round), broadcast removals in multiplayer, and key per-crew data by `CharacterInfo.GetIdentifierUsingOriginalName()`.
-- **Leaving the sub / undocking / player takeover:** Clear sub-bound tasks and temporary orders when a bot exits its allowed sub(s) (open water, outposts, wrecks, undocked shuttles) or becomes player-controlled.
+- **Leaving the sub / undocking / player takeover:** Clear sub-bound tasks and temporary orders when a bot exits its allowed sub(s) (open water, outposts, wrecks, undocked shuttles) or becomes player-controlled. Watch out for early-return guards (e.g. `ShouldSkipBot` on brief stun/ragdoll/player-control) that leave `allowedSubs` empty (`Count == 0`)—do not treat an empty `allowedSubs` as "off-sub" and clear active flags like `IsGearUp`.
 - **Round transitions & campaign saves:** Persist via `PluginCampaignSaveDelegate` / `PluginCampaignLoadDelegate`, prune permanently dead or removed crew, and close open modal UIs on `PluginRoundEndedDelegate`.
 - **Multiplayer disconnect & reconnect:** Re-sync full state on `PluginClientJoinedRoundDelegate`; on client disconnect (`GameClient.Quit`), close modals, clear server-synced session state, and reload local presets from disk so singleplayer data is never overwritten.
 
 ## In-Game Testing
 
-Features are verified in a running game through `DebugBridge` (`POST /test`) on a `DevSandbox` sub (auto-stabilized before each scenario). Tests must clean up everything they spawn via `ctx.OnCleanup(...)`. Read [TESTING.md](TESTING.md) before writing or running in-game tests for scenario setup, AI pitfalls, and diagnostics.
+Features are verified in a running game through `DebugBridge` (`POST /test`) on a `DevSandbox` sub (auto-stabilized before each scenario). Tests must clean up everything they spawn via `ctx.OnCleanup(...)`. Wait until `SpawnCrewBot` bots have non-null `Submarine` and `CurrentHull` before triggering AI/loadout evaluation, and remember `ItemIndex` rebuilds every `2 s` unless `ItemIndex.Rebuild()` is called explicitly. Read [TESTING.md](TESTING.md) before writing or running in-game tests for scenario setup, AI pitfalls, and diagnostics.
 
 ## Skills
 

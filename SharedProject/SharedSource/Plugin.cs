@@ -1,5 +1,6 @@
 using ImprovedBots.AutoBuild;
 using ImprovedBots.AutoDeconstruct;
+using ImprovedBots.AwayTeam;
 using ImprovedBots.Commands;
 using ImprovedBots.DivingScooter;
 using ImprovedBots.Loadout;
@@ -42,6 +43,8 @@ public partial class Plugin : IBarotraumaPlugin
         DivingScooterVanillaPatches.Apply();
         AutoDeconstructSettings.Init();
         AutoDeconstructCoordinator.Init();
+        AwayTeamSettings.Init();
+        AwayTeamCoordinator.Init();
 
 #if DEBUG
         _debugBridge = new DebugBridge();
@@ -57,6 +60,8 @@ public partial class Plugin : IBarotraumaPlugin
     public void Dispose()
     {
         DisposeProjectSpecific();
+        AwayTeamCoordinator.Dispose();
+        AwayTeamSettings.Dispose();
         AutoDeconstructCoordinator.Dispose();
         AutoDeconstructSettings.Dispose();
         DivingScooterVanillaPatches.Remove();

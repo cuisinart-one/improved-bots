@@ -40,6 +40,7 @@
   <improvedbots.loadout.chat.missing>No pude encontrar: [items]</improvedbots.loadout.chat.missing>
   <improvedbots.loadout.chat.upgrade>Cambiando a un(a) [itemname] mejor.</improvedbots.loadout.chat.upgrade>
   <improvedbots.loadout.chat.gearup>¡Equipándome!</improvedbots.loadout.chat.gearup>
+  <improvedbots.loadout.chat.gearupitems>Equipándome: [items]</improvedbots.loadout.chat.gearupitems>
   <improvedbots.loadout.tooltip.loadouts>Equipamientos: [loadouts]</improvedbots.loadout.tooltip.loadouts>
   <improvedbots.loadout.tooltip.willpickup>Recogerá:</improvedbots.loadout.tooltip.willpickup>
   <improvedbots.loadout.tooltip.complete>Ya lleva todos los objetos del equipamiento.</improvedbots.loadout.tooltip.complete>
@@ -122,4 +123,26 @@
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>Si está activado, las cajas de munición de torreta vacías se marcan automáticamente para desconstrucción para que los bots con la orden de limpieza/desconstrucción las desconstruyan.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Desconstruir cajas de entrega vacías</improvedbots.autodeconstruct.settings.deliverycrates>
   <improvedbots.autodeconstruct.settings.deliverycrates.tooltip>Si está activado, las cajas de entrega de la tienda (aunque aún contengan objetos) y las cajas de entrega vacías se marcan automáticamente para desconstrucción para que los bots con la orden de limpieza/desconstrucción las desconstruyan.</improvedbots.autodeconstruct.settings.deliverycrates.tooltip>
+  <improvedbots.command.awayteam>Equipo de expedición</improvedbots.command.awayteam>
+  <improvedbots.command.awayteam.description>Asigna a este tripulante al equipo de expedición. Los miembros siguen al miembro del equipo que controles y mantienen la posición en caso contrario.</improvedbots.command.awayteam.description>
+  <improvedbots.command.awayteam.status.description>Actualmente en el equipo de expedición ([role]). Abre para cambiar de rol, quitar o disolver.</improvedbots.command.awayteam.status.description>
+  <improvedbots.command.awayteam.security>Seguridad</improvedbots.command.awayteam.security>
+  <improvedbots.command.awayteam.security.description>Asigna al equipo de expedición como Seguridad. Ataca activamente a los enemigos a menos de [range] m del líder o de la posición mantenida.</improvedbots.command.awayteam.security.description>
+  <improvedbots.command.awayteam.security.active.description>Asignado actualmente como Seguridad del equipo de expedición. Haz clic para quitarlo del equipo.</improvedbots.command.awayteam.security.active.description>
+  <improvedbots.command.awayteam.support>Apoyo</improvedbots.command.awayteam.support>
+  <improvedbots.command.awayteam.support.description>Asigna al equipo de expedición como Apoyo. Sigue o mantiene la posición y se defiende cuando se ve amenazado.</improvedbots.command.awayteam.support.description>
+  <improvedbots.command.awayteam.support.active.description>Asignado actualmente como Apoyo del equipo de expedición. Haz clic para quitarlo del equipo.</improvedbots.command.awayteam.support.active.description>
+  <improvedbots.command.awayteam.disband>Disolver equipo de expedición</improvedbots.command.awayteam.disband>
+  <improvedbots.command.awayteam.disband.description>Quita a todos los tripulantes ([count]) del equipo de expedición y restaura sus órdenes anteriores.</improvedbots.command.awayteam.disband.description>
+  <improvedbots.awayteam.badge.tooltip>Equipo de expedición: [role]</improvedbots.awayteam.badge.tooltip>
+  <improvedbots.awayteam.settings.attackrange>Alcance de ataque de Seguridad del equipo de expedición</improvedbots.awayteam.settings.attackrange>
+  <improvedbots.awayteam.settings.attackrange.tooltip>Distancia máxima (en metros) desde el líder o la posición mantenida a la que los miembros de Seguridad perseguirán enemigos.</improvedbots.awayteam.settings.attackrange.tooltip>
+  <improvedbots.awayteam.settings.followdistance>Distancia de seguimiento del equipo de incursión</improvedbots.awayteam.settings.followdistance>
+  <improvedbots.awayteam.settings.followdistance.tooltip>Distancia máxima (en metros) que los miembros del equipo de incursión mantienen detrás del líder al seguirlo.</improvedbots.awayteam.settings.followdistance.tooltip>
+  <improvedbots.awayteam.chat.joinedsecurity>Uniéndome al equipo de expedición como seguridad.</improvedbots.awayteam.chat.joinedsecurity>
+  <improvedbots.awayteam.chat.joinedsupport>Uniéndome al equipo de expedición.</improvedbots.awayteam.chat.joinedsupport>
+  <improvedbots.awayteam.chat.switchedsecurity>Cambiando a seguridad del equipo de expedición.</improvedbots.awayteam.chat.switchedsecurity>
+  <improvedbots.awayteam.chat.switchedsupport>Cambiando a apoyo del equipo de expedición.</improvedbots.awayteam.chat.switchedsupport>
+  <improvedbots.awayteam.chat.left>Dejando el equipo de expedición.</improvedbots.awayteam.chat.left>
+  <improvedbots.awayteam.chat.disbanded>Equipo de expedición disuelto.</improvedbots.awayteam.chat.disbanded>
 </infotexts>

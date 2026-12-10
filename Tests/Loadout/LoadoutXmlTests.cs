@@ -11,7 +11,7 @@ public sealed class LoadoutXmlTests
     public void DefaultLoadouts_MatchDocumentedPresets()
     {
         var defaults = DefaultLoadouts.CreateAll();
-        defaults.Should().HaveCount(5);
+        defaults.Should().HaveCount(6);
 
         defaults.Select(l => (l.Id, l.Name)).Should().BeEquivalentTo(new[]
         {
@@ -19,8 +19,13 @@ public sealed class LoadoutXmlTests
             ("engineer", "Engineer"),
             ("mechanic", "Mechanic"),
             ("medicaldoctor", "Medic"),
-            ("securityofficer", "Security Officer")
+            ("securityofficer", "Security Officer"),
+            ("awayteam", "Away Team")
         }, opts => opts.WithStrictOrdering());
+
+        DefaultLoadouts.IsProtectedLoadoutId("awayteam").Should().BeTrue();
+        DefaultLoadouts.IsProtectedLoadoutId(" AWAYTEAM ").Should().BeTrue();
+        DefaultLoadouts.IsProtectedLoadoutId("captain").Should().BeFalse();
 
         foreach (var preset in defaults)
         {

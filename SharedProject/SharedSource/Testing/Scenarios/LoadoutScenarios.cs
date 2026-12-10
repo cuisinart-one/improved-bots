@@ -206,7 +206,7 @@ internal static class LoadoutScenarios
     private static IEnumerable<GameTestWait?> DefaultsSeeded(GameTestContext ctx)
     {
         var all = LoadoutRegistry.GetAll();
-        string[] expectedIds = ["captain", "engineer", "mechanic", "medicaldoctor", "securityofficer"];
+        string[] expectedIds = ["captain", "engineer", "mechanic", "medicaldoctor", "securityofficer", DefaultLoadouts.AwayTeamLoadoutId];
         foreach (var id in expectedIds)
         {
             ctx.Assert(all.Any(l => l.Id == id), $"Default loadout '{id}' is missing from LoadoutRegistry.");
@@ -246,7 +246,8 @@ internal static class LoadoutScenarios
 
         LoadoutRegistry.ResetToDefaults(save: true);
         ctx.Assert(LoadoutRegistry.GetById(customId) == null, "Custom loadout remained after ResetToDefaults.");
-        ctx.Assert(LoadoutRegistry.GetAll().Count == 5, "ResetToDefaults did not restore 5 default loadouts.");
+        ctx.Assert(LoadoutRegistry.GetAll().Count == DefaultLoadouts.CreateAll().Count,
+            $"ResetToDefaults did not restore all {DefaultLoadouts.CreateAll().Count} default loadouts.");
         yield break;
     }
 

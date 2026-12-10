@@ -40,6 +40,7 @@
   <improvedbots.loadout.chat.missing>Bulunamadı: [items]</improvedbots.loadout.chat.missing>
   <improvedbots.loadout.chat.upgrade>Daha iyi bir [itemname] ile değiştiriliyor.</improvedbots.loadout.chat.upgrade>
   <improvedbots.loadout.chat.gearup>Kuşanıyorum!</improvedbots.loadout.chat.gearup>
+  <improvedbots.loadout.chat.gearupitems>Ekipman kuşanıyorum: [items]</improvedbots.loadout.chat.gearupitems>
   <improvedbots.loadout.tooltip.loadouts>Teçhizatlar: [loadouts]</improvedbots.loadout.tooltip.loadouts>
   <improvedbots.loadout.tooltip.willpickup>Alınacaklar:</improvedbots.loadout.tooltip.willpickup>
   <improvedbots.loadout.tooltip.complete>Tüm teçhizat eşyaları zaten taşınıyor.</improvedbots.loadout.tooltip.complete>
@@ -122,4 +123,26 @@
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>Etkinleştirildiğinde, boş taret mühimmat kutuları otomatik olarak parçalanmak üzere işaretlenir; böylece temizlik/parçalama emri olan botlar onları parçalar.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Boş Teslimat Kasalarını Otomatik Parçala</improvedbots.autodeconstruct.settings.deliverycrates>
   <improvedbots.autodeconstruct.settings.deliverycrates.tooltip>Etkinleştirildiğinde, mağaza teslimat kasaları (içlerinde hâlâ eşya olsa bile) ve boş teslimat kasaları otomatik olarak parçalanmak üzere işaretlenir; böylece temizlik/parçalama emri olan botlar onları parçalar.</improvedbots.autodeconstruct.settings.deliverycrates.tooltip>
+  <improvedbots.command.awayteam>Dış ekip</improvedbots.command.awayteam>
+  <improvedbots.command.awayteam.description>Bu mürettebat üyesini dış ekibe ata. Üyeler kontrol ettiğin dış ekip üyesini takip eder, aksi halde konumlarını korur.</improvedbots.command.awayteam.description>
+  <improvedbots.command.awayteam.status.description>Şu anda dış ekipte ([role]). Rol değiştirmek, çıkarmak veya dağıtmak için açın.</improvedbots.command.awayteam.status.description>
+  <improvedbots.command.awayteam.security>Güvenlik</improvedbots.command.awayteam.security>
+  <improvedbots.command.awayteam.security.description>Dış ekibe Güvenlik olarak ata. Liderin veya korunan konumun [range] m yakınındaki düşmanlara aktif olarak saldırır.</improvedbots.command.awayteam.security.description>
+  <improvedbots.command.awayteam.security.active.description>Şu anda dış ekip Güvenliği olarak atanmış. Dış ekipten çıkarmak için tıklayın.</improvedbots.command.awayteam.security.active.description>
+  <improvedbots.command.awayteam.support>Destek</improvedbots.command.awayteam.support>
+  <improvedbots.command.awayteam.support.description>Dış ekibe Destek olarak ata. Takip eder veya konumunu korur ve tehdit edildiğinde savunma amaçlı karşılık verir.</improvedbots.command.awayteam.support.description>
+  <improvedbots.command.awayteam.support.active.description>Şu anda dış ekip Desteği olarak atanmış. Dış ekipten çıkarmak için tıklayın.</improvedbots.command.awayteam.support.active.description>
+  <improvedbots.command.awayteam.disband>Dış ekibi dağıt</improvedbots.command.awayteam.disband>
+  <improvedbots.command.awayteam.disband.description>Tüm mürettebat üyelerini ([count]) dış ekipten çıkarır ve önceki emirlerini geri yükler.</improvedbots.command.awayteam.disband.description>
+  <improvedbots.awayteam.badge.tooltip>Dış ekip: [role]</improvedbots.awayteam.badge.tooltip>
+  <improvedbots.awayteam.settings.attackrange>Dış Ekip Güvenlik Saldırı Menzili</improvedbots.awayteam.settings.attackrange>
+  <improvedbots.awayteam.settings.attackrange.tooltip>Dış ekip Güvenlik üyelerinin düşmanları kovalayacağı lider veya korunan konumdan maksimum mesafe (metre).</improvedbots.awayteam.settings.attackrange.tooltip>
+  <improvedbots.awayteam.settings.followdistance>Keşif Ekibi Takip Mesafesi</improvedbots.awayteam.settings.followdistance>
+  <improvedbots.awayteam.settings.followdistance.tooltip>Keşif ekibi üyelerinin lideri takip ederken arkasında koruduğu maksimum mesafe (metre).</improvedbots.awayteam.settings.followdistance.tooltip>
+  <improvedbots.awayteam.chat.joinedsecurity>Dış ekibe güvenlik olarak katılıyorum.</improvedbots.awayteam.chat.joinedsecurity>
+  <improvedbots.awayteam.chat.joinedsupport>Dış ekibe katılıyorum.</improvedbots.awayteam.chat.joinedsupport>
+  <improvedbots.awayteam.chat.switchedsecurity>Dış ekip güvenliğine geçiyorum.</improvedbots.awayteam.chat.switchedsecurity>
+  <improvedbots.awayteam.chat.switchedsupport>Dış ekip desteğine geçiyorum.</improvedbots.awayteam.chat.switchedsupport>
+  <improvedbots.awayteam.chat.left>Dış ekipten ayrılıyorum.</improvedbots.awayteam.chat.left>
+  <improvedbots.awayteam.chat.disbanded>Dış ekip dağıtıldı.</improvedbots.awayteam.chat.disbanded>
 </infotexts>

@@ -39,6 +39,18 @@ public static class ExtendedCommandDefaults
 
     public static readonly ExtendedCommandIcon LootCorpsesIcon =
         new(DefaultIconAtlasPath, new Rectangle(384, 128, 128, 128));
+
+    public static readonly ExtendedCommandIcon AwayTeamIcon =
+        new(DefaultIconAtlasPath, new Rectangle(0, 256, 128, 128));
+
+    public static readonly ExtendedCommandIcon AwayTeamSecurityIcon =
+        new(DefaultIconAtlasPath, new Rectangle(128, 256, 128, 128));
+
+    public static readonly ExtendedCommandIcon AwayTeamSupportIcon =
+        new(DefaultIconAtlasPath, new Rectangle(256, 256, 128, 128));
+
+    public static readonly ExtendedCommandIcon AwayTeamDisbandIcon =
+        new(DefaultIconAtlasPath, new Rectangle(384, 256, 128, 128));
 }
 
 /// <summary>
@@ -77,8 +89,19 @@ public sealed class ExtendedCommand
     public string? DescriptionKey { get; init; }
     public string? FallbackName { get; init; }
     public required ExtendedCommandIcon Icon { get; init; }
+    public ExtendedCommandIcon? CheckedIcon { get; init; }
     public Color Color { get; init; } = ExtendedCommandDefaults.MenuColor;
     public Color? CheckedColor { get; init; }
+
+    /// <summary>
+    /// Optional callback for dynamically choosing the command's radial icon for a given target bot.
+    /// </summary>
+    public Func<Character?, Character?, ExtendedCommandIcon?>? GetDynamicIcon { get; init; }
+
+    /// <summary>
+    /// Optional callback returning a small badge icon + tint color to render on bot-assignment ring nodes.
+    /// </summary>
+    public Func<Character, Character?, (ExtendedCommandIcon Icon, Color Color)?>? GetAssignmentBadge { get; init; }
 
     /// <summary>
     /// Lower values appear earlier in the radial menu. Ties are broken by <see cref="Id"/>.

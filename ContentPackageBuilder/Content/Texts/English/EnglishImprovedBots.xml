@@ -40,6 +40,7 @@
   <improvedbots.loadout.chat.missing>Couldn't find: [items]</improvedbots.loadout.chat.missing>
   <improvedbots.loadout.chat.upgrade>Swapping to a better [itemname].</improvedbots.loadout.chat.upgrade>
   <improvedbots.loadout.chat.gearup>Gearing up!</improvedbots.loadout.chat.gearup>
+  <improvedbots.loadout.chat.gearupitems>Gearing up: [items]</improvedbots.loadout.chat.gearupitems>
   <improvedbots.loadout.tooltip.loadouts>Loadouts: [loadouts]</improvedbots.loadout.tooltip.loadouts>
   <improvedbots.loadout.tooltip.willpickup>Will pick up:</improvedbots.loadout.tooltip.willpickup>
   <improvedbots.loadout.tooltip.complete>All loadout items already carried.</improvedbots.loadout.tooltip.complete>
@@ -122,4 +123,26 @@
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>When enabled, empty turret ammo boxes are automatically marked for deconstruction so bots with the cleanup/deconstruct order will deconstruct them.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Auto-Deconstruct Delivery Crates</improvedbots.autodeconstruct.settings.deliverycrates>
   <improvedbots.autodeconstruct.settings.deliverycrates.tooltip>When enabled, store delivery crates (even if they still contain items) and empty delivery crates are automatically marked for deconstruction so bots with the cleanup/deconstruct order will deconstruct them.</improvedbots.autodeconstruct.settings.deliverycrates.tooltip>
+  <improvedbots.command.awayteam>Away team</improvedbots.command.awayteam>
+  <improvedbots.command.awayteam.description>Assign this crew member to the away team. Members follow whichever away team member you control and hold position otherwise.</improvedbots.command.awayteam.description>
+  <improvedbots.command.awayteam.status.description>Currently on the away team ([role]). Open to switch role, remove, or disband.</improvedbots.command.awayteam.status.description>
+  <improvedbots.command.awayteam.security>Security</improvedbots.command.awayteam.security>
+  <improvedbots.command.awayteam.security.description>Assign to the away team as Security. Actively engages enemies within [range] m of the leader or hold position.</improvedbots.command.awayteam.security.description>
+  <improvedbots.command.awayteam.security.active.description>Currently assigned as away team Security. Click to remove from the away team.</improvedbots.command.awayteam.security.active.description>
+  <improvedbots.command.awayteam.support>Support</improvedbots.command.awayteam.support>
+  <improvedbots.command.awayteam.support.description>Assign to the away team as Support. Follows or holds position and fights back defensively when threatened.</improvedbots.command.awayteam.support.description>
+  <improvedbots.command.awayteam.support.active.description>Currently assigned as away team Support. Click to remove from the away team.</improvedbots.command.awayteam.support.active.description>
+  <improvedbots.command.awayteam.disband>Disband away team</improvedbots.command.awayteam.disband>
+  <improvedbots.command.awayteam.disband.description>Remove all crew members ([count]) from the away team and restore their previous orders.</improvedbots.command.awayteam.disband.description>
+  <improvedbots.awayteam.badge.tooltip>Away team: [role]</improvedbots.awayteam.badge.tooltip>
+  <improvedbots.awayteam.settings.attackrange>Away Team Security Attack Range</improvedbots.awayteam.settings.attackrange>
+  <improvedbots.awayteam.settings.attackrange.tooltip>Maximum distance (in meters) from the leader or hold position that away team Security members will chase enemies.</improvedbots.awayteam.settings.attackrange.tooltip>
+  <improvedbots.awayteam.settings.followdistance>Away Team Follow Distance</improvedbots.awayteam.settings.followdistance>
+  <improvedbots.awayteam.settings.followdistance.tooltip>Maximum distance (in meters) that away team members stay behind the leader while following.</improvedbots.awayteam.settings.followdistance.tooltip>
+  <improvedbots.awayteam.chat.joinedsecurity>Joining the away team as security.</improvedbots.awayteam.chat.joinedsecurity>
+  <improvedbots.awayteam.chat.joinedsupport>Joining the away team.</improvedbots.awayteam.chat.joinedsupport>
+  <improvedbots.awayteam.chat.switchedsecurity>Switching to away team security.</improvedbots.awayteam.chat.switchedsecurity>
+  <improvedbots.awayteam.chat.switchedsupport>Switching to away team support.</improvedbots.awayteam.chat.switchedsupport>
+  <improvedbots.awayteam.chat.left>Leaving the away team.</improvedbots.awayteam.chat.left>
+  <improvedbots.awayteam.chat.disbanded>Away team disbanded.</improvedbots.awayteam.chat.disbanded>
 </infotexts>

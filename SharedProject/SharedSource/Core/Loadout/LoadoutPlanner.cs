@@ -44,6 +44,8 @@ public sealed class LoadoutPlanResult
     public LoadoutTaskPlan? NextTask { get; init; }
     public IReadOnlyList<(string PrefabId, int MissingCount)> MissingEntries { get; init; } =
         Array.Empty<(string PrefabId, int MissingCount)>();
+    public IReadOnlyList<(string PrefabId, int Count)> PlannedItems { get; init; } =
+        Array.Empty<(string PrefabId, int Count)>();
     public HashSet<ushort> DesiredOwnedItemIds { get; init; } = new();
     public List<string> SatisfiedEntryIds { get; init; } = new();
 }
@@ -79,6 +81,7 @@ public static class LoadoutPlanner
         }
 
         var claimedOwned = new HashSet<ushort>();
+        var plannedItems = new List<(string PrefabId, int Count)>();
         LoadoutTaskPlan? nextWearableMissingOrEquip = null;
         LoadoutTaskPlan? nextGeneralMissing = null;
         LoadoutTaskPlan? nextDepletedSwap = null;
@@ -107,6 +110,7 @@ public static class LoadoutPlanner
                     var upgrade = FindBestUpgrade(targetPrefab, wornMatch.Value.Quality, getCandidates);
                     if (upgrade != null)
                     {
+                        AddPlannedItem(plannedItems, targetPrefab, 1);
                         nextWearableUpgrade = new LoadoutTaskPlan(
                             LoadoutNeedKind.WearableUpgrade,
                             slot,
@@ -148,6 +152,7 @@ public static class LoadoutPlanner
 
             if (bestSource.ItemId != 0)
             {
+                AddPlannedItem(plannedItems, targetPrefab, 1);
                 nextWearableMissingOrEquip ??= new LoadoutTaskPlan(
                     LoadoutNeedKind.WearableMissing,
                     slot,
@@ -187,6 +192,7 @@ public static class LoadoutPlanner
 
                     if (bestSource.ItemId != 0)
                     {
+                        AddPlannedItem(plannedItems, entry.PrefabId, missingCount);
                         nextGeneralMissing ??= new LoadoutTaskPlan(
                             LoadoutNeedKind.GeneralMissing,
                             null,
@@ -224,6 +230,7 @@ public static class LoadoutPlanner
 
                     if (replacement.ItemId != 0)
                     {
+                        AddPlannedItem(plannedItems, entry.PrefabId, 1);
                         nextDepletedSwap = new LoadoutTaskPlan(
                             LoadoutNeedKind.DepletedConsumableSwap,
                             null,
@@ -247,6 +254,7 @@ public static class LoadoutPlanner
                 var upgrade = FindBestUpgrade(entry.PrefabId, lowestOwned.Quality, getCandidates);
                 if (upgrade != null)
                 {
+                    AddPlannedItem(plannedItems, entry.PrefabId, 1);
                     nextGeneralUpgrade = new LoadoutTaskPlan(
                         LoadoutNeedKind.GeneralUpgrade,
                         null,
@@ -269,9 +277,24 @@ public static class LoadoutPlanner
         {
             NextTask = chosen,
             MissingEntries = missingEntries,
+            PlannedItems = plannedItems,
             DesiredOwnedItemIds = resultDesiredIds,
             SatisfiedEntryIds = satisfiedIds
         };
+    }
+
+    private static void AddPlannedItem(List<(string PrefabId, int Count)> plannedItems, string prefabId, int count)
+    {
+        if (count <= 0 || string.IsNullOrWhiteSpace(prefabId)) { return; }
+        for (int i = 0; i < plannedItems.Count; i++)
+        {
+            if (string.Equals(plannedItems[i].PrefabId, prefabId, StringComparison.OrdinalIgnoreCase))
+            {
+                plannedItems[i] = (plannedItems[i].PrefabId, plannedItems[i].Count + count);
+                return;
+            }
+        }
+        plannedItems.Add((prefabId, count));
     }
 
     public static IEnumerable<SourceCandidate> RankCandidates(
@@ -320,6 +343,7 @@ public static class LoadoutPlanner
         if (attributedItems == null || attributedItems.Count == 0) { return missing; }
 
         var claimedOwned = new HashSet<ushort>();
+        var plannedItems = new List<(string PrefabId, int Count)>();
         for (int i = 0; i < attributedItems.Count; i++)
         {
             var entry = attributedItems[i];

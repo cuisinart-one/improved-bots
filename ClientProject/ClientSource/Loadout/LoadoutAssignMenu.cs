@@ -70,6 +70,7 @@ internal static class LoadoutAssignMenu
         for (int i = 0; i < presets.Count; i++)
         {
             var preset = presets[i];
+            if (DefaultLoadouts.IsProtectedLoadoutId(preset.Id)) { continue; }
             string presetId = preset.Id;
             string presetName = preset.Name;
 

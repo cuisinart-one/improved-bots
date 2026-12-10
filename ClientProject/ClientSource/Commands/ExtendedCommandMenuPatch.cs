@@ -376,7 +376,9 @@ internal static class ExtendedCommandMenuPatch
         LocalizedString tooltip = string.IsNullOrWhiteSpace(description) ? title : $"{title}\n{description}";
 
         GUIImage? icon = null;
-        var sprite = ExtendedCommandIconCache.GetSprite(command.Icon);
+        var resolvedIcon = command.GetDynamicIcon?.Invoke(targetBot, Character.Controlled)
+            ?? (isChecked && command.CheckedIcon.HasValue ? command.CheckedIcon.Value : command.Icon);
+        var sprite = ExtendedCommandIconCache.GetSprite(resolvedIcon);
         if (sprite != null && CreateNodeIconMethod != null)
         {
             icon = CreateNodeIconMethod.Invoke(crewManager, new object[]
@@ -551,6 +553,26 @@ internal static class ExtendedCommandMenuPatch
                 Color = jobColor,
                 HoverColor = jobColor
             };
+        }
+
+        if (command.GetAssignmentBadge?.Invoke(bot, issuer) is var badge && badge.HasValue)
+        {
+            var badgeSprite = ExtendedCommandIconCache.GetSprite(badge.Value.Icon);
+            if (badgeSprite != null)
+            {
+                new GUIImage(
+                    new RectTransform(new Vector2(0.45f), node.RectTransform, anchor: Anchor.BottomRight, pivot: Pivot.Center)
+                    {
+                        RelativeOffset = new Vector2(-0.08f, -0.08f)
+                    },
+                    badgeSprite,
+                    scaleToFit: true)
+                {
+                    CanBeFocused = false,
+                    Color = badge.Value.Color,
+                    HoverColor = badge.Value.Color
+                };
+            }
         }
 
         if (disableNode)

@@ -40,6 +40,7 @@
   <improvedbots.loadout.chat.missing>Nie znaleziono: [items]</improvedbots.loadout.chat.missing>
   <improvedbots.loadout.chat.upgrade>Wymieniam na lepszy przedmiot: [itemname].</improvedbots.loadout.chat.upgrade>
   <improvedbots.loadout.chat.gearup>Zbieram ekwipunek!</improvedbots.loadout.chat.gearup>
+  <improvedbots.loadout.chat.gearupitems>Wyposażam się: [items]</improvedbots.loadout.chat.gearupitems>
   <improvedbots.loadout.tooltip.loadouts>Zestawy: [loadouts]</improvedbots.loadout.tooltip.loadouts>
   <improvedbots.loadout.tooltip.willpickup>Podniesie:</improvedbots.loadout.tooltip.willpickup>
   <improvedbots.loadout.tooltip.complete>Wszystkie przedmioty z zestawu są już w ekwipunku.</improvedbots.loadout.tooltip.complete>
@@ -122,4 +123,26 @@
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>Po włączeniu puste skrzynki z amunicją wieżyczek są automatycznie oznaczane do dekonstrukcji, aby boty z rozkazem sprzątania/dekonstrukcji mogły je zdekonstruować.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Automatycznie dekonstruuj puste skrzynie dostawcze</improvedbots.autodeconstruct.settings.deliverycrates>
   <improvedbots.autodeconstruct.settings.deliverycrates.tooltip>Po włączeniu skrzynie dostawcze ze sklepu (nawet jeśli nadal zawierają przedmioty) oraz puste skrzynie dostawcze są automatycznie oznaczane do dekonstrukcji, aby boty z rozkazem sprzątania/dekonstrukcji mogły je zdekonstruować.</improvedbots.autodeconstruct.settings.deliverycrates.tooltip>
+  <improvedbots.command.awayteam>Grupa wypadowa</improvedbots.command.awayteam>
+  <improvedbots.command.awayteam.description>Przypisz tego członka załogi do grupy wypadowej. Członkowie podążają za kontrolowanym przez ciebie członkiem grupy, a w przeciwnym razie utrzymują pozycję.</improvedbots.command.awayteam.description>
+  <improvedbots.command.awayteam.status.description>Obecnie w grupie wypadowej ([role]). Otwórz, aby zmienić rolę, usunąć lub rozwiązać grupę.</improvedbots.command.awayteam.status.description>
+  <improvedbots.command.awayteam.security>Ochrona</improvedbots.command.awayteam.security>
+  <improvedbots.command.awayteam.security.description>Przypisz do grupy wypadowej jako Ochrona. Aktywnie atakuje wrogów w promieniu [range] m od dowódcy lub utrzymywanej pozycji.</improvedbots.command.awayteam.security.description>
+  <improvedbots.command.awayteam.security.active.description>Obecnie przypisany jako Ochrona grupy wypadowej. Kliknij, aby usunąć z grupy.</improvedbots.command.awayteam.security.active.description>
+  <improvedbots.command.awayteam.support>Wsparcie</improvedbots.command.awayteam.support>
+  <improvedbots.command.awayteam.support.description>Przypisz do grupy wypadowej jako Wsparcie. Podąża lub utrzymuje pozycję i broni się w razie zagrożenia.</improvedbots.command.awayteam.support.description>
+  <improvedbots.command.awayteam.support.active.description>Obecnie przypisany jako Wsparcie grupy wypadowej. Kliknij, aby usunąć z grupy.</improvedbots.command.awayteam.support.active.description>
+  <improvedbots.command.awayteam.disband>Rozwiąż grupę wypadową</improvedbots.command.awayteam.disband>
+  <improvedbots.command.awayteam.disband.description>Usuń wszystkich członków załogi ([count]) z grupy wypadowej i przywróć ich poprzednie rozkazy.</improvedbots.command.awayteam.disband.description>
+  <improvedbots.awayteam.badge.tooltip>Grupa wypadowa: [role]</improvedbots.awayteam.badge.tooltip>
+  <improvedbots.awayteam.settings.attackrange>Zasięg ataku Ochrony grupy wypadowej</improvedbots.awayteam.settings.attackrange>
+  <improvedbots.awayteam.settings.attackrange.tooltip>Maksymalna odległość (w metrach) od dowódcy lub utrzymywanej pozycji, na jaką członkowie Ochrony grupy wypadowej będą ścigać wrogów.</improvedbots.awayteam.settings.attackrange.tooltip>
+  <improvedbots.awayteam.settings.followdistance>Dystans podążania zespołu zwiadowczego</improvedbots.awayteam.settings.followdistance>
+  <improvedbots.awayteam.settings.followdistance.tooltip>Maksymalna odległość (w metrach), jaką członkowie zespołu zwiadowczego utrzymują za liderem podczas podążania.</improvedbots.awayteam.settings.followdistance.tooltip>
+  <improvedbots.awayteam.chat.joinedsecurity>Dołączam do grupy wypadowej jako ochrona.</improvedbots.awayteam.chat.joinedsecurity>
+  <improvedbots.awayteam.chat.joinedsupport>Dołączam do grupy wypadowej.</improvedbots.awayteam.chat.joinedsupport>
+  <improvedbots.awayteam.chat.switchedsecurity>Przełączam na ochronę grupy wypadowej.</improvedbots.awayteam.chat.switchedsecurity>
+  <improvedbots.awayteam.chat.switchedsupport>Przełączam na wsparcie grupy wypadowej.</improvedbots.awayteam.chat.switchedsupport>
+  <improvedbots.awayteam.chat.left>Opuszczam grupę wypadową.</improvedbots.awayteam.chat.left>
+  <improvedbots.awayteam.chat.disbanded>Grupa wypadowa rozwiązana.</improvedbots.awayteam.chat.disbanded>
 </infotexts>

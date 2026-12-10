@@ -40,6 +40,7 @@
   <improvedbots.loadout.chat.missing>찾을 수 없음: [items]</improvedbots.loadout.chat.missing>
   <improvedbots.loadout.chat.upgrade>더 좋은 [itemname](으)로 교체합니다.</improvedbots.loadout.chat.upgrade>
   <improvedbots.loadout.chat.gearup>장비를 챙깁니다!</improvedbots.loadout.chat.gearup>
+  <improvedbots.loadout.chat.gearupitems>장비 준비 중: [items]</improvedbots.loadout.chat.gearupitems>
   <improvedbots.loadout.tooltip.loadouts>장비 구성: [loadouts]</improvedbots.loadout.tooltip.loadouts>
   <improvedbots.loadout.tooltip.willpickup>수집 예정:</improvedbots.loadout.tooltip.willpickup>
   <improvedbots.loadout.tooltip.complete>모든 장비 구성 아이템을 이미 소지하고 있습니다.</improvedbots.loadout.tooltip.complete>
@@ -122,4 +123,26 @@
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>활성화하면 빈 포탑 탄약 상자가 자동으로 분해 대상으로 표시되어 정리/분해 명령을 받은 봇이 분해합니다.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>빈 배송 상자 자동 분해</improvedbots.autodeconstruct.settings.deliverycrates>
   <improvedbots.autodeconstruct.settings.deliverycrates.tooltip>활성화하면 상점 배송 상자(아이템이 남아 있어도)와 빈 배송 상자가 자동으로 분해 대상으로 표시되어 정리/분해 명령을 받은 봇이 분해합니다.</improvedbots.autodeconstruct.settings.deliverycrates.tooltip>
+  <improvedbots.command.awayteam>원정팀</improvedbots.command.awayteam>
+  <improvedbots.command.awayteam.description>이 승무원을 원정팀에 배정합니다. 팀원은 플레이어가 조종 중인 원정팀원을 따르며, 그렇지 않을 때는 위치를 사수합니다.</improvedbots.command.awayteam.description>
+  <improvedbots.command.awayteam.status.description>현재 원정팀 소속([role]). 열어서 역할을 변경하거나 제외 또는 해산합니다.</improvedbots.command.awayteam.status.description>
+  <improvedbots.command.awayteam.security>경비</improvedbots.command.awayteam.security>
+  <improvedbots.command.awayteam.security.description>원정팀 경비로 배정합니다. 리더 또는 대기 위치에서 [range] m 이내의 적을 적극적으로 교전합니다.</improvedbots.command.awayteam.security.description>
+  <improvedbots.command.awayteam.security.active.description>현재 원정팀 경비로 배정되어 있습니다. 클릭하면 원정팀에서 제외합니다.</improvedbots.command.awayteam.security.active.description>
+  <improvedbots.command.awayteam.support>지원</improvedbots.command.awayteam.support>
+  <improvedbots.command.awayteam.support.description>원정팀 지원으로 배정합니다. 따르거나 위치를 유지하며 위협받을 때 방어적으로 응사합니다.</improvedbots.command.awayteam.support.description>
+  <improvedbots.command.awayteam.support.active.description>현재 원정팀 지원으로 배정되어 있습니다. 클릭하면 원정팀에서 제외합니다.</improvedbots.command.awayteam.support.active.description>
+  <improvedbots.command.awayteam.disband>원정팀 해산</improvedbots.command.awayteam.disband>
+  <improvedbots.command.awayteam.disband.description>모든 승무원([count]명)을 원정팀에서 제외하고 이전 명령을 복원합니다.</improvedbots.command.awayteam.disband.description>
+  <improvedbots.awayteam.badge.tooltip>원정팀: [role]</improvedbots.awayteam.badge.tooltip>
+  <improvedbots.awayteam.settings.attackrange>원정팀 경비 교전 거리</improvedbots.awayteam.settings.attackrange>
+  <improvedbots.awayteam.settings.attackrange.tooltip>원정팀 경비 대원이 적을 추격할 수 있는 리더 또는 대기 위치로부터의 최대 거리(미터)입니다.</improvedbots.awayteam.settings.attackrange.tooltip>
+  <improvedbots.awayteam.settings.followdistance>파견대 추적 거리</improvedbots.awayteam.settings.followdistance>
+  <improvedbots.awayteam.settings.followdistance.tooltip>파견대원이 리더를 따라갈 때 유지하는 최대 거리(미터)입니다.</improvedbots.awayteam.settings.followdistance.tooltip>
+  <improvedbots.awayteam.chat.joinedsecurity>경비 역할로 원정팀에 합류합니다.</improvedbots.awayteam.chat.joinedsecurity>
+  <improvedbots.awayteam.chat.joinedsupport>원정팀에 합류합니다.</improvedbots.awayteam.chat.joinedsupport>
+  <improvedbots.awayteam.chat.switchedsecurity>원정팀 경비 역할로 전환합니다.</improvedbots.awayteam.chat.switchedsecurity>
+  <improvedbots.awayteam.chat.switchedsupport>원정팀 지원 역할로 전환합니다.</improvedbots.awayteam.chat.switchedsupport>
+  <improvedbots.awayteam.chat.left>원정팀에서 이탈합니다.</improvedbots.awayteam.chat.left>
+  <improvedbots.awayteam.chat.disbanded>원정팀이 해산되었습니다.</improvedbots.awayteam.chat.disbanded>
 </infotexts>

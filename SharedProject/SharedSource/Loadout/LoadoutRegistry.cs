@@ -114,7 +114,7 @@ public static class LoadoutRegistry
 
     public static bool Delete(string id, bool save = true)
     {
-        if (string.IsNullOrWhiteSpace(id)) { return false; }
+        if (string.IsNullOrWhiteSpace(id) || DefaultLoadouts.IsProtectedLoadoutId(id)) { return false; }
 
         bool removed;
         lock (SyncRoot)
@@ -168,6 +168,8 @@ public static class LoadoutRegistry
                     }
                 }
             }
+
+            EnsureProtectedLoadoutsLocked();
 
             if (save)
             {
@@ -236,6 +238,10 @@ public static class LoadoutRegistry
                 if (parsed.Count > 0)
                 {
                     Loadouts.AddRange(parsed);
+                    if (EnsureProtectedLoadoutsLocked())
+                    {
+                        SaveToDiskLocked();
+                    }
                     return;
                 }
             }
@@ -247,6 +253,17 @@ public static class LoadoutRegistry
 
         Loadouts.AddRange(DefaultLoadouts.CreateAll());
         SaveToDiskLocked();
+    }
+
+    private static bool EnsureProtectedLoadoutsLocked()
+    {
+        if (Loadouts.Any(l => DefaultLoadouts.IsProtectedLoadoutId(l.Id)))
+        {
+            return false;
+        }
+
+        Loadouts.Add(DefaultLoadouts.CreateAwayTeam());
+        return true;
     }
 
     private static void SaveToDiskLocked()

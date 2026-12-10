@@ -40,6 +40,7 @@
   <improvedbots.loadout.chat.missing>找不到：[items]</improvedbots.loadout.chat.missing>
   <improvedbots.loadout.chat.upgrade>正在更換品質更好的[itemname]。</improvedbots.loadout.chat.upgrade>
   <improvedbots.loadout.chat.gearup>正在整裝！</improvedbots.loadout.chat.gearup>
+  <improvedbots.loadout.chat.gearupitems>正在整裝：[items]</improvedbots.loadout.chat.gearupitems>
   <improvedbots.loadout.tooltip.loadouts>配裝：[loadouts]</improvedbots.loadout.tooltip.loadouts>
   <improvedbots.loadout.tooltip.willpickup>將拾取：</improvedbots.loadout.tooltip.willpickup>
   <improvedbots.loadout.tooltip.complete>已攜帶全部配裝物品。</improvedbots.loadout.tooltip.complete>
@@ -122,4 +123,26 @@
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>啟用後，空的砲塔彈藥箱會自動標記為拆解，以便擁有清理/拆解指令的AI船員前去拆解。</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>自動拆解空送貨箱</improvedbots.autodeconstruct.settings.deliverycrates>
   <improvedbots.autodeconstruct.settings.deliverycrates.tooltip>啟用後，商店送貨箱（即使裡面仍有物品）以及空的送貨箱會自動標記為拆解，以便擁有清理/拆解指令的AI船員前去拆解。</improvedbots.autodeconstruct.settings.deliverycrates.tooltip>
+  <improvedbots.command.awayteam>外勤小隊</improvedbots.command.awayteam>
+  <improvedbots.command.awayteam.description>將此船員指派至外勤小隊。隊員會跟隨你目前操控的外勤小隊成員，否則在原地駐守。</improvedbots.command.awayteam.description>
+  <improvedbots.command.awayteam.status.description>目前在外勤小隊中（[role]）。開啟以切換職責、移除或解散。</improvedbots.command.awayteam.status.description>
+  <improvedbots.command.awayteam.security>安保</improvedbots.command.awayteam.security>
+  <improvedbots.command.awayteam.security.description>以安保身分加入外勤小隊。主動迎擊隊長或駐守位置 [range] 公尺內的敵人。</improvedbots.command.awayteam.security.description>
+  <improvedbots.command.awayteam.security.active.description>目前擔任外勤小隊安保。點擊以移出外勤小隊。</improvedbots.command.awayteam.security.active.description>
+  <improvedbots.command.awayteam.support>支援</improvedbots.command.awayteam.support>
+  <improvedbots.command.awayteam.support.description>以支援身分加入外勤小隊。跟隨或駐守位置，並在受到威脅時進行自衛反擊。</improvedbots.command.awayteam.support.description>
+  <improvedbots.command.awayteam.support.active.description>目前擔任外勤小隊支援。點擊以移出外勤小隊。</improvedbots.command.awayteam.support.active.description>
+  <improvedbots.command.awayteam.disband>解散外勤小隊</improvedbots.command.awayteam.disband>
+  <improvedbots.command.awayteam.disband.description>將所有船員（[count]）移出外勤小隊並恢復其原先指令。</improvedbots.command.awayteam.disband.description>
+  <improvedbots.awayteam.badge.tooltip>外勤小隊：[role]</improvedbots.awayteam.badge.tooltip>
+  <improvedbots.awayteam.settings.attackrange>外勤小隊安保迎擊距離</improvedbots.awayteam.settings.attackrange>
+  <improvedbots.awayteam.settings.attackrange.tooltip>外勤小隊安保成員追擊敵人時距離隊長或駐守位置的最大距離（公尺）。</improvedbots.awayteam.settings.attackrange.tooltip>
+  <improvedbots.awayteam.settings.followdistance>外勤小隊跟隨距離</improvedbots.awayteam.settings.followdistance>
+  <improvedbots.awayteam.settings.followdistance.tooltip>外勤小隊成員在跟隨領隊時保持的最大距離（公尺）。</improvedbots.awayteam.settings.followdistance.tooltip>
+  <improvedbots.awayteam.chat.joinedsecurity>以安保身分加入外勤小隊。</improvedbots.awayteam.chat.joinedsecurity>
+  <improvedbots.awayteam.chat.joinedsupport>加入外勤小隊。</improvedbots.awayteam.chat.joinedsupport>
+  <improvedbots.awayteam.chat.switchedsecurity>切換為外勤小隊安保。</improvedbots.awayteam.chat.switchedsecurity>
+  <improvedbots.awayteam.chat.switchedsupport>切換為外勤小隊支援。</improvedbots.awayteam.chat.switchedsupport>
+  <improvedbots.awayteam.chat.left>離開外勤小隊。</improvedbots.awayteam.chat.left>
+  <improvedbots.awayteam.chat.disbanded>外勤小隊已解散。</improvedbots.awayteam.chat.disbanded>
 </infotexts>

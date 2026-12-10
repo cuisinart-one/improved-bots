@@ -40,6 +40,7 @@
   <improvedbots.loadout.chat.missing>Introuvable : [items]</improvedbots.loadout.chat.missing>
   <improvedbots.loadout.chat.upgrade>Échange contre un(e) meilleur(e) [itemname].</improvedbots.loadout.chat.upgrade>
   <improvedbots.loadout.chat.gearup>Je m'équipe !</improvedbots.loadout.chat.gearup>
+  <improvedbots.loadout.chat.gearupitems>Je m'équipe : [items]</improvedbots.loadout.chat.gearupitems>
   <improvedbots.loadout.tooltip.loadouts>Équipements : [loadouts]</improvedbots.loadout.tooltip.loadouts>
   <improvedbots.loadout.tooltip.willpickup>Va récupérer :</improvedbots.loadout.tooltip.willpickup>
   <improvedbots.loadout.tooltip.complete>Tous les objets de l'équipement sont déjà portés.</improvedbots.loadout.tooltip.complete>
@@ -122,4 +123,26 @@
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>Une fois activé, les caisses de munitions de tourelle vides sont automatiquement marquées pour déconstruction afin que les bots ayant l'ordre de nettoyage/déconstruction les déconstruisent.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Déconstruire les caisses de livraison vides</improvedbots.autodeconstruct.settings.deliverycrates>
   <improvedbots.autodeconstruct.settings.deliverycrates.tooltip>Une fois activé, les caisses de livraison du magasin (même si elles contiennent encore des objets) et les caisses de livraison vides sont automatiquement marquées pour déconstruction afin que les bots ayant l'ordre de nettoyage/déconstruction les déconstruisent.</improvedbots.autodeconstruct.settings.deliverycrates.tooltip>
+  <improvedbots.command.awayteam>Équipe d&apos;exploration</improvedbots.command.awayteam>
+  <improvedbots.command.awayteam.description>Affecte ce membre d&apos;équipage à l&apos;équipe d&apos;exploration. Les membres suivent le membre de l&apos;équipe que vous contrôlez et tiennent leur position sinon.</improvedbots.command.awayteam.description>
+  <improvedbots.command.awayteam.status.description>Actuellement dans l&apos;équipe d&apos;exploration ([role]). Ouvrez pour changer de rôle, retirer ou dissoudre.</improvedbots.command.awayteam.status.description>
+  <improvedbots.command.awayteam.security>Sécurité</improvedbots.command.awayteam.security>
+  <improvedbots.command.awayteam.security.description>Affecte à l&apos;équipe d&apos;exploration en tant que Sécurité. Engage activement les ennemis à moins de [range] m du chef ou de la position tenue.</improvedbots.command.awayteam.security.description>
+  <improvedbots.command.awayteam.security.active.description>Actuellement affecté en tant que Sécurité de l&apos;équipe d&apos;exploration. Cliquez pour retirer de l&apos;équipe.</improvedbots.command.awayteam.security.active.description>
+  <improvedbots.command.awayteam.support>Soutien</improvedbots.command.awayteam.support>
+  <improvedbots.command.awayteam.support.description>Affecte à l&apos;équipe d&apos;exploration en tant que Soutien. Suit ou tient sa position et riposte défensivement en cas de menace.</improvedbots.command.awayteam.support.description>
+  <improvedbots.command.awayteam.support.active.description>Actuellement affecté en tant que Soutien de l&apos;équipe d&apos;exploration. Cliquez pour retirer de l&apos;équipe.</improvedbots.command.awayteam.support.active.description>
+  <improvedbots.command.awayteam.disband>Dissoudre l&apos;équipe d&apos;exploration</improvedbots.command.awayteam.disband>
+  <improvedbots.command.awayteam.disband.description>Retire tous les membres d&apos;équipage ([count]) de l&apos;équipe d&apos;exploration et restaure leurs ordres précédents.</improvedbots.command.awayteam.disband.description>
+  <improvedbots.awayteam.badge.tooltip>Équipe d&apos;exploration : [role]</improvedbots.awayteam.badge.tooltip>
+  <improvedbots.awayteam.settings.attackrange>Portée d&apos;attaque de la Sécurité de l&apos;équipe d&apos;exploration</improvedbots.awayteam.settings.attackrange>
+  <improvedbots.awayteam.settings.attackrange.tooltip>Distance maximale (en mètres) depuis le chef ou la position tenue sur laquelle les membres Sécurité poursuivront les ennemis.</improvedbots.awayteam.settings.attackrange.tooltip>
+  <improvedbots.awayteam.settings.followdistance>Distance de suivi de l'équipe d'exploration</improvedbots.awayteam.settings.followdistance>
+  <improvedbots.awayteam.settings.followdistance.tooltip>Distance maximale (en mètres) que les membres de l'équipe d'exploration gardent derrière le chef lorsqu'ils le suivent.</improvedbots.awayteam.settings.followdistance.tooltip>
+  <improvedbots.awayteam.chat.joinedsecurity>Je rejoins l&apos;équipe d&apos;exploration en tant que sécurité.</improvedbots.awayteam.chat.joinedsecurity>
+  <improvedbots.awayteam.chat.joinedsupport>Je rejoins l&apos;équipe d&apos;exploration.</improvedbots.awayteam.chat.joinedsupport>
+  <improvedbots.awayteam.chat.switchedsecurity>Je passe en sécurité de l&apos;équipe d&apos;exploration.</improvedbots.awayteam.chat.switchedsecurity>
+  <improvedbots.awayteam.chat.switchedsupport>Je passe en soutien de l&apos;équipe d&apos;exploration.</improvedbots.awayteam.chat.switchedsupport>
+  <improvedbots.awayteam.chat.left>Je quitte l&apos;équipe d&apos;exploration.</improvedbots.awayteam.chat.left>
+  <improvedbots.awayteam.chat.disbanded>Équipe d&apos;exploration dissoute.</improvedbots.awayteam.chat.disbanded>
 </infotexts>

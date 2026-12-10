@@ -359,7 +359,7 @@ internal static class LoadoutEditor
 
         if (_deleteButton != null)
         {
-            _deleteButton.Enabled = all.Count > 1;
+            _deleteButton.Enabled = all.Count > 1 && !DefaultLoadouts.IsProtectedLoadoutId(_editingCopy?.Id);
         }
 
         var selected = all.FirstOrDefault(l => string.Equals(l.Id, _selectedId, StringComparison.OrdinalIgnoreCase)) ?? all[0];
@@ -382,9 +382,15 @@ internal static class LoadoutEditor
 
     private static void RebuildRightPaneContents()
     {
+        bool isProtected = DefaultLoadouts.IsProtectedLoadoutId(_editingCopy?.Id);
+        if (_deleteButton != null)
+        {
+            _deleteButton.Enabled = LoadoutRegistry.GetAll().Count > 1 && !isProtected;
+        }
         if (_nameBox != null)
         {
             _nameBox.Text = _editingCopy?.Name ?? string.Empty;
+            _nameBox.Enabled = !isProtected;
         }
 
         RebuildWearableSlots();
@@ -623,6 +629,7 @@ internal static class LoadoutEditor
     private static void DeleteSelectedLoadout()
     {
         if (_editingCopy == null) { return; }
+        if (DefaultLoadouts.IsProtectedLoadoutId(_editingCopy.Id)) { return; }
         if (LoadoutRegistry.GetAll().Count <= 1) { return; }
         string idToDelete = _editingCopy.Id;
         _selectedId = null;
