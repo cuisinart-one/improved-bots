@@ -7,9 +7,12 @@ using Microsoft.Xna.Framework;
 namespace ImprovedBots.Testing;
 
 /// <summary>
-/// Vanilla pauses singleplayer whenever the debug console is open, which freezes live DebugBridge
-/// scenarios while the console is visible. Keep the game simulating so we can watch bots with the
-/// console open; explicit pause (P / <c>pause</c> command / pause menu) still works.
+/// Vanilla sets <see cref="GameMain.Paused"/> from <c>DebugConsole.IsOpen</c> mid-<see cref="GameMain.Update"/>,
+/// then skips <c>Screen.Selected.Update</c> for that fixed step. A postfix on <see cref="GameMain.Update"/>
+/// is too late — the frame's simulation already ran (or didn't). Instead, clear the pause flag in a
+/// postfix on <c>DebugConsole.Update</c>, which vanilla calls immediately before the
+/// <c>if (!Paused) Screen.Selected.Update</c> check.
+/// Explicit pause (P / <c>pause</c> command / pause menu / settings) still works.
 /// </summary>
 internal static class DebugConsolePausePatch
 {
@@ -23,16 +26,29 @@ internal static class DebugConsolePausePatch
         if (_harmony != null) { return; }
 
         var consoleType = typeof(GameMain).Assembly.GetType("Barotrauma.DebugConsole");
-        _consoleIsOpen = consoleType?.GetProperty("IsOpen", BindingFlags.Public | BindingFlags.Static);
-        _consolePaused = consoleType?.GetField("Paused", BindingFlags.Public | BindingFlags.Static);
+        if (consoleType == null)
+        {
+            Plugin.DebugConsole.NewMessage(
+                "[ImprovedBots] DebugConsolePausePatch: DebugConsole type not found.",
+                Color.Orange);
+            return;
+        }
+
+        _consoleIsOpen = consoleType.GetProperty("IsOpen", BindingFlags.Public | BindingFlags.Static);
+        _consolePaused = consoleType.GetField("Paused", BindingFlags.Public | BindingFlags.Static);
         _pausedRef = AccessTools.FieldRefAccess<GameMain, bool>("<Paused>k__BackingField");
 
-        _harmony = new Harmony("ImprovedBots.Testing.DebugConsolePausePatch");
-        var update = AccessTools.Method(typeof(GameMain), "Update", new[] { typeof(GameTime) });
-        if (update != null)
+        var consoleUpdate = AccessTools.Method(consoleType, "Update", new[] { typeof(float) });
+        if (consoleUpdate == null)
         {
-            _harmony.Patch(update, postfix: new HarmonyMethod(typeof(DebugConsolePausePatch), nameof(UpdatePostfix)));
+            Plugin.DebugConsole.NewMessage(
+                "[ImprovedBots] DebugConsolePausePatch: DebugConsole.Update(float) not found.",
+                Color.Orange);
+            return;
         }
+
+        _harmony = new Harmony("ImprovedBots.Testing.DebugConsolePausePatch");
+        _harmony.Patch(consoleUpdate, postfix: new HarmonyMethod(typeof(DebugConsolePausePatch), nameof(DebugConsoleUpdatePostfix)));
 
         Plugin.DebugConsole.NewMessage(
             "[ImprovedBots] Debug console will no longer pause singleplayer (DEBUG). Use P or the pause menu to pause.",
@@ -48,19 +64,24 @@ internal static class DebugConsolePausePatch
         _consolePaused = null;
     }
 
-    private static void UpdatePostfix(GameMain __instance)
+    private static void DebugConsoleUpdatePostfix()
     {
-        if (_pausedRef == null || __instance == null || _consoleIsOpen == null) { return; }
+        if (_pausedRef == null || _consoleIsOpen == null) { return; }
+
+        var game = GameMain.Instance;
+        if (game == null) { return; }
+
+        // Only override the "console is open" auto-pause.
         if (_consoleIsOpen.GetValue(null) is not true) { return; }
 
-        // Respect intentional pauses.
+        // Respect intentional pauses (P key / `pause` command).
         if (_consolePaused?.GetValue(null) is true) { return; }
         if (GUI.PauseMenuOpen || GUI.SettingsMenuOpen) { return; }
         if (GameMain.NetworkMember != null) { return; }
 
-        if (__instance.Paused)
+        if (game.Paused)
         {
-            _pausedRef(__instance) = false;
+            _pausedRef(game) = false;
         }
     }
 }
