@@ -114,10 +114,6 @@
   <improvedbots.permission.managebots.required>Требуется разрешение «Управление талантами ботов».</improvedbots.permission.managebots.required>
   <improvedbots.lootcorpses.settings.usescooter>Брать подводный скутер</improvedbots.lootcorpses.settings.usescooter>
   <improvedbots.lootcorpses.settings.usescooter.tooltip>Если включено, боты будут брать доступный заряженный подводный скутер перед выходом за добычей с трупов (если у них ещё нет скутера) и возвращать его на прежнее место по завершении.</improvedbots.lootcorpses.settings.usescooter.tooltip>
-  <improvedbots.scooter.settings.restrictnearsub>Ограничить скутеры ботов у подлодки</improvedbots.scooter.settings.restrictnearsub>
-  <improvedbots.scooter.settings.restrictnearsub.tooltip>Запрещает ботам использовать подводные скутеры в пределах заданной дистанции от подлодки, чтобы они не застревали у корпуса.</improvedbots.scooter.settings.restrictnearsub.tooltip>
-  <improvedbots.scooter.settings.mindistance>Мин. дистанция скутера ботов</improvedbots.scooter.settings.mindistance>
-  <improvedbots.scooter.settings.mindistance.tooltip>Минимальная дистанция от подлодки (в метрах), с которой ботам разрешено использовать подводные скутеры.</improvedbots.scooter.settings.mindistance.tooltip>
   <improvedbots.autodeconstruct.settings.emptyammoboxes>Автоматически разбирать пустые ящики для боеприпасов</improvedbots.autodeconstruct.settings.emptyammoboxes>
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>Если включено, пустые ящики с боеприпасами турелей автоматически помечаются для разборки, чтобы боты с приказом уборки/разборки разобрали их.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Автоматически разбирать пустые грузовые ящики</improvedbots.autodeconstruct.settings.deliverycrates>
@@ -139,7 +135,6 @@
   <improvedbots.loot.chat.nodivinggear>Не могу выйти за добычей без скафандра и кислорода.</improvedbots.loot.chat.nodivinggear>
   <improvedbots.settings.header.loot>Мародёрство</improvedbots.settings.header.loot>
   <improvedbots.settings.header.lootcorpses>Обыск трупов</improvedbots.settings.header.lootcorpses>
-  <improvedbots.settings.header.divingscooter>Безопасность скутеров</improvedbots.settings.header.divingscooter>
   <improvedbots.settings.header.autodeconstruct>Авторазборка</improvedbots.settings.header.autodeconstruct>
   <improvedbots.command.mineresources>Добывать ресурсы</improvedbots.command.mineresources>
   <improvedbots.command.mineresources.description>Приказать этому боту выплыть наружу и добывать руду и растения в радиусе [range] м от подлодки.</improvedbots.command.mineresources.description>

@@ -44,10 +44,6 @@ Configure submarine-wide `Min` and `Max` stock targets for craftable or deconstr
 
 Order a bot from the Extended Commands radial menu (**Loot corpses**) to suit up, optionally grab an available charged diving scooter (returning it when done), swim outside, and loot dead monsters and non-friendly humans within a configurable radius of the submarine (default `100 m`, adjustable from `10–300 m` under **Settings → Mod Settings → ImprovedBots**). Bots visit nearby corpses nearest-first, prefer stackable items already carried in their inventory, pack items into backpacks/toolbelts and pockets, abort early if space, oxygen, or health runs low, and return inside to stow their diving suit before dropping the loot on the floor. Clicking **Loot corpses** again recalls the bot early.
 
-### Diving Scooter Safety
-
-An independent setting (**Restrict Bot Scooters Near Sub**, enabled by default, with a `1–100 m` **Bot Scooter Min Distance** slider defaulting to `10 m` under **Settings → Mod Settings → ImprovedBots**) prevents bots from using diving scooters near the submarine so vanilla scooter steering does not drive them into the hull.
-
 ### Auto-Deconstruct Empty Ammo Boxes & Delivery Crates
 
 Two optional checkboxes under **Settings → Mod Settings → ImprovedBots** (**Auto-Deconstruct Empty Ammo Boxes** and **Auto-Deconstruct Delivery Crates**) automatically mark eligible empty turret ammo boxes, store delivery crates (even if they still contain items; their contents are safely ejected by the Deconstructor), and empty delivery crates for deconstruction so bots with the deconstruct/cleanup order handle them. Regular non-empty storage crates and cargo mission crates are always left untouched.

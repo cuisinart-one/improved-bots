@@ -114,10 +114,6 @@
   <improvedbots.permission.managebots.required>需要“管理机器人天赋”权限。</improvedbots.permission.managebots.required>
   <improvedbots.lootcorpses.settings.usescooter>携带水下推进器</improvedbots.lootcorpses.settings.usescooter>
   <improvedbots.lootcorpses.settings.usescooter.tooltip>启用后，机器人在游出潜艇搜刮尸体前会先拿取一个可用的有电水下推进器（若身上尚无推进器），并在完成后将其放回原处。</improvedbots.lootcorpses.settings.usescooter.tooltip>
-  <improvedbots.scooter.settings.restrictnearsub>限制机器人在潜艇附近使用推进器</improvedbots.scooter.settings.restrictnearsub>
-  <improvedbots.scooter.settings.restrictnearsub.tooltip>防止机器人在距离潜艇设定范围内使用水下推进器，以免卡在船体上。</improvedbots.scooter.settings.restrictnearsub.tooltip>
-  <improvedbots.scooter.settings.mindistance>机器人推进器最小距离</improvedbots.scooter.settings.mindistance>
-  <improvedbots.scooter.settings.mindistance.tooltip>允许机器人使用水下推进器前距离潜艇的最小距离（米）。</improvedbots.scooter.settings.mindistance.tooltip>
   <improvedbots.autodeconstruct.settings.emptyammoboxes>自动拆解空弹药箱</improvedbots.autodeconstruct.settings.emptyammoboxes>
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>启用后，空的炮塔弹药箱会自动标记为拆解，以便拥有清理/拆解指令的AI船员前去拆解。</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>自动拆解空送货箱</improvedbots.autodeconstruct.settings.deliverycrates>
@@ -139,7 +135,6 @@
   <improvedbots.loot.chat.nodivinggear>没有潜水服和氧气，无法出舱搜刮。</improvedbots.loot.chat.nodivinggear>
   <improvedbots.settings.header.loot>搜刮</improvedbots.settings.header.loot>
   <improvedbots.settings.header.lootcorpses>搜刮尸体</improvedbots.settings.header.lootcorpses>
-  <improvedbots.settings.header.divingscooter>推进器安全</improvedbots.settings.header.divingscooter>
   <improvedbots.settings.header.autodeconstruct>自动拆解</improvedbots.settings.header.autodeconstruct>
   <improvedbots.command.mineresources>开采资源</improvedbots.command.mineresources>
   <improvedbots.command.mineresources.description>命令该机器人出舱开采潜艇 [range] 米内的矿石和植物。</improvedbots.command.mineresources.description>

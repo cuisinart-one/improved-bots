@@ -36,4 +36,6 @@ Workspace skills under `.agents/skills/` cover the interactive game loop:
 
 ## Feature Specifications
 
-Feature specifications can be found in docs\featrures. When extending a feature or adding test scenarios, ensure that you update the file.
+Feature specifications live under `docs/features/`. When extending a feature or adding test scenarios, update the matching file.
+
+- **No design journey:** Specs describe the **current** design only. Do not keep narratives about approaches tried, superseded implementations, removed features, or “we used to do X.” Delete obsolete sections when replacing them; release history belongs in `CHANGELOG.md`, not feature docs.

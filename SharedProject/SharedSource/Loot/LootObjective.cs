@@ -4,8 +4,9 @@ using System.Linq;
 using ImprovedBots.Common;
 using ImprovedBots.Core.Loot;
 using ImprovedBots.Core.Looting;
-using ImprovedBots.Core.Spatial;
 using ImprovedBots.LootCorpses;
+using ImprovedBots.MineResources;
+using ImprovedBots.Navigation;
 using Barotrauma;
 using Barotrauma.Items.Components;
 using Microsoft.Xna.Framework;
@@ -22,6 +23,7 @@ public sealed class LootObjective : AIObjective
     private const float RecheckIntervalSeconds = 1.0f;
     private const float StuckTimeoutSeconds = 12.0f;
     private const float StuckProgressThreshold = 40.0f;
+    private const float ReturnStuckTimeoutSeconds = 8.0f;
     private const int MaxTargetGoToAttempts = 3;
     private const int MaxDryHullAttempts = 3;
     private const int MaxDropRetries = 6;
@@ -85,9 +87,14 @@ public sealed class LootObjective : AIObjective
     private int _dryHullAttempts;
     private int _dropRetries;
     private Vector2 _lastProgressPos;
-    private bool _usingOutsideDirectSwim;
-    private bool _navigatingClearanceWaypoint;
-    private Vector2 _activeClearancePos;
+    private bool _exitingHomeSub;
+    private float _airlockNudgeCooldown;
+    private bool _enteringForeignSub;
+    private bool _returnUseAirlockFallback;
+    private float _returnStuckTimer;
+    private Vector2 _returnLastProgressPos;
+    private bool _forceDirectAirlockReturn;
+    private readonly OpenWaterNavigator _openWaterNav = new();
 
     public LootObjective(
         Character character,
@@ -183,6 +190,7 @@ public sealed class LootObjective : AIObjective
         RemoveSubObjective(ref _returnObjective);
         RemoveSubObjective(ref _stowSuitObjective);
         RemoveSubObjective(ref _oxygenGearObjective);
+        _openWaterNav.Reset();
         ClearAllTrackedLootRegistrations();
         Phase = LootPhase.Completed;
         LastTransitionReason = "cancelled_immediately";
@@ -194,8 +202,16 @@ public sealed class LootObjective : AIObjective
     {
         if (next != LootPhase.GoingToTarget)
         {
-            _navigatingClearanceWaypoint = false;
-            _usingOutsideDirectSwim = false;
+            _exitingHomeSub = false;
+            _enteringForeignSub = false;
+        }
+        _openWaterNav.Reset();
+        if (next == LootPhase.ReturningToSub)
+        {
+            _returnUseAirlockFallback = false;
+            _forceDirectAirlockReturn = false;
+            _returnStuckTimer = 0f;
+            _returnLastProgressPos = character.WorldPosition;
         }
         if (next is LootPhase.ReturningToSub or LootPhase.DroppingLoot or LootPhase.Idle)
         {
@@ -220,6 +236,177 @@ public sealed class LootObjective : AIObjective
     }
 
     protected override bool CheckObjectiveState() => Phase == LootPhase.Completed;
+
+    public override void Update(float deltaTime)
+    {
+        base.Update(deltaTime);
+
+        if (character.Removed || character.IsDead || character.IsPlayer ||
+            Phase is LootPhase.Idle or LootPhase.Completed)
+        {
+            return;
+        }
+
+        if (character.CurrentHull == null)
+        {
+            // Once the bot exits our airlock into open water, hand off immediately to OpenWaterNavigator.
+            if (Phase == LootPhase.GoingToTarget && _exitingHomeSub && _goToObjective != null)
+            {
+                _exitingHomeSub = false;
+                RemoveSubObjective(ref _goToObjective);
+                _openWaterNav.Reset();
+            }
+        }
+        else
+        {
+            _openWaterNav.Reset();
+            if (_enteringForeignSub && _goToObjective != null)
+            {
+                _enteringForeignSub = false;
+                RemoveSubObjective(ref _goToObjective);
+            }
+        }
+
+        // Barotrauma's AIObjective.TryComplete skips Act() whenever a sub-objective is active,
+        // so run critical safety, arrival, and stuck watchdogs here in Update().
+        if (Phase == LootPhase.GoingToTarget && _goToObjective != null)
+        {
+            MonitorGoingToTarget(deltaTime);
+        }
+        else if (Phase == LootPhase.ReturningToSub && _returnObjective != null)
+        {
+            MonitorReturningToSub(deltaTime);
+        }
+    }
+
+    private void MonitorGoingToTarget(float deltaTime)
+    {
+        if (_targetEntity == null || _targetEntity.Removed)
+        {
+            ReleaseCurrentTargetReservation();
+            RemoveSubObjective(ref _goToObjective);
+            _targetEntity = null;
+            TransitionTo(LootPhase.SelectingTarget, "target_removed");
+            return;
+        }
+
+        _homeSub = BotLootAndReturnHelpers.ResolveHomeSub(character, out var allowedSubs);
+        bool insideHomeSub = character.CurrentHull != null &&
+                             character.Submarine != null &&
+                             allowedSubs.Contains(character.Submarine);
+
+        if (!insideHomeSub && BotLootAndReturnHelpers.IsLowOxygenOrHealth(
+                character,
+                LootConfig.MinHealthAbortPercent,
+                LootConfig.MinOxygenAbortRatio))
+        {
+            ReleaseCurrentTargetReservation();
+            RemoveSubObjective(ref _goToObjective);
+            _targetEntity = null;
+            TransitionTo(LootPhase.ReturningToSub, "low_oxygen_or_health_en_route");
+            return;
+        }
+
+        _recheckTimer -= deltaTime;
+        if (_recheckTimer <= 0f)
+        {
+            _recheckTimer = RecheckIntervalSeconds;
+            double now = Timing.TotalTimeUnpaused;
+            LootCoordinator.Reservations.Renew(_targetEntity.ID, character.ID, now);
+
+            if (!IsCurrentTargetStillValid(allowedSubs, now))
+            {
+                ReleaseCurrentTargetReservation();
+                RemoveSubObjective(ref _goToObjective);
+                _targetEntity = null;
+                TransitionTo(LootPhase.SelectingTarget, "target_invalidated");
+                return;
+            }
+        }
+
+        if (LootHelpers.IsWithinLootReach(character, _targetEntity))
+        {
+            RemoveSubObjective(ref _goToObjective);
+            TransitionTo(LootPhase.LootingTarget, "arrived_within_reach");
+            return;
+        }
+
+        if (character.CurrentHull != null && _exitingHomeSub)
+        {
+            _airlockNudgeCooldown = Math.Max(0f, _airlockNudgeCooldown - deltaTime);
+            bool pathFinishedInside = character.AIController?.SteeringManager is IndoorsSteeringManager ism &&
+                                      (ism.CurrentPath == null || ism.CurrentPath.Finished);
+            if (pathFinishedInside && _airlockNudgeCooldown <= 0f)
+            {
+                _airlockNudgeCooldown = 1.5f;
+                OutsideNavigationHelpers.TryOpenNearbyExteriorDoor(character, out _);
+                if (character.AIController?.SteeringManager is IndoorsSteeringManager ismReset)
+                {
+                    ismReset.ResetPath();
+                }
+            }
+        }
+
+        if (character.CurrentHull == null)
+        {
+            float movedSq = Vector2.DistanceSquared(character.WorldPosition, _lastProgressPos);
+            if (movedSq >= StuckProgressThreshold * StuckProgressThreshold)
+            {
+                _lastProgressPos = character.WorldPosition;
+                _stuckTimer = 0f;
+            }
+            else
+            {
+                _stuckTimer += deltaTime;
+                if (_stuckTimer >= StuckTimeoutSeconds)
+                {
+                    _skippedTargetIds.Add(_targetEntity.ID);
+                    ReleaseCurrentTargetReservation();
+                    RemoveSubObjective(ref _goToObjective);
+                    _targetEntity = null;
+                    TransitionTo(LootPhase.SelectingTarget, "stuck_timeout");
+                }
+            }
+        }
+    }
+
+    private void MonitorReturningToSub(float deltaTime)
+    {
+        _homeSub = BotLootAndReturnHelpers.ResolveHomeSub(character, out var allowedSubs);
+        if (character.CurrentHull != null &&
+            character.Submarine != null &&
+            allowedSubs.Contains(character.Submarine))
+        {
+            RemoveSubObjective(ref _returnObjective);
+            DecidePostReturnPhase(allowedSubs);
+            return;
+        }
+
+        if (character.CurrentHull != null)
+        {
+            _returnStuckTimer = 0f;
+            _returnLastProgressPos = character.WorldPosition;
+            return;
+        }
+
+        float movedSq = Vector2.DistanceSquared(character.WorldPosition, _returnLastProgressPos);
+        if (movedSq >= StuckProgressThreshold * StuckProgressThreshold)
+        {
+            _returnLastProgressPos = character.WorldPosition;
+            _returnStuckTimer = 0f;
+            return;
+        }
+
+        _returnStuckTimer += deltaTime;
+        if (_returnStuckTimer >= ReturnStuckTimeoutSeconds)
+        {
+            _returnStuckTimer = 0f;
+            _returnLastProgressPos = character.WorldPosition;
+            _returnUseAirlockFallback = !_returnUseAirlockFallback;
+            _forceDirectAirlockReturn = _returnUseAirlockFallback;
+            RemoveSubObjective(ref _returnObjective);
+        }
+    }
 
     protected override void Act(float deltaTime)
     {
@@ -252,7 +439,7 @@ public sealed class LootObjective : AIObjective
                 break;
 
             case LootPhase.ReturningToSub:
-                ActReturningToSub();
+                ActReturningToSub(deltaTime);
                 break;
 
             case LootPhase.MovingToDryHull:
@@ -383,8 +570,6 @@ public sealed class LootObjective : AIObjective
             _stuckTimer = 0f;
             _recheckTimer = RecheckIntervalSeconds;
             _retryGoToCooldown = 0f;
-            _usingOutsideDirectSwim = false;
-            _navigatingClearanceWaypoint = false;
             RemoveSubObjective(ref _goToObjective);
             TransitionTo(LootPhase.GoingToTarget, "target_selected");
             return;
@@ -463,193 +648,353 @@ public sealed class LootObjective : AIObjective
             return;
         }
 
-        if (_goToObjective != null)
-        {
-            float movedSq = Vector2.DistanceSquared(character.WorldPosition, _lastProgressPos);
-            if (movedSq >= StuckProgressThreshold * StuckProgressThreshold)
-            {
-                _lastProgressPos = character.WorldPosition;
-                _stuckTimer = 0f;
-            }
-            else
-            {
-                _stuckTimer += deltaTime;
-                if (_stuckTimer >= StuckTimeoutSeconds)
-                {
-                    if (character.CurrentHull == null && !_usingOutsideDirectSwim)
-                    {
-                        _usingOutsideDirectSwim = true;
-                        _stuckTimer = 0f;
-                        _lastProgressPos = character.WorldPosition;
-                        RemoveSubObjective(ref _goToObjective);
-                        return;
-                    }
-
-                    _skippedTargetIds.Add(_targetEntity.ID);
-                    ReleaseCurrentTargetReservation();
-                    RemoveSubObjective(ref _goToObjective);
-                    _targetEntity = null;
-                    TransitionTo(LootPhase.SelectingTarget, "stuck_timeout");
-                    return;
-                }
-            }
-        }
-
         if (_retryGoToCooldown > 0f)
         {
             _retryGoToCooldown -= deltaTime;
             return;
         }
 
-        if (character.CurrentHull == null && _homeSub != null)
+        if (_goToObjective != null)
         {
-            var subBounds = BotLootAndReturnHelpers.GetSubWorldBounds(_homeSub);
-            Vector2 targetPos = _targetEntity.WorldPosition;
-            var clearance = SubClearanceNavigator.GetClearanceWaypoint(
-                character.WorldPosition.X,
-                character.WorldPosition.Y,
-                targetPos.X,
-                targetPos.Y,
-                subBounds);
+            return;
+        }
 
-            if (clearance.HasValue)
+        Entity target = _targetEntity;
+        Submarine? targetSub = ResolveTargetSubmarine(target);
+        bool targetInsideHomeSub = targetSub != null && allowedSubs.Contains(targetSub);
+        bool targetInForeignSub = targetSub != null && !allowedSubs.Contains(targetSub);
+        float reach = GetTargetReach(target);
+
+        // OUTSIDE IN OPEN WATER: unified 2D A* navigator routes around subs, wrecks, and cave walls.
+        if (character.CurrentHull == null)
+        {
+            if (targetInForeignSub && targetSub != null)
             {
-                var nextPos = new Vector2(clearance.Value.X, clearance.Value.Y);
-                if (!_navigatingClearanceWaypoint || Vector2.DistanceSquared(_activeClearancePos, nextPos) > 150f * 150f)
+                ISpatialEntity? entryTarget = OutsideNavigationHelpers.FindBestSubEntryTarget(
+                    character, targetSub, target.WorldPosition);
+                if (entryTarget == null)
                 {
-                    _navigatingClearanceWaypoint = true;
-                    _activeClearancePos = nextPos;
-                    RemoveSubObjective(ref _goToObjective);
+                    SkipCurrentTarget("foreign_sub_no_entry");
+                    return;
                 }
+
+                float distToEntry = Vector2.Distance(character.WorldPosition, entryTarget.WorldPosition);
+                if (distToEntry <= 220f)
+                {
+                    _enteringForeignSub = true;
+                    _openWaterNav.Reset();
+                    Submarine targetForeignSub = targetSub;
+                    TryAddSubObjective(
+                        ref _goToObjective,
+                        () => new AIObjectiveGoTo(
+                            entryTarget,
+                            character,
+                            objectiveManager,
+                            repeat: false,
+                            getDivingGearIfNeeded: false,
+                            minimumCloseEnoughDistance: 60f)
+                        {
+                            AllowGoingOutside = true,
+                            IgnoreIfTargetDead = false,
+                            UsePathingOutside = false,
+                            SpeakIfFails = false,
+                            requiredCondition = () => character.CurrentHull != null && character.Submarine == targetForeignSub
+                        },
+                        onCompleted: () =>
+                        {
+                            _enteringForeignSub = false;
+                            RemoveSubObjective(ref _goToObjective);
+                        },
+                        onAbandon: () =>
+                        {
+                            _enteringForeignSub = false;
+                            RemoveSubObjective(ref _goToObjective);
+                            SkipCurrentTarget("enter_foreign_sub_abandoned");
+                        });
+                    return;
+                }
+
+                var foreignStatus = _openWaterNav.Step(
+                    character,
+                    entryTarget.WorldPosition,
+                    goalAcceptanceRadius: 160f,
+                    deltaTime,
+                    allowScooter: false,
+                    ignoreHullForGoalSub: targetSub);
+
+                if (foreignStatus == OpenWaterNavStatus.Unreachable)
+                {
+                    SkipCurrentTarget("astar_unreachable");
+                }
+                return;
             }
-            else if (_navigatingClearanceWaypoint)
+
+            Vector2 goalPos = target is Character corpseApproach
+                ? LootCorpsesHelpers.FindBestApproachEntity(character, corpseApproach).WorldPosition
+                : ResolveApproachWorldPosition(target);
+            bool canBreak = MineResourcesHelpers.HasUsablePlasmaCutter(character) &&
+                            MineResourcesHelpers.FindEquippedNonPocketableScooter(character) == null;
+            var status = _openWaterNav.Step(
+                character,
+                goalPos,
+                goalAcceptanceRadius: MathF.Max(reach * 0.85f, 120f),
+                deltaTime,
+                allowScooter: false,
+                canBreakObstacles: canBreak);
+
+            if (status == OpenWaterNavStatus.BreakObstacle)
             {
-                _navigatingClearanceWaypoint = false;
-                RemoveSubObjective(ref _goToObjective);
+                var cutResult = _openWaterNav.CutPendingObstacle(character, deltaTime);
+                if (cutResult is ObstacleCutResult.CannotCut or ObstacleCutResult.TimedOut)
+                {
+                    SkipCurrentTarget("obstacle_cut_failed");
+                }
+                return;
+            }
+
+            if (status == OpenWaterNavStatus.Arrived)
+            {
+                TransitionTo(LootPhase.LootingTarget, "astar_arrived");
+            }
+            else if (status == OpenWaterNavStatus.Unreachable)
+            {
+                SkipCurrentTarget("astar_unreachable");
+            }
+            return;
+        }
+
+        // INSIDE: find diving gear if needed before exiting.
+        if (insideHomeSub && !targetInsideHomeSub && !character.IsImmuneToPressure &&
+            !HumanAIController.HasDivingSuit(
+                character,
+                AIObjectiveFindDivingGear.GetMinOxygen(character),
+                requireSuitablePressureProtection: false))
+        {
+            bool hasSuitedUsableOxygen =
+                _oxygenPrepAttemptedThisTrip &&
+                HumanAIController.HasDivingSuit(
+                    character,
+                    conditionPercentage: 0f,
+                    requireOxygenTank: false,
+                    requireSuitablePressureProtection: false) &&
+                BotLootAndReturnHelpers.GetTotalOxygenRatio(character) >= LootConfig.MinOxygenAbortRatio;
+
+            if (!hasSuitedUsableOxygen)
+            {
+                TryAddSubObjective(
+                    ref _oxygenGearObjective,
+                    () => new AIObjectiveFindDivingGear(character, needsDivingSuit: true, objectiveManager),
+                    onCompleted: () => RemoveSubObjective(ref _oxygenGearObjective),
+                    onAbandon: () =>
+                    {
+                        RemoveSubObjective(ref _oxygenGearObjective);
+                        bool stillLacksSuit = !character.IsImmuneToPressure &&
+                                              !HumanAIController.HasDivingSuit(
+                                                  character,
+                                                  AIObjectiveFindDivingGear.GetMinOxygen(character),
+                                                  requireSuitablePressureProtection: false);
+                        if (stillLacksSuit)
+                        {
+                            character.Speak(
+                                Localization.Get(
+                                    "improvedbots.loot.chat.nodivinggear",
+                                    "Cannot go outside to loot without a diving suit and oxygen."),
+                                identifier: "improvedbots.loot.nodivinggear".ToIdentifier(),
+                                minDurationBetweenSimilar: 10f);
+                            ReleaseCurrentTargetReservation();
+                            _targetEntity = null;
+                            _noSuitRetryUntil = Timing.TotalTimeUnpaused + 15.0;
+                            TransitionTo(LootPhase.Idle, "goto_abandoned_no_suit");
+                        }
+                    });
+                return;
             }
         }
 
-        if (_goToObjective == null)
+        // Exit home sub via nearest exterior airlock waypoint so OpenWaterNavigator takes over outside.
+        if (insideHomeSub && !targetInsideHomeSub && _homeSub != null)
         {
-            if (_navigatingClearanceWaypoint)
+            WayPoint? exitWp = OutsideNavigationHelpers.FindNearestExteriorWaypoint(_homeSub, target.WorldPosition);
+            if (exitWp != null)
             {
-                Vector2 clearancePos = _activeClearancePos;
+                _exitingHomeSub = true;
+                _airlockNudgeCooldown = 0.8f;
+                WayPoint capturedExitWp = exitWp;
                 TryAddSubObjective(
                     ref _goToObjective,
                     () => new AIObjectiveGoTo(
-                        new OrderTarget(clearancePos, hull: null),
+                        capturedExitWp,
                         character,
                         objectiveManager,
                         repeat: false,
                         getDivingGearIfNeeded: true,
-                        minimumCloseEnoughDistance: 120f)
+                        minimumCloseEnoughDistance: 60f)
                     {
                         AllowGoingOutside = true,
-                        UsePathingOutside = false,
-                        SpeakIfFails = false
+                        IgnoreIfTargetDead = false,
+                        SpeakIfFails = false,
+                        endNodeFilter = node => node.Waypoint == capturedExitWp,
+                        requiredCondition = () => character.CurrentHull == null
                     },
                     onCompleted: () =>
                     {
                         RemoveSubObjective(ref _goToObjective);
-                        _navigatingClearanceWaypoint = false;
+                        _exitingHomeSub = false;
                     },
                     onAbandon: () =>
                     {
                         RemoveSubObjective(ref _goToObjective);
-                        _navigatingClearanceWaypoint = false;
-                        _retryGoToCooldown = 0.25f;
+                        _exitingHomeSub = false;
+                        SkipCurrentTarget("exit_home_sub_failed");
                     });
                 return;
             }
-
-            var target = _targetEntity;
-            ISpatialEntity goToTarget = target is Character corpse
-                ? LootCorpsesHelpers.FindBestApproachEntity(character, corpse)
-                : target;
-            bool directSwim = _usingOutsideDirectSwim;
-            bool usePathingOutside = !directSwim || !character.CanSeeTarget(goToTarget);
-            float reach = target is Character corpseReach
-                ? LootCorpsesHelpers.GetCorpseLootReach(corpseReach) * 0.85f
-                : Math.Max(
-                    Character.MaxCharacterInteractionDistance * 0.75f,
-                    target is Item targetItem ? targetItem.InteractDistance : Character.MaxCharacterInteractionDistance);
-
-            // If we already wear a suit with usable oxygen and already tried topping up this trip,
-            // don't let vanilla FindDivingGear loop/abandon trying to find a fuller tank.
-            bool hasSuitedUsableOxygen =
-                _oxygenPrepAttemptedThisTrip &&
-                HumanAIController.HasDivingSuit(character, conditionPercentage: 0f, requireOxygenTank: false, requireSuitablePressureProtection: false) &&
-                BotLootAndReturnHelpers.GetTotalOxygenRatio(character) >= LootConfig.MinOxygenAbortRatio;
-
-            TryAddSubObjective(
-                ref _goToObjective,
-                () => new AIObjectiveGoTo(
-                    goToTarget,
-                    character,
-                    objectiveManager,
-                    repeat: directSwim,
-                    getDivingGearIfNeeded: !hasSuitedUsableOxygen,
-                    minimumCloseEnoughDistance: reach)
-                {
-                    AllowGoingOutside = true,
-                    UsePathingOutside = usePathingOutside,
-                    SpeakIfFails = false
-                },
-                onCompleted: () =>
-                {
-                    RemoveSubObjective(ref _goToObjective);
-                    TransitionTo(LootPhase.LootingTarget, "goto_completed");
-                },
-                onAbandon: () =>
-                {
-                    RemoveSubObjective(ref _goToObjective);
-                    _homeSub = BotLootAndReturnHelpers.ResolveHomeSub(character, out var subs);
-                    bool inSub = character.CurrentHull != null &&
-                                 character.Submarine != null &&
-                                 subs.Contains(character.Submarine);
-                    bool lacksDivingSuit = !character.IsImmuneToPressure &&
-                                           !HumanAIController.HasDivingSuit(character, AIObjectiveFindDivingGear.GetMinOxygen(character), requireSuitablePressureProtection: false);
-
-                    if (inSub && lacksDivingSuit)
-                    {
-                        character.Speak(
-                            Localization.Get("improvedbots.loot.chat.nodivinggear", "Cannot go outside to loot without a diving suit and oxygen."),
-                            identifier: "improvedbots.loot.nodivinggear".ToIdentifier(),
-                            minDurationBetweenSimilar: 10f);
-                        ReleaseCurrentTargetReservation();
-                        _targetEntity = null;
-                        _noSuitRetryUntil = Timing.TotalTimeUnpaused + 15.0;
-                        TransitionTo(LootPhase.Idle, "goto_abandoned_no_suit");
-                        return;
-                    }
-
-                    if (character.CurrentHull == null && !_usingOutsideDirectSwim)
-                    {
-                        _usingOutsideDirectSwim = true;
-                        _stuckTimer = 0f;
-                        _lastProgressPos = character.WorldPosition;
-                        return;
-                    }
-
-                    if (_targetEntity != null)
-                    {
-                        int attempts = _targetAttempts.TryGetValue(_targetEntity.ID, out int prev) ? prev + 1 : 1;
-                        _targetAttempts[_targetEntity.ID] = attempts;
-
-                        if (attempts < MaxTargetGoToAttempts)
-                        {
-                            _retryGoToCooldown = 0.5f;
-                            return;
-                        }
-
-                        _skippedTargetIds.Add(_targetEntity.ID);
-                    }
-
-                    ReleaseCurrentTargetReservation();
-                    _targetEntity = null;
-                    TransitionTo(LootPhase.SelectingTarget, "goto_abandoned_max_attempts");
-                });
         }
+
+        // Inside a foreign sub/wreck and target is not in this same sub — exit first.
+        if (!insideHomeSub && character.Submarine != null && targetSub != character.Submarine)
+        {
+            ISpatialEntity? wreckExit = OutsideNavigationHelpers.FindBestSubEntryTarget(
+                character, character.Submarine, target.WorldPosition);
+            if (wreckExit != null)
+            {
+                _exitingHomeSub = true;
+                TryAddSubObjective(
+                    ref _goToObjective,
+                    () => new AIObjectiveGoTo(
+                        wreckExit,
+                        character,
+                        objectiveManager,
+                        repeat: false,
+                        getDivingGearIfNeeded: false,
+                        minimumCloseEnoughDistance: 60f)
+                    {
+                        AllowGoingOutside = true,
+                        IgnoreIfTargetDead = false,
+                        SpeakIfFails = false,
+                        requiredCondition = () => character.CurrentHull == null
+                    },
+                    onCompleted: () =>
+                    {
+                        _exitingHomeSub = false;
+                        RemoveSubObjective(ref _goToObjective);
+                    },
+                    onAbandon: () =>
+                    {
+                        _exitingHomeSub = false;
+                        RemoveSubObjective(ref _goToObjective);
+                        SkipCurrentTarget("exit_foreign_sub_failed");
+                    });
+                return;
+            }
+        }
+
+        // Interior pathing when bot and target share the same submarine/wreck.
+        ISpatialEntity goToTarget = target is Character corpse
+            ? LootCorpsesHelpers.FindBestApproachEntity(character, corpse)
+            : target is Item item
+                ? item
+                : target;
+
+        TryAddSubObjective(
+            ref _goToObjective,
+            () => new AIObjectiveGoTo(
+                goToTarget,
+                character,
+                objectiveManager,
+                repeat: false,
+                getDivingGearIfNeeded: false,
+                minimumCloseEnoughDistance: reach)
+            {
+                AllowGoingOutside = true,
+                IgnoreIfTargetDead = false,
+                SpeakIfFails = false
+            },
+            onCompleted: () =>
+            {
+                RemoveSubObjective(ref _goToObjective);
+                TransitionTo(LootPhase.LootingTarget, "goto_completed");
+            },
+            onAbandon: () =>
+            {
+                RemoveSubObjective(ref _goToObjective);
+                if (_targetEntity != null)
+                {
+                    int attempts = _targetAttempts.TryGetValue(_targetEntity.ID, out int prev) ? prev + 1 : 1;
+                    _targetAttempts[_targetEntity.ID] = attempts;
+                    if (attempts < MaxTargetGoToAttempts)
+                    {
+                        _retryGoToCooldown = 0.5f;
+                        return;
+                    }
+
+                    _skippedTargetIds.Add(_targetEntity.ID);
+                }
+
+                ReleaseCurrentTargetReservation();
+                _targetEntity = null;
+                TransitionTo(LootPhase.SelectingTarget, "goto_abandoned_max_attempts");
+            });
+    }
+
+    private void SkipCurrentTarget(string reason)
+    {
+        if (_targetEntity != null)
+        {
+            _skippedTargetIds.Add(_targetEntity.ID);
+        }
+        ReleaseCurrentTargetReservation();
+        RemoveSubObjective(ref _goToObjective);
+        _targetEntity = null;
+        TransitionTo(LootPhase.SelectingTarget, reason);
+    }
+
+    private static Submarine? ResolveTargetSubmarine(Entity target)
+    {
+        if (target is Character corpse)
+        {
+            return corpse.Submarine;
+        }
+
+        if (target is Item item)
+        {
+            return LootHelpers.GetRootSubmarine(item);
+        }
+
+        return null;
+    }
+
+    private static Vector2 ResolveApproachWorldPosition(Entity target)
+    {
+        if (target is Character corpse)
+        {
+            // Caller must be outside for FindBestApproachEntity limb preference; fall back to corpse pos.
+            return corpse.WorldPosition;
+        }
+
+        if (target is Item item)
+        {
+            return LootHelpers.GetRootWorldPosition(item);
+        }
+
+        return target.WorldPosition;
+    }
+
+    private static float GetTargetReach(Entity target)
+    {
+        if (target is Character corpse)
+        {
+            return LootCorpsesHelpers.GetCorpseLootReach(corpse);
+        }
+
+        if (target is Item item)
+        {
+            return Math.Max(
+                Character.MaxCharacterInteractionDistance * 0.75f,
+                item.InteractDistance);
+        }
+
+        return Character.MaxCharacterInteractionDistance * 0.75f;
     }
 
     private void ActLootingTarget()
@@ -744,7 +1089,7 @@ public sealed class LootObjective : AIObjective
         TransitionTo(LootPhase.SelectingTarget, transferredCount > 0 ? "looted_items_continue" : "target_unfit_continue");
     }
 
-    private void ActReturningToSub()
+    private void ActReturningToSub(float deltaTime)
     {
         _homeSub = BotLootAndReturnHelpers.ResolveHomeSub(character, out var allowedSubs);
         if (character.CurrentHull != null &&
@@ -756,20 +1101,110 @@ public sealed class LootObjective : AIObjective
             return;
         }
 
+        // Leaving a foreign sub/wreck first.
+        if (character.CurrentHull != null &&
+            character.Submarine != null &&
+            !allowedSubs.Contains(character.Submarine) &&
+            _homeSub != null)
+        {
+            ISpatialEntity? wreckExit = OutsideNavigationHelpers.FindBestSubEntryTarget(
+                character, character.Submarine, _homeSub.WorldPosition);
+            if (wreckExit != null && _goToObjective == null && _returnObjective == null)
+            {
+                TryAddSubObjective(
+                    ref _goToObjective,
+                    () => new AIObjectiveGoTo(
+                        wreckExit,
+                        character,
+                        objectiveManager,
+                        repeat: false,
+                        getDivingGearIfNeeded: false,
+                        minimumCloseEnoughDistance: 60f)
+                    {
+                        AllowGoingOutside = true,
+                        IgnoreIfTargetDead = false,
+                        SpeakIfFails = false,
+                        requiredCondition = () => character.CurrentHull == null
+                    },
+                    onCompleted: () => RemoveSubObjective(ref _goToObjective),
+                    onAbandon: () => RemoveSubObjective(ref _goToObjective));
+                return;
+            }
+
+            if (_goToObjective != null)
+            {
+                return;
+            }
+        }
+
+        // Outside: A* toward nearest home exterior airlock waypoint, then hand off to return objective.
+        if (character.CurrentHull == null && _homeSub != null && _returnObjective == null)
+        {
+            WayPoint? homeExitWp = OutsideNavigationHelpers.FindNearestExteriorWaypoint(
+                _homeSub, character.WorldPosition);
+            if (homeExitWp != null &&
+                Vector2.Distance(character.WorldPosition, homeExitWp.WorldPosition) > 260f)
+            {
+                bool canBreak = MineResourcesHelpers.HasUsablePlasmaCutter(character) &&
+                                MineResourcesHelpers.FindEquippedNonPocketableScooter(character) == null;
+                var navStatus = _openWaterNav.Step(
+                    character,
+                    homeExitWp.WorldPosition,
+                    goalAcceptanceRadius: 200f,
+                    deltaTime,
+                    allowScooter: false,
+                    ignoreHullForGoalSub: _homeSub,
+                    canBreakObstacles: canBreak);
+
+                if (navStatus == OpenWaterNavStatus.BreakObstacle)
+                {
+                    var cutResult = _openWaterNav.CutPendingObstacle(character, deltaTime);
+                    if (cutResult == ObstacleCutResult.Cutting)
+                    {
+                        return;
+                    }
+                }
+
+                if (navStatus == OpenWaterNavStatus.Moving)
+                {
+                    return;
+                }
+
+                _openWaterNav.Reset();
+            }
+        }
+
         if (_returnObjective == null)
         {
             var targetSub = _homeSub;
+            if (targetSub != null)
+            {
+                OutsideNavigationHelpers.TryOpenNearbyExteriorDoor(character, out _);
+            }
+
             TryAddSubObjective(
                 ref _returnObjective,
-                () => BotLootAndReturnHelpers.CreateReturnObjective(character, _issuer, objectiveManager, targetSub),
+                () => OutsideNavigationHelpers.CreateAirlockOrReturnObjective(
+                    character, _issuer, objectiveManager, targetSub, _forceDirectAirlockReturn),
                 onCompleted: () =>
                 {
                     RemoveSubObjective(ref _returnObjective);
                     _homeSub = BotLootAndReturnHelpers.ResolveHomeSub(character, out var subs);
-                    DecidePostReturnPhase(subs);
+                    if (character.CurrentHull != null &&
+                        character.Submarine != null &&
+                        subs.Contains(character.Submarine))
+                    {
+                        _forceDirectAirlockReturn = false;
+                        DecidePostReturnPhase(subs);
+                    }
+                    else
+                    {
+                        _forceDirectAirlockReturn = true;
+                    }
                 },
                 onAbandon: () =>
                 {
+                    _forceDirectAirlockReturn = !_forceDirectAirlockReturn;
                     RemoveSubObjective(ref _returnObjective);
                 });
         }

@@ -114,10 +114,6 @@
   <improvedbots.permission.managebots.required>Wymaga uprawnienia "Zarządzanie talentami botów".</improvedbots.permission.managebots.required>
   <improvedbots.lootcorpses.settings.usescooter>Zabierz skuter podwodny</improvedbots.lootcorpses.settings.usescooter>
   <improvedbots.lootcorpses.settings.usescooter.tooltip>Jeśli włączone, boty przed wypłynięciem po łupy ze zwłok wezmą dostępny naładowany skuter podwodny (jeśli jeszcze go nie mają) i odłożą go na pierwotne miejsce po powrocie.</improvedbots.lootcorpses.settings.usescooter.tooltip>
-  <improvedbots.scooter.settings.restrictnearsub>Ogranicz skutery botów przy łodzi</improvedbots.scooter.settings.restrictnearsub>
-  <improvedbots.scooter.settings.restrictnearsub.tooltip>Zapobiega używaniu skuterów podwodnych przez boty w obrębie skonfigurowanej odległości od łodzi podwodnej, aby nie blokowały się o kadłub.</improvedbots.scooter.settings.restrictnearsub.tooltip>
-  <improvedbots.scooter.settings.mindistance>Min. odległość skutera botów</improvedbots.scooter.settings.mindistance>
-  <improvedbots.scooter.settings.mindistance.tooltip>Minimalna odległość od łodzi podwodnej (w metrach), zanim boty będą mogły używać skuterów podwodnych.</improvedbots.scooter.settings.mindistance.tooltip>
   <improvedbots.autodeconstruct.settings.emptyammoboxes>Automatycznie dekonstruuj puste skrzynki z amunicją</improvedbots.autodeconstruct.settings.emptyammoboxes>
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>Po włączeniu puste skrzynki z amunicją wieżyczek są automatycznie oznaczane do dekonstrukcji, aby boty z rozkazem sprzątania/dekonstrukcji mogły je zdekonstruować.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Automatycznie dekonstruuj puste skrzynie dostawcze</improvedbots.autodeconstruct.settings.deliverycrates>
@@ -139,7 +135,6 @@
   <improvedbots.loot.chat.nodivinggear>Nie mogę wypłynąć na plądrowanie bez skafandra i tlenu.</improvedbots.loot.chat.nodivinggear>
   <improvedbots.settings.header.loot>Plądrowanie</improvedbots.settings.header.loot>
   <improvedbots.settings.header.lootcorpses>Plądrowanie zwłok</improvedbots.settings.header.lootcorpses>
-  <improvedbots.settings.header.divingscooter>Bezpieczeństwo skuterów</improvedbots.settings.header.divingscooter>
   <improvedbots.settings.header.autodeconstruct>Automatyczna dekonstrukcja</improvedbots.settings.header.autodeconstruct>
   <improvedbots.command.mineresources>Wydobywaj zasoby</improvedbots.command.mineresources>
   <improvedbots.command.mineresources.description>Rozkaż temu botowi wypłynąć i wydobywać rudy oraz rośliny w promieniu [range] m od okrętu.</improvedbots.command.mineresources.description>

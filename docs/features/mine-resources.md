@@ -17,7 +17,7 @@ Order a crew bot to gear up, swim outside the submarine, harvest nearby mineral 
 - `SharedProject/SharedSource/Core/MineResources/` — pure C# configuration, TTL reservation table (`ResourceReservationManager`), and nearest-target selector (`ResourceTargetSelector`).
 - `SharedProject/SharedSource/MineResources/` — `MineResourcesSettings`, `MineResourcesNetworking`, `MineResourcesHelpers`, `MineResourcesCoordinator`, `MineResourcesObjective`, `MineResourcesVanillaPatches`.
 - `ClientProject/ClientSource/MineResources/MineResourcesMenu.cs` — extended radial command menu registration and dynamic tooltip.
-- Reuses `LootCorpsesHelpers`, `LootItemSelector`, and `SubClearanceNavigator` for sub bounds, stack-preferring inventory placement, diving suit stowing, dry-hull selection, and hull clearance navigation.
+- Reuses `LootCorpsesHelpers`, `LootItemSelector`, `BotLootAndReturnHelpers`, `OutsideNavigationHelpers`, and `OpenWaterNavigator` for sub bounds, stack-preferring inventory placement, diving suit stowing, dry-hull selection, airlock exit/return, and exterior A* swimming.
 
 ## In-Game Scenarios
 Registered as `mineresources.*` via `MineResourcesScenarios` (`RequiredSub = Dugong`). Run with `mise run game:tests --prefix mineresources.`.

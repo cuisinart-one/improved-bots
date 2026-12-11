@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ImprovedBots.Common;
 using ImprovedBots.Core.LootCorpses;
 using ImprovedBots.Core.Looting;
 using ImprovedBots.Core.MineResources;
@@ -28,12 +29,7 @@ public sealed class MineResourcesObjective : AIObjective
     private const float RecheckIntervalSeconds = 1.0f;
     private const float StuckTimeoutSeconds = 8.0f;
     private const float StuckProgressThreshold = 40.0f;
-    private const float ShortRangeDirectSwimDistance = 800f;
     private const float ReturnStuckTimeoutSeconds = 8.0f;
-    private const float ClearanceMargin = SubClearanceNavigator.DefaultClearanceMargin;
-    private const float ClearanceOvershoot = 120f;
-    private const float ClearanceArrivalDistance = 60f;
-    private const float OutsideGraceBeforeClearanceSeconds = 1.2f;
     private const int MaxResourceGoToAttempts = 3;
     private const int MaxDryHullAttempts = 3;
     private const float GrabGearTimeoutSeconds = 15f;
@@ -129,8 +125,6 @@ public sealed class MineResourcesObjective : AIObjective
     private int _dryHullAttempts;
     private int _returnGearAttempts;
     private Vector2 _lastProgressPos;
-    private bool _usingOutsideDirectSwim;
-    private bool _navigatingClearanceWaypoint;
     private bool _exitingHomeSub;
     private float _airlockNudgeCooldown;
     private bool _returnUseAirlockFallback;
@@ -161,7 +155,6 @@ public sealed class MineResourcesObjective : AIObjective
         MineResourcesPhase prev = Phase;
         if (next != MineResourcesPhase.GoingToResource)
         {
-            _navigatingClearanceWaypoint = false;
             _exitingHomeSub = false;
             RemoveSubObjective(ref _findDivingGearObjective);
         }
@@ -329,15 +322,10 @@ public sealed class MineResourcesObjective : AIObjective
         {
             _outsideDuration = 0f;
             _openWaterNav.Reset();
-            if (_navigatingClearanceWaypoint)
-            {
-                _navigatingClearanceWaypoint = false;
-                RemoveSubObjective(ref _goToObjective);
-            }
         }
 
         // Barotrauma's AIObjective.TryComplete skips Act() whenever a sub-objective is active,
-        // so run safety, arrival, clearance, and stuck watchdogs here in Update().
+        // so run safety, arrival, and stuck watchdogs here in Update().
         if (Phase == MineResourcesPhase.GoingToResource && _goToObjective != null)
         {
             MonitorGoingToResource(deltaTime);
@@ -455,7 +443,7 @@ public sealed class MineResourcesObjective : AIObjective
             if (pathFinishedInside && _airlockNudgeCooldown <= 0f)
             {
                 _airlockNudgeCooldown = 1.5f;
-                if (LootCorpsesHelpers.TryOpenNearbyExteriorDoor(character, out string? doorDetail))
+                if (OutsideNavigationHelpers.TryOpenNearbyExteriorDoor(character, out string? doorDetail))
                 {
                     LogDiag("exit_airlock_nudge_door", doorDetail);
                 }
@@ -479,16 +467,7 @@ public sealed class MineResourcesObjective : AIObjective
                 _stuckTimer += deltaTime;
                 if (_stuckTimer >= StuckTimeoutSeconds)
                 {
-                    if (!_usingOutsideDirectSwim)
-                    {
-                        _usingOutsideDirectSwim = true;
-                        _stuckTimer = 0f;
-                        _lastProgressPos = character.WorldPosition;
-                        LogDiag("stuck_switch_direct_swim");
-                        RemoveSubObjective(ref _goToObjective);
-                        return;
-                    }
-
+                    LogDiag("stuck_timeout");
                     _skippedResourceIds.Add(_targetResource.ID);
                     ReleaseCurrentResourceReservation();
                     RemoveSubObjective(ref _goToObjective);
@@ -1016,8 +995,6 @@ public sealed class MineResourcesObjective : AIObjective
             _recheckTimer = RecheckIntervalSeconds;
             _stuckTimer = 0f;
             _lastProgressPos = character.WorldPosition;
-            _usingOutsideDirectSwim = false;
-            _navigatingClearanceWaypoint = false;
             TransitionTo(MineResourcesPhase.GoingToResource, "selected_resource");
             return;
         }
@@ -1161,15 +1138,6 @@ public sealed class MineResourcesObjective : AIObjective
                 _stuckTimer += deltaTime;
                 if (_stuckTimer >= StuckTimeoutSeconds)
                 {
-                    if (!_usingOutsideDirectSwim)
-                    {
-                        _usingOutsideDirectSwim = true;
-                        _stuckTimer = 0f;
-                        _lastProgressPos = character.WorldPosition;
-                        RemoveSubObjective(ref _goToObjective);
-                        return;
-                    }
-
                     _skippedResourceIds.Add(_targetResource.ID);
                     ReleaseCurrentResourceReservation();
                     RemoveSubObjective(ref _goToObjective);
@@ -1285,7 +1253,7 @@ public sealed class MineResourcesObjective : AIObjective
             // then hand off to OpenWaterNavigator the instant we step into open water.
             if (insideHomeSub && _homeSub != null)
             {
-                WayPoint? exitWp = LootCorpsesHelpers.FindNearestExteriorWaypoint(_homeSub, _targetResource.WorldPosition);
+                WayPoint? exitWp = OutsideNavigationHelpers.FindNearestExteriorWaypoint(_homeSub, _targetResource.WorldPosition);
                 if (exitWp != null)
                 {
                     _exitingHomeSub = true;
@@ -1328,7 +1296,7 @@ public sealed class MineResourcesObjective : AIObjective
             // Fallback if inside a non-home sub/wreck: exit it first.
             if (character.Submarine != null)
             {
-                ISpatialEntity? subExit = LootCorpsesHelpers.FindBestSubEntryTarget(character, character.Submarine, _targetResource.WorldPosition);
+                ISpatialEntity? subExit = OutsideNavigationHelpers.FindBestSubEntryTarget(character, character.Submarine, _targetResource.WorldPosition);
                 if (subExit != null)
                 {
                     _exitingHomeSub = true;
@@ -1852,7 +1820,7 @@ public sealed class MineResourcesObjective : AIObjective
             // right up to the nearest exterior airlock waypoint, then hand off to AIObjectiveReturn to enter.
             if (character.CurrentHull == null && _homeSub != null)
             {
-                WayPoint? homeExitWp = LootCorpsesHelpers.FindNearestExteriorWaypoint(_homeSub, character.WorldPosition);
+                WayPoint? homeExitWp = OutsideNavigationHelpers.FindNearestExteriorWaypoint(_homeSub, character.WorldPosition);
                 if (homeExitWp != null && Vector2.Distance(character.WorldPosition, homeExitWp.WorldPosition) > 260f)
                 {
                     bool canBreak = !_cutterUnavailable && MineResourcesHelpers.HasUsablePlasmaCutter(character);
@@ -1898,12 +1866,13 @@ public sealed class MineResourcesObjective : AIObjective
             var targetSub = _homeSub;
             if (targetSub != null && _returnObjective == null)
             {
-                LootCorpsesHelpers.TryOpenNearbyExteriorDoor(character, out _);
+                OutsideNavigationHelpers.TryOpenNearbyExteriorDoor(character, out _);
             }
 
             TryAddSubObjective(
                 ref _returnObjective,
-                () => CreateAirlockOrReturnObjective(targetSub),
+                () => OutsideNavigationHelpers.CreateAirlockOrReturnObjective(
+                    character, _issuer, objectiveManager, targetSub, _forceDirectAirlockReturn),
                 onCompleted: () =>
                 {
                     RemoveSubObjective(ref _returnObjective);
@@ -1933,41 +1902,6 @@ public sealed class MineResourcesObjective : AIObjective
     }
 
     private bool _forceDirectAirlockReturn;
-
-    private AIObjective CreateAirlockOrReturnObjective(Submarine? preferredTarget)
-    {
-        if (_forceDirectAirlockReturn && preferredTarget != null)
-        {
-            Hull? targetHull = preferredTarget.GetHulls(alsoFromConnectedSubs: false)
-                    .FirstOrDefault(h => h != null && LootCorpsesHelpers.IsDrySafeHull(h, character))
-                ?? preferredTarget.GetHulls(alsoFromConnectedSubs: false).FirstOrDefault(h => h != null);
-            if (targetHull != null)
-            {
-                return new AIObjectiveGoTo(targetHull, character, objectiveManager)
-                {
-                    AllowGoingOutside = true,
-                    SpeakIfFails = false,
-                    requiredCondition = () => character.CurrentHull != null
-                };
-            }
-        }
-        return CreateReturnObjective(preferredTarget);
-    }
-
-    private AIObjective CreateReturnObjective(Submarine? preferredTarget)
-    {
-        var returnType = typeof(AIObjective).Assembly.GetType("Barotrauma.AIObjectiveReturn")
-            ?? throw new InvalidOperationException("Barotrauma.AIObjectiveReturn type not found.");
-
-        return (AIObjective)Activator.CreateInstance(
-            returnType,
-            character,
-            _issuer,
-            objectiveManager,
-            1.0f,
-            preferredTarget,
-            null)!;
-    }
 
     private void ActMovingToDryHull()
     {

@@ -114,10 +114,6 @@
   <improvedbots.permission.managebots.required>需要「管理機器人天賦」權限。</improvedbots.permission.managebots.required>
   <improvedbots.lootcorpses.settings.usescooter>攜帶水下推進器</improvedbots.lootcorpses.settings.usescooter>
   <improvedbots.lootcorpses.settings.usescooter.tooltip>啟用後，機器人在游出潛艇搜刮屍體前會先拿取一個可用的有電水下推進器（若身上尚無推進器），並在完成後將其放回原處。</improvedbots.lootcorpses.settings.usescooter.tooltip>
-  <improvedbots.scooter.settings.restrictnearsub>限制機器人在潛艇附近使用推進器</improvedbots.scooter.settings.restrictnearsub>
-  <improvedbots.scooter.settings.restrictnearsub.tooltip>防止機器人在距離潛艇設定範圍內使用水下推進器，以免卡在船體上。</improvedbots.scooter.settings.restrictnearsub.tooltip>
-  <improvedbots.scooter.settings.mindistance>機器人推進器最小距離</improvedbots.scooter.settings.mindistance>
-  <improvedbots.scooter.settings.mindistance.tooltip>允許機器人使用水下推進器前距離潛艇的最小距離（公尺）。</improvedbots.scooter.settings.mindistance.tooltip>
   <improvedbots.autodeconstruct.settings.emptyammoboxes>自動拆解空彈藥箱</improvedbots.autodeconstruct.settings.emptyammoboxes>
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>啟用後，空的砲塔彈藥箱會自動標記為拆解，以便擁有清理/拆解指令的AI船員前去拆解。</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>自動拆解空送貨箱</improvedbots.autodeconstruct.settings.deliverycrates>
@@ -139,7 +135,6 @@
   <improvedbots.loot.chat.nodivinggear>沒有潛水服和氧氣，無法出艙搜刮。</improvedbots.loot.chat.nodivinggear>
   <improvedbots.settings.header.loot>搜刮</improvedbots.settings.header.loot>
   <improvedbots.settings.header.lootcorpses>搜刮屍體</improvedbots.settings.header.lootcorpses>
-  <improvedbots.settings.header.divingscooter>推進器安全</improvedbots.settings.header.divingscooter>
   <improvedbots.settings.header.autodeconstruct>自動拆解</improvedbots.settings.header.autodeconstruct>
   <improvedbots.command.mineresources>開採資源</improvedbots.command.mineresources>
   <improvedbots.command.mineresources.description>命令該機器人出艙開採潛艇 [range] 公尺內的礦石與植物。</improvedbots.command.mineresources.description>

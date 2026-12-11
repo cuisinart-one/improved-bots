@@ -114,10 +114,6 @@
   <improvedbots.permission.managebots.required>「봇 특성 관리」 권한이 필요합니다.</improvedbots.permission.managebots.required>
   <improvedbots.lootcorpses.settings.usescooter>수중 스쿠터 챙기기</improvedbots.lootcorpses.settings.usescooter>
   <improvedbots.lootcorpses.settings.usescooter.tooltip>활성화하면 봇이 시체를 노획하러 밖으로 나가기 전에 충전된 수중 스쿠터를 챙기고(이미 가지고 있지 않은 경우), 완료 후 원래 위치로 돌려놓습니다.</improvedbots.lootcorpses.settings.usescooter.tooltip>
-  <improvedbots.scooter.settings.restrictnearsub>잠수함 근처 봇 스쿠터 사용 제한</improvedbots.scooter.settings.restrictnearsub>
-  <improvedbots.scooter.settings.restrictnearsub.tooltip>봇이 선체에 끼는 것을 방지하기 위해 설정된 거리 이내에서는 수중 스쿠터를 사용하지 못하게 합니다.</improvedbots.scooter.settings.restrictnearsub.tooltip>
-  <improvedbots.scooter.settings.mindistance>봇 스쿠터 최소 거리</improvedbots.scooter.settings.mindistance>
-  <improvedbots.scooter.settings.mindistance.tooltip>봇이 수중 스쿠터를 사용할 수 있게 되는 잠수함으로부터의 최소 거리(미터)입니다.</improvedbots.scooter.settings.mindistance.tooltip>
   <improvedbots.autodeconstruct.settings.emptyammoboxes>빈 탄약 상자 자동 분해</improvedbots.autodeconstruct.settings.emptyammoboxes>
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>활성화하면 빈 포탑 탄약 상자가 자동으로 분해 대상으로 표시되어 정리/분해 명령을 받은 봇이 분해합니다.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>빈 배송 상자 자동 분해</improvedbots.autodeconstruct.settings.deliverycrates>
@@ -139,7 +135,6 @@
   <improvedbots.loot.chat.nodivinggear>잠수복과 산소 없이는 밖으로 나가 노획할 수 없습니다.</improvedbots.loot.chat.nodivinggear>
   <improvedbots.settings.header.loot>노획</improvedbots.settings.header.loot>
   <improvedbots.settings.header.lootcorpses>시체 노획</improvedbots.settings.header.lootcorpses>
-  <improvedbots.settings.header.divingscooter>수중 스쿠터 안전</improvedbots.settings.header.divingscooter>
   <improvedbots.settings.header.autodeconstruct>자동 분해</improvedbots.settings.header.autodeconstruct>
   <improvedbots.command.mineresources>자원 채굴</improvedbots.command.mineresources>
   <improvedbots.command.mineresources.description>이 봇에게 잠수함 [range] m 이내의 광석과 식물을 채굴하도록 명령합니다.</improvedbots.command.mineresources.description>

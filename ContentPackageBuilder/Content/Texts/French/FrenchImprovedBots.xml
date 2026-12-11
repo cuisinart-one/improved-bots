@@ -114,10 +114,6 @@
   <improvedbots.permission.managebots.required>Nécessite la permission "Gérer les talents des bots".</improvedbots.permission.managebots.required>
   <improvedbots.lootcorpses.settings.usescooter>Prendre un scooter sous-marin</improvedbots.lootcorpses.settings.usescooter>
   <improvedbots.lootcorpses.settings.usescooter.tooltip>Si activé, les bots prendront un scooter sous-marin chargé disponible avant de sortir piller les cadavres (s'ils n'en portent pas déjà un) et le remettront à son emplacement d'origine une fois terminé.</improvedbots.lootcorpses.settings.usescooter.tooltip>
-  <improvedbots.scooter.settings.restrictnearsub>Restreindre les scooters des bots près du sous-marin</improvedbots.scooter.settings.restrictnearsub>
-  <improvedbots.scooter.settings.restrictnearsub.tooltip>Empêche les bots d'utiliser un scooter sous-marin à l'intérieur de la distance configurée du sous-marin afin qu'ils ne se bloquent pas contre la coque.</improvedbots.scooter.settings.restrictnearsub.tooltip>
-  <improvedbots.scooter.settings.mindistance>Distance min. du scooter des bots</improvedbots.scooter.settings.mindistance>
-  <improvedbots.scooter.settings.mindistance.tooltip>Distance minimale du sous-marin (en mètres) avant que les bots soient autorisés à utiliser un scooter sous-marin.</improvedbots.scooter.settings.mindistance.tooltip>
   <improvedbots.autodeconstruct.settings.emptyammoboxes>Déconstruire les caisses de munitions vides</improvedbots.autodeconstruct.settings.emptyammoboxes>
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>Une fois activé, les caisses de munitions de tourelle vides sont automatiquement marquées pour déconstruction afin que les bots ayant l'ordre de nettoyage/déconstruction les déconstruisent.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Déconstruire les caisses de livraison vides</improvedbots.autodeconstruct.settings.deliverycrates>
@@ -139,7 +135,6 @@
   <improvedbots.loot.chat.nodivinggear>Impossible de sortir piller sans combinaison de plongée et oxygène.</improvedbots.loot.chat.nodivinggear>
   <improvedbots.settings.header.loot>Pillage</improvedbots.settings.header.loot>
   <improvedbots.settings.header.lootcorpses>Pillage des Cadavres</improvedbots.settings.header.lootcorpses>
-  <improvedbots.settings.header.divingscooter>Sécurité des Scooters Sous-marins</improvedbots.settings.header.divingscooter>
   <improvedbots.settings.header.autodeconstruct>Déconstruction Automatique</improvedbots.settings.header.autodeconstruct>
   <improvedbots.command.mineresources>Miner des ressources</improvedbots.command.mineresources>
   <improvedbots.command.mineresources.description>Ordonne à ce bot de sortir miner des minerais et plantes dans un rayon de [range] m du sous-marin.</improvedbots.command.mineresources.description>

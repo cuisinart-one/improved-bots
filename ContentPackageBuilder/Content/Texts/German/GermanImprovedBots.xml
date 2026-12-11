@@ -114,10 +114,6 @@
   <improvedbots.permission.managebots.required>Erfordert die Berechtigung "Bot-Talente verwalten".</improvedbots.permission.managebots.required>
   <improvedbots.lootcorpses.settings.usescooter>Tauchscooter mitnehmen</improvedbots.lootcorpses.settings.usescooter>
   <improvedbots.lootcorpses.settings.usescooter.tooltip>Wenn aktiviert, nehmen Bots einen verfügbaren geladenen Tauchscooter mit, bevor sie zum Plündern von Leichen hinausschwimmen (falls sie noch keinen tragen), und bringen ihn danach an seinen ursprünglichen Platz zurück.</improvedbots.lootcorpses.settings.usescooter.tooltip>
-  <improvedbots.scooter.settings.restrictnearsub>Bot-Scooter in U-Boot-Nähe einschränken</improvedbots.scooter.settings.restrictnearsub>
-  <improvedbots.scooter.settings.restrictnearsub.tooltip>Verhindert, dass Bots innerhalb der konfigurierten Entfernung zum U-Boot Tauchscooter benutzen, damit sie nicht am Rumpf hängen bleiben.</improvedbots.scooter.settings.restrictnearsub.tooltip>
-  <improvedbots.scooter.settings.mindistance>Bot-Scooter-Mindestabstand</improvedbots.scooter.settings.mindistance>
-  <improvedbots.scooter.settings.mindistance.tooltip>Mindestabstand vom U-Boot (in Metern), ab dem Bots Tauchscooter benutzen dürfen.</improvedbots.scooter.settings.mindistance.tooltip>
   <improvedbots.autodeconstruct.settings.emptyammoboxes>Leere Munitionskisten automatisch zerlegen</improvedbots.autodeconstruct.settings.emptyammoboxes>
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>Wenn aktiviert, werden leere Geschütz-Munitionskisten automatisch zum Zerlegen markiert, sodass Bots mit dem Aufräum-/Zerlegen-Befehl sie zerlegen.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Leere Lieferkisten automatisch zerlegen</improvedbots.autodeconstruct.settings.deliverycrates>
@@ -139,7 +135,6 @@
   <improvedbots.loot.chat.nodivinggear>Kann ohne Taucheranzug und Sauerstoff nicht zum Plündern hinausgehen.</improvedbots.loot.chat.nodivinggear>
   <improvedbots.settings.header.loot>Plündern</improvedbots.settings.header.loot>
   <improvedbots.settings.header.lootcorpses>Leichen plündern</improvedbots.settings.header.lootcorpses>
-  <improvedbots.settings.header.divingscooter>Tauchscooter-Sicherheit</improvedbots.settings.header.divingscooter>
   <improvedbots.settings.header.autodeconstruct>Automatisches Zerlegen</improvedbots.settings.header.autodeconstruct>
   <improvedbots.command.mineresources>Ressourcen abbauen</improvedbots.command.mineresources>
   <improvedbots.command.mineresources.description>Befiehlt diesem Bot, draußen Erze und Pflanzen im Umkreis von [range] m um das U-Boot abzubauen.</improvedbots.command.mineresources.description>

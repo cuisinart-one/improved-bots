@@ -8,28 +8,19 @@ Status: **Implemented** — Edge cases and architecture settled in a design revi
 
 - Issued via the **`Loot corpses`** command in the Extended Commands radial menu (both bot-targeted and general sub bot-picker; an active checkmark toggle lets the player recall a looting bot early).
 - Performs an immediate pre-flight scan: if no lootable corpses are outside within the configured radius of the sub, the bot does **not** suit up and announces it in chat.
-- Reuses Barotrauma's built-in navigation (`AIObjectiveGoTo`, `AIObjectiveFindDivingGear`, `AIObjectiveReturn`, `AIObjectiveMoveItem`) paired with targeted Harmony patches so outside looting works seamlessly alongside vanilla safety and diving systems.
+- Uses `OpenWaterNavigator` for exterior swimming (around hulls, caves, and hazards) with shared `OutsideNavigationHelpers` for airlock exit/entry/return, plus vanilla interior navigation (`AIObjectiveGoTo`, `AIObjectiveFindDivingGear`, `AIObjectiveReturn`, `AIObjectiveMoveItem`) and targeted Harmony patches so outside looting works alongside vanilla safety and diving systems.
 - Visits outside corpses nearest-first, taking all lootable items from each corpse before moving on to the next.
 - Stores loot in carried storage containers (backpacks, toolbelts, crates, bandoliers, cargo scooter cargo slots) as well as main inventory pockets (`InvSlotType.Any`), **preferring stackable items already carried in inventory** so existing partial stacks are topped off first.
 - Aborts and returns to the submarine immediately if inventory and container space runs out (or on low oxygen/health).
 - Upon returning to a dry, safe interior hull on the sub, changes out of / stows its diving suit first (respecting indoor-wearable suits such as PUCS and [Loadout](loadout.md)-assigned diving suits), then drops only the tracked looted items onto the floor.
 - Search radius is configurable via Barotrauma's native **Settings → Mod Settings → ImprovedBots** menu (`ISettingsService`).
 
-## Built-in Game Navigation Assessment
+## Navigation
 
-Barotrauma's built-in AI navigation handles almost all of the hard pathfinding, diving gear acquisition, airlock traversal, and underwater steering out of the box, with four specific engine behaviors that must be handled explicitly:
-
-### What Built-in Objectives Provide
-
-- **Outbound & corpse-to-corpse (`AIObjectiveGoTo`):** Constructing `new AIObjectiveGoTo(corpse, character, objectiveManager, getDivingGearIfNeeded: true)` with `AllowGoingOutside = true`, `IgnoreIfTargetDead = false`, and `UsePathingOutside = true` automatically handles:
-  - `AIObjectiveFindDivingGear`: locating and equipping a pressure-suitable diving suit + oxygen tank before leaving the sub.
-  - Airlock & hull pathfinding via `IndoorsSteeringManager` / `PathSteering` and level waypoint graphs.
-  - Automatic underwater scooter equipping and battery swapping (`Tags.Scooter`), plus exosuit refueling (`Tags.DivingSuitFuel`).
-  - Gap steering into wrecks or caves (`SeekGaps` / `SteerThroughGap`) and open-water fallback steering (`SteeringManual` + `SteeringAvoid`).
-  - Continuous tracking of drifting or sinking corpses (`ISpatialEntity.WorldPosition`).
-  - Arrival interaction (`SelectCharacter(corpse)`), which also triggers `AbilityEffectType.OnLootCharacter` talents.
-- **Return to sub (`AIObjectiveReturn`):** Constructing `new AIObjectiveReturn(character, orderGiver, objectiveManager, preferredTarget: homeSub)` automatically handles escaping wrecks/hostile subs (`HumanAIController.Escape`), finding the nearest airlock on `homeSub`, pathing back inside, and built-in unstuck swimming (`unstuckSwimTimer` random swim + fallback to docked friendly subs after 3 failed attempts).
-- **Stowing diving suit (`AIObjectiveMoveItem` + `HumanAIController.FindSuitableContainer`):** Reused directly after moving from the airlock into a dry interior hull.
+- **Interior / airlock:** Vanilla `AIObjectiveFindDivingGear` + `AIObjectiveGoTo` to the nearest exterior waypoint (`OutsideNavigationHelpers.FindNearestExteriorWaypoint`), with door-nudge recovery via `TryOpenNearbyExteriorDoor`. Hand off to `OpenWaterNavigator` the instant `CurrentHull == null`.
+- **Open water:** `OpenWaterNavigator.Step` routes around submarine hulls, wrecks, cave walls, and hazard zones (optional scooter / plasma breakthrough). Corpse approach uses `FindBestApproachEntity` for limb-aware goals. Foreign subs/wrecks use `FindBestSubEntryTarget` then short-range vanilla enter.
+- **Return:** A* toward the home exterior waypoint, then `OutsideNavigationHelpers.CreateAirlockOrReturnObjective` (vanilla `AIObjectiveReturn` with direct airlock GoTo fallback).
+- **Stowing diving suit (`AIObjectiveMoveItem` + `HumanAIController.FindSuitableContainer`):** Reused after moving from the airlock into a dry interior hull.
 
 ### Verified Engine Pitfalls & Mitigations
 
@@ -240,16 +231,16 @@ stateDiagram-v2
    - Otherwise: bot speaks `improvedbots.lootcorpses.chat.starting`, creates/adds `LootCorpsesObjective` (`Priority = 71f`), and enters `GrabbingScooter`.
 2. **`GrabbingScooter`:** If `Grab Diving Scooter` is enabled, the bot is inside an allowed sub, and does not already carry a `Tags.Scooter` item, queries `ItemIndex` for accessible charged scooters (`BatteryConditionPercentage > 0`, preferring `>= 20%`, then nearest; skipping non-cargo scooters if `< 2` empty loot slots). Reserves the chosen scooter in `LoadoutCoordinator.Reservations`, records its origin container/hull/position, grabs it via `AIObjectiveGetItem`, then transitions to `SelectingCorpse`.
 3. **`SelectingCorpse`:** Evaluates all eligible unreserved corpses within `rangeMeters` of `homeSub`'s current world AABB, picks the nearest to `bot.WorldPosition`, reserves it in `CorpseReservationManager`, and transitions to `GoingToCorpse`. If none remain, transitions to `ReturningToSub` (or `MovingToDryHull` if already inside a dry hull with loot, a removable suit, or a borrowed scooter).
-4. **`GoingToCorpse`:** Adds `AIObjectiveGoTo` with `AllowGoingOutside = true`, `IgnoreIfTargetDead = false`, and limb-aware `reach` (`>= Character.MaxCharacterInteractionDistance`, `200f`). When outside, targets the best open-water/visible limb (`FindBestApproachEntity`) so large corpses resting on top of the submarine remain approachable, and triggers an open-water direct-swim retry if exterior pathing gets stuck against the hull. Arrival checks `IsWithinCorpseLootReach` (matching side of hull + center or any non-severed limb within interaction range and line of sight). Vanilla `AIObjectiveGoTo` handles acquiring diving gear + oxygen, exiting the airlock, using a scooter if available, and swimming to the corpse.
+4. **`GoingToCorpse`:** Exits via exterior airlock waypoint, then `OpenWaterNavigator` toward the best open-water/visible limb (`FindBestApproachEntity`). Foreign-sub corpses route to an entry gap/door first. Arrival checks `IsWithinCorpseLootReach` (matching side of hull + center or any non-severed limb within interaction range and line of sight); unreachable/cut-failed/stuck targets are skipped.
    - Monitors oxygen/health safety thresholds, target removal/emptying, and dynamic range + hysteresis.
-   - On arrival (`AIObjectiveGoTo` completes), calls `bot.SelectCharacter(targetCorpse)` (triggering `OnLootCharacter` talents) and transitions to `LootingCorpse`.
+   - On arrival, calls `bot.SelectCharacter(targetCorpse)` (triggering `OnLootCharacter` talents) and transitions to `LootingCorpse`.
 5. **`LootingCorpse`:**
    - Snapshots lootable items on `targetCorpse` (skipping ID cards, 0% broken/empty items, un-storable wearables, and `BothHands`/`Bag`-only bulky items; recursing into un-storable worn/carried containers like diving suits or backpacks) and snapshots the bot's carried storage containers + `InvSlotType.Any` slots.
    - Plans and executes transfers in priority order: **Tier 0** (existing partial stacks) → **Tier 1** (stackable prefabs already carried) → **Tier 2** (other items), placing into **(1) existing partial stacks**, **(2) empty storage container slots**, **(3) empty `Any` slots**.
    - Records every transferred `Item.ID` in `_lootedItemIds`.
    - If any lootable item could not fit due to full inventory/containers, speaks `improvedbots.lootcorpses.chat.inventoryfull`, releases the corpse reservation, and transitions immediately to `ReturningToSub`.
    - Otherwise, once all lootable items on the corpse are taken (or only un-storable wearables remain), releases the corpse reservation and loops back to `SelectingCorpse`.
-6. **`ReturningToSub`:** Adds `AIObjectiveReturn(bot, orderGiver, objectiveManager, preferredTarget: homeSub)`. Once `bot.Submarine == homeSub` and `bot.CurrentHull != null`, transitions to `MovingToDryHull`.
+6. **`ReturningToSub`:** Open-water A* to the home exterior waypoint, then airlock/return objective. Once `bot.Submarine == homeSub` and `bot.CurrentHull != null`, transitions to `MovingToDryHull` / `StowingDivingSuit`.
 7. **`MovingToDryHull`:** If the current hull is wet (`IsWetRoom`, `WaterPercentage > 10%`, or `NeedsDivingGear`), picks the nearest dry, safe interior hull on `homeSub` and navigates there via `AIObjectiveGoTo`. Transitions to `StowingDivingSuit`.
 8. **`StowingDivingSuit`:** If wearing `Tags.HeavyDivingGear` and not `Tags.DivingGearWearableIndoors` and not Loadout-protected and the hull does not require diving gear, finds a suitable locker via `HumanAIController.FindSuitableContainer` and runs `AIObjectiveMoveItem` (falling back to `divingSuit.Drop(bot)` in the dry hull if lockers are full), then calls `HumanAIController.ReequipUnequipped()`. Transitions to `DroppingLoot`.
 9. **`DroppingLoot`:** Sets `KeepDivingGearOn => false`. Right where the bot finished stowing its diving suit (or in the nearest dry, non-airlock interior hull if wearing PUCS / a Loadout suit), iterates `_lootedItemIds`, locates each still-carried item (in `Any` slots or inside carried storage containers), and calls `item.Drop(bot)` on the floor. Speaks `improvedbots.lootcorpses.chat.done`. If carrying a borrowed scooter, transitions to `ReturningScooter`; otherwise completes.

@@ -6,9 +6,7 @@ using Barotrauma;
 using Barotrauma.Items.Components;
 using FarseerPhysics;
 using FarseerPhysics.Dynamics;
-using ImprovedBots.Core.DivingScooter;
 using ImprovedBots.Core.Navigation;
-using ImprovedBots.DivingScooter;
 using ImprovedBots.LootCorpses;
 using ImprovedBots.MineResources;
 using Microsoft.Xna.Framework;
@@ -885,15 +883,14 @@ internal sealed class OpenWaterNavigator
         }
 
         Vector2 dir = toWp / MathF.Sqrt(wpDistSq);
-        bool nearSub = DivingScooterSettings.RestrictNearSub && IsWithinSubRestriction(bot);
-        bool wantsScooter = allowScooter && !nearSub && totalDistToGoal > ScooterMinDistance;
+        bool wantsScooter = allowScooter && totalDistToGoal > ScooterMinDistance;
 
         Item? scooter = null;
         if (wantsScooter)
         {
             scooter = FindOrEquipChargedScooter(bot);
         }
-        else if (nearSub || totalDistToGoal <= ScooterMinDistance)
+        else if (totalDistToGoal <= ScooterMinDistance)
         {
             StowPocketableScooter(bot);
         }
@@ -979,28 +976,6 @@ internal sealed class OpenWaterNavigator
         if (!item.AllowedSlots.Contains(InvSlotType.Any)) { return; }
 
         bot.TryPutItemInAnySlot(item);
-    }
-
-    private static bool IsWithinSubRestriction(Character bot)
-    {
-        if (bot.CurrentHull != null) { return true; }
-        var sub = Submarine.MainSub;
-        if (sub == null) { return false; }
-
-        Rectangle borders = sub.GetDockedBorders(ignoreOutposts: true);
-        float minX = sub.WorldPosition.X + borders.X;
-        float maxX = minX + borders.Width;
-        float minY = sub.WorldPosition.Y + borders.Y - borders.Height;
-        float maxY = minY + borders.Height;
-
-        return DivingScooterConfig.IsWithinSubClearance(
-            bot.WorldPosition.X,
-            bot.WorldPosition.Y,
-            minX,
-            minY,
-            maxX,
-            maxY,
-            DivingScooterSettings.MinClearanceDisplayUnits);
     }
 
     private bool IsCellClear(

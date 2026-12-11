@@ -114,10 +114,6 @@
   <improvedbots.permission.managebots.required>Requires the "Manage Bot Talents" permission.</improvedbots.permission.managebots.required>
   <improvedbots.lootcorpses.settings.usescooter>Grab Diving Scooter</improvedbots.lootcorpses.settings.usescooter>
   <improvedbots.lootcorpses.settings.usescooter.tooltip>If enabled, bots will grab an available charged diving scooter before swimming out to loot corpses (if they do not already carry one) and return it to its original location when done.</improvedbots.lootcorpses.settings.usescooter.tooltip>
-  <improvedbots.scooter.settings.restrictnearsub>Restrict Bot Scooters Near Sub</improvedbots.scooter.settings.restrictnearsub>
-  <improvedbots.scooter.settings.restrictnearsub.tooltip>Prevents bots from using diving scooters while within the configured distance of the submarine so they don't get stuck against the hull.</improvedbots.scooter.settings.restrictnearsub.tooltip>
-  <improvedbots.scooter.settings.mindistance>Bot Scooter Min Distance</improvedbots.scooter.settings.mindistance>
-  <improvedbots.scooter.settings.mindistance.tooltip>Minimum distance from the submarine (in meters) before bots are allowed to use diving scooters.</improvedbots.scooter.settings.mindistance.tooltip>
   <improvedbots.autodeconstruct.settings.emptyammoboxes>Auto-Deconstruct Empty Ammo Boxes</improvedbots.autodeconstruct.settings.emptyammoboxes>
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>When enabled, empty turret ammo boxes are automatically marked for deconstruction so bots with the cleanup/deconstruct order will deconstruct them.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Auto-Deconstruct Delivery Crates</improvedbots.autodeconstruct.settings.deliverycrates>
@@ -139,7 +135,6 @@
   <improvedbots.loot.chat.nodivinggear>Cannot go outside to loot without a diving suit and oxygen.</improvedbots.loot.chat.nodivinggear>
   <improvedbots.settings.header.loot>Loot</improvedbots.settings.header.loot>
   <improvedbots.settings.header.lootcorpses>Loot Corpses</improvedbots.settings.header.lootcorpses>
-  <improvedbots.settings.header.divingscooter>Diving Scooter Safety</improvedbots.settings.header.divingscooter>
   <improvedbots.settings.header.autodeconstruct>Auto-Deconstruct</improvedbots.settings.header.autodeconstruct>
   <improvedbots.command.mineresources>Mine resources</improvedbots.command.mineresources>
   <improvedbots.command.mineresources.description>Order this bot to go outside and mine ores and plants within [range] m of the sub.</improvedbots.command.mineresources.description>

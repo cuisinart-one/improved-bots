@@ -114,10 +114,6 @@
   <improvedbots.permission.managebots.required>"Bot Yeteneklerini Yönet" izni gerektirir.</improvedbots.permission.managebots.required>
   <improvedbots.lootcorpses.settings.usescooter>Dalış Scooter'ı Al</improvedbots.lootcorpses.settings.usescooter>
   <improvedbots.lootcorpses.settings.usescooter.tooltip>Etkinleştirilirse botlar cesetleri yağmalamak için dışarı yüzmeden önce mevcut şarjlı bir dalış scooter'ı alır (zaten bir tane taşımıyorsa) ve işleri bittiğinde onu eski yerine geri koyar.</improvedbots.lootcorpses.settings.usescooter.tooltip>
-  <improvedbots.scooter.settings.restrictnearsub>Denizaltı Yakınında Bot Scooter'ını Kısıtla</improvedbots.scooter.settings.restrictnearsub>
-  <improvedbots.scooter.settings.restrictnearsub.tooltip>Botların gövdeye takılmaması için denizaltının ayarlanan mesafesi içindeyken dalış scooter'ı kullanmasını engeller.</improvedbots.scooter.settings.restrictnearsub.tooltip>
-  <improvedbots.scooter.settings.mindistance>Bot Scooter Min Mesafe</improvedbots.scooter.settings.mindistance>
-  <improvedbots.scooter.settings.mindistance.tooltip>Botların dalış scooter'ı kullanmasına izin verilmeden önce denizaltından olması gereken minimum mesafe (metre).</improvedbots.scooter.settings.mindistance.tooltip>
   <improvedbots.autodeconstruct.settings.emptyammoboxes>Boş Mühimmat Kutularını Otomatik Parçala</improvedbots.autodeconstruct.settings.emptyammoboxes>
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>Etkinleştirildiğinde, boş taret mühimmat kutuları otomatik olarak parçalanmak üzere işaretlenir; böylece temizlik/parçalama emri olan botlar onları parçalar.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Boş Teslimat Kasalarını Otomatik Parçala</improvedbots.autodeconstruct.settings.deliverycrates>
@@ -139,7 +135,6 @@
   <improvedbots.loot.chat.nodivinggear>Dalış kıyafeti ve oksijen olmadan yağmalamak için dışarı çıkamam.</improvedbots.loot.chat.nodivinggear>
   <improvedbots.settings.header.loot>Yağma</improvedbots.settings.header.loot>
   <improvedbots.settings.header.lootcorpses>Ceset Yağması</improvedbots.settings.header.lootcorpses>
-  <improvedbots.settings.header.divingscooter>Dalış Scooter Güvenliği</improvedbots.settings.header.divingscooter>
   <improvedbots.settings.header.autodeconstruct>Otomatik Parçalama</improvedbots.settings.header.autodeconstruct>
   <improvedbots.command.mineresources>Kaynak çıkar</improvedbots.command.mineresources>
   <improvedbots.command.mineresources.description>Bu bota denizaltıdan [range] m içindeki madenleri ve bitkileri toplamasını emret.</improvedbots.command.mineresources.description>

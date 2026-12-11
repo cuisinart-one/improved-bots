@@ -93,6 +93,15 @@ internal static class LootScenarios
             Run = TwoLootersSplitTargets
         });
 
+        GameTestRegistry.Register(new GameTest
+        {
+            Name = "loot.openwater_detour_past_hull",
+            Description = "Tagged loot below the keel forces OpenWaterNavigator to route around the sub hull instead of swimming through it, then return via airlock.",
+            TimeoutSeconds = 160f,
+            RequiredSub = SandboxSub,
+            Run = OpenWaterDetourPastHull
+        });
+
 #if CLIENT
         GameTestRegistry.Register(new GameTest
         {
@@ -485,6 +494,39 @@ internal static class LootScenarios
         ctx.Assert(botA.Submarine == sub && botB.Submarine == sub, "Both looters should return inside Dugong.");
     }
 
+    private static IEnumerable<GameTestWait?> OpenWaterDetourPastHull(GameTestContext ctx)
+    {
+        ctx.RequireRunningRound();
+        var sub = Submarine.MainSub!;
+        RegisterLootCleanup(ctx);
+
+        var spawnHull = FindDryInteriorHull(sub);
+        ctx.Assert(spawnHull != null, "No dry interior hull found.");
+
+        var getBot = ctx.SpawnCrewBot("LootTesterDetour", spawnHull!.WorldPosition);
+        yield return GameTestWait.Until(() => getBot() != null && getBot()!.Submarine == sub && getBot()!.CurrentHull != null, 10f, "spawn crew bot");
+        var bot = getBot()!;
+
+        // Place loot under the keel midships so a straight line from airlock exit through the hull AABB
+        // would clip the sub — OpenWaterNavigator must detour around bow/stern.
+        Item keelItem = SpawnWorldItem(ctx, "alienblood", GetOutsideKeelPosition(sub, xOffset: 0f));
+        if (keelItem.body != null)
+        {
+            keelItem.body.FarseerBody.IgnoreGravity = true;
+            keelItem.body.LinearVelocity = Vector2.Zero;
+        }
+        yield return GameTestWait.Frames(2);
+
+        ctx.Assert(LootCoordinator.SetItemTagged(keelItem, null, tag: true), "Tag keel-side loot.");
+        LootCoordinator.SetLooter(bot, null, assign: true, speak: false);
+
+        yield return WaitForLooterIdleWithNoTargets(ctx, bot, 145f, "retrieve keel-side loot via open-water detour");
+
+        ctx.Assert(keelItem.Submarine == sub && keelItem.CurrentHull != null, "Keel-side loot should be aboard Dugong.");
+        ctx.Assert(bot.Submarine == sub && bot.CurrentHull != null, "Looter should return inside Dugong.");
+        ctx.Assert(!TaggedLootRegistry.IsTagged(keelItem.ID), "Keel-side item should be untagged after pickup.");
+    }
+
 #if CLIENT
     private static IEnumerable<GameTestWait?> CrewListBadge(GameTestContext ctx)
     {
@@ -659,6 +701,18 @@ internal static class LootScenarios
         for (int i = 0; i < 10 && Hull.FindHull(pos) != null; i++)
         {
             pos.Y += 100f;
+        }
+        return pos;
+    }
+
+    private static Vector2 GetOutsideKeelPosition(Submarine sub, float xOffset)
+    {
+        var bounds = BotLootAndReturnHelpers.GetSubWorldBounds(sub);
+        float x = ((bounds.MinX + bounds.MaxX) * 0.5f) + xOffset;
+        var pos = new Vector2(x, bounds.MinY - 180f);
+        for (int i = 0; i < 10 && Hull.FindHull(pos) != null; i++)
+        {
+            pos.Y -= 100f;
         }
         return pos;
     }

@@ -114,10 +114,6 @@
   <improvedbots.permission.managebots.required>Requiere el permiso "Administrar talentos de bots".</improvedbots.permission.managebots.required>
   <improvedbots.lootcorpses.settings.usescooter>Tomar scooter submarino</improvedbots.lootcorpses.settings.usescooter>
   <improvedbots.lootcorpses.settings.usescooter.tooltip>Si está activado, los bots tomarán un scooter submarino cargado disponible antes de salir a saquear cadáveres (si aún no llevan uno) y lo devolverán a su ubicación original al terminar.</improvedbots.lootcorpses.settings.usescooter.tooltip>
-  <improvedbots.scooter.settings.restrictnearsub>Restringir scooters de bots cerca del sub</improvedbots.scooter.settings.restrictnearsub>
-  <improvedbots.scooter.settings.restrictnearsub.tooltip>Evita que los bots usen scooters submarinos dentro de la distancia configurada del submarino para que no se atasquen contra el casco.</improvedbots.scooter.settings.restrictnearsub.tooltip>
-  <improvedbots.scooter.settings.mindistance>Distancia mínima del scooter de bot</improvedbots.scooter.settings.mindistance>
-  <improvedbots.scooter.settings.mindistance.tooltip>Distancia mínima desde el submarino (en metros) antes de que los bots puedan usar scooters submarinos.</improvedbots.scooter.settings.mindistance.tooltip>
   <improvedbots.autodeconstruct.settings.emptyammoboxes>Desconstruir cajas de munición vacías</improvedbots.autodeconstruct.settings.emptyammoboxes>
   <improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>Si está activado, las cajas de munición de torreta vacías se marcan automáticamente para desconstrucción para que los bots con la orden de limpieza/desconstrucción las desconstruyan.</improvedbots.autodeconstruct.settings.emptyammoboxes.tooltip>
   <improvedbots.autodeconstruct.settings.deliverycrates>Desconstruir cajas de entrega vacías</improvedbots.autodeconstruct.settings.deliverycrates>
@@ -139,7 +135,6 @@
   <improvedbots.loot.chat.nodivinggear>No puedo salir a saquear sin un traje de buceo y oxígeno.</improvedbots.loot.chat.nodivinggear>
   <improvedbots.settings.header.loot>Saquear</improvedbots.settings.header.loot>
   <improvedbots.settings.header.lootcorpses>Saquear Cadáveres</improvedbots.settings.header.lootcorpses>
-  <improvedbots.settings.header.divingscooter>Seguridad del Scooter Submarino</improvedbots.settings.header.divingscooter>
   <improvedbots.settings.header.autodeconstruct>Desconstrucción Automática</improvedbots.settings.header.autodeconstruct>
   <improvedbots.command.mineresources>Minar recursos</improvedbots.command.mineresources>
   <improvedbots.command.mineresources.description>Ordena a este bot salir a minar minerales y plantas dentro de [range] m del submarino.</improvedbots.command.mineresources.description>
