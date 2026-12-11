@@ -17,7 +17,8 @@ public partial class Plugin
     {
         ExtendedCommandMenuPatch.Apply();
         CrewListBadgeManager.Apply();
-        CrewListMissionBadgePatch.Apply();
+        CrewListMissionBadgeManager.Apply();
+        CrewListMissionBadges.Apply();
         LoadoutAssignMenu.Register();
         AutoBuildMenu.Register();
         LootCorpsesMenu.Register();
@@ -39,7 +40,8 @@ public partial class Plugin
         LootCorpsesMenu.Unregister();
         LoadoutEditor.Close();
         LoadoutAssignMenu.Unregister();
-        CrewListMissionBadgePatch.Remove();
+        CrewListMissionBadges.Remove();
+        CrewListMissionBadgeManager.Remove();
         CrewListBadgeManager.Remove();
         ExtendedCommandMenuPatch.Remove();
     }

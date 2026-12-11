@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <infotexts language="French" nowhitespace="false" translatedname="Français">
   <improvedbots.modname>Improved Bots</improvedbots.modname>
   <improvedbots.loaded>Improved Bots initialisé.</improvedbots.loaded>
@@ -14,7 +14,9 @@
   <improvedbots.command.loadouts.edit.description>Ouvrir l'éditeur d'équipements.</improvedbots.command.loadouts.edit.description>
   <improvedbots.command.gearup>S'équiper</improvedbots.command.gearup>
   <improvedbots.command.gearup.description>Ordonner à ce bot de récupérer immédiatement les objets de son équipement.</improvedbots.command.gearup.description>
-  <improvedbots.loadout.command.gearup.noloadout>Aucun équipement assigné à ce bot.</improvedbots.loadout.command.gearup.noloadout>
+  <improvedbots.missionbadge.loot.tooltip>En train de piller. Cliquez pour retirer (déposera d'abord le butin transporté).</improvedbots.missionbadge.loot.tooltip>
+  <improvedbots.missionbadge.gearup.tooltip>En train de s'équiper. Cliquez pour annuler.</improvedbots.missionbadge.gearup.tooltip>
+  <improvedbots.missionbadge.autobuild.tooltip>Construction automatique en cours. Cliquez pour annuler.</improvedbots.missionbadge.autobuild.tooltip>  <improvedbots.loadout.command.gearup.noloadout>Aucun équipement assigné à ce bot.</improvedbots.loadout.command.gearup.noloadout>
   <improvedbots.loadout.editor.title>Équipements des Bots</improvedbots.loadout.editor.title>
   <improvedbots.loadout.editor.new>Nouveau</improvedbots.loadout.editor.new>
   <improvedbots.loadout.editor.duplicate>Dupliquer</improvedbots.loadout.editor.duplicate>

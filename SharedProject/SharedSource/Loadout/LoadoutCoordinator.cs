@@ -104,6 +104,36 @@ public static class LoadoutCoordinator
         EvaluateBot(bot, isGearUp: true);
     }
 
+    /// <summary>
+    /// True while this bot is actively fulfilling a Gear Up order (high-priority loadout fetch).
+    /// Requires <see cref="HumanAIController"/> (authority / singleplayer).
+    /// </summary>
+    public static bool IsBotGearingUp(Character? bot)
+    {
+        if (bot == null || bot.Removed || bot.IsDead) { return false; }
+        if (bot.AIController is not HumanAIController hai) { return false; }
+
+        var obj = hai.ObjectiveManager.Objectives.OfType<LoadoutObjective>().FirstOrDefault();
+        return obj != null && obj.IsGearUp && !obj.Abandon;
+    }
+
+    /// <summary>
+    /// Cancels an in-progress Gear Up order so the bot returns to normal duties.
+    /// </summary>
+    public static void CancelGearUp(Character? bot)
+    {
+        if (bot == null || bot.Removed) { return; }
+        if (!UpdateScheduler.IsScopeActive(TaskScope.InRound | TaskScope.Authority)) { return; }
+        if (bot.AIController is not HumanAIController hai) { return; }
+
+        var obj = hai.ObjectiveManager.Objectives.OfType<LoadoutObjective>().FirstOrDefault();
+        if (obj == null || !obj.IsGearUp) { return; }
+
+        obj.ClearTask();
+        obj.IsGearUp = false;
+        Reservations.ReleaseAllForBot(bot.ID);
+    }
+
     public static void EvaluateBot(Character bot, bool isGearUp)
     {
         if (bot == null || bot.Removed || bot.AIController is not HumanAIController hai) { return; }

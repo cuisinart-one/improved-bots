@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <infotexts language="Castilian Spanish" nowhitespace="false" translatedname="Castellano">
   <improvedbots.modname>Improved Bots</improvedbots.modname>
   <improvedbots.loaded>Improved Bots inicializado.</improvedbots.loaded>
@@ -14,7 +14,9 @@
   <improvedbots.command.loadouts.edit.description>Abrir el editor de equipamientos.</improvedbots.command.loadouts.edit.description>
   <improvedbots.command.gearup>Equiparse</improvedbots.command.gearup>
   <improvedbots.command.gearup.description>Ordenar a este bot que recoja de inmediato los objetos de su equipamiento.</improvedbots.command.gearup.description>
-  <improvedbots.loadout.command.gearup.noloadout>Este bot no tiene ningún equipamiento asignado.</improvedbots.loadout.command.gearup.noloadout>
+  <improvedbots.missionbadge.loot.tooltip>Saqueando ahora. Haz clic para desasignar (primero dejará el botín que lleve encima).</improvedbots.missionbadge.loot.tooltip>
+  <improvedbots.missionbadge.gearup.tooltip>Equipándose ahora. Haz clic para cancelar.</improvedbots.missionbadge.gearup.tooltip>
+  <improvedbots.missionbadge.autobuild.tooltip>Construyendo automáticamente. Haz clic para cancelar.</improvedbots.missionbadge.autobuild.tooltip>  <improvedbots.loadout.command.gearup.noloadout>Este bot no tiene ningún equipamiento asignado.</improvedbots.loadout.command.gearup.noloadout>
   <improvedbots.loadout.editor.title>Equipamientos de Bots</improvedbots.loadout.editor.title>
   <improvedbots.loadout.editor.new>Nuevo</improvedbots.loadout.editor.new>
   <improvedbots.loadout.editor.duplicate>Duplicar</improvedbots.loadout.editor.duplicate>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <infotexts language="Japanese" nowhitespace="true" translatedname="日本語">
   <improvedbots.modname>Improved Bots</improvedbots.modname>
   <improvedbots.loaded>Improved Bots を初期化しました。</improvedbots.loaded>
@@ -14,7 +14,9 @@
   <improvedbots.command.loadouts.edit.description>ロードアウトエディターを開きます。</improvedbots.command.loadouts.edit.description>
   <improvedbots.command.gearup>装備を整える</improvedbots.command.gearup>
   <improvedbots.command.gearup.description>割り当てられたロードアウトのアイテムを直ちに集めるよう命令します。</improvedbots.command.gearup.description>
-  <improvedbots.loadout.command.gearup.noloadout>このボットにはロードアウトが割り当てられていません。</improvedbots.loadout.command.gearup.noloadout>
+  <improvedbots.missionbadge.loot.tooltip>回収中。クリックで解除（所持中の回収品を先に降ろします）。</improvedbots.missionbadge.loot.tooltip>
+  <improvedbots.missionbadge.gearup.tooltip>装備収集中。クリックでキャンセル。</improvedbots.missionbadge.gearup.tooltip>
+  <improvedbots.missionbadge.autobuild.tooltip>自動製作中。クリックでキャンセル。</improvedbots.missionbadge.autobuild.tooltip>  <improvedbots.loadout.command.gearup.noloadout>このボットにはロードアウトが割り当てられていません。</improvedbots.loadout.command.gearup.noloadout>
   <improvedbots.loadout.editor.title>ボット・ロードアウト</improvedbots.loadout.editor.title>
   <improvedbots.loadout.editor.new>新規</improvedbots.loadout.editor.new>
   <improvedbots.loadout.editor.duplicate>複製</improvedbots.loadout.editor.duplicate>

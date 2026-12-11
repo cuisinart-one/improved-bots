@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <infotexts language="Traditional Chinese" nowhitespace="true" translatedname="中文(繁體)">
   <improvedbots.modname>Improved Bots</improvedbots.modname>
   <improvedbots.loaded>Improved Bots 已初始化。</improvedbots.loaded>
@@ -14,7 +14,9 @@
   <improvedbots.command.loadouts.edit.description>開啟配裝編輯器。</improvedbots.command.loadouts.edit.description>
   <improvedbots.command.gearup>整裝</improvedbots.command.gearup>
   <improvedbots.command.gearup.description>命令此機器人立即收集指派的配裝物品。</improvedbots.command.gearup.description>
-  <improvedbots.loadout.command.gearup.noloadout>此機器人尚未指派任何配裝。</improvedbots.loadout.command.gearup.noloadout>
+  <improvedbots.missionbadge.loot.tooltip>正在搜刮。點擊取消指派（會先放下身上攜帶的戰利品）。</improvedbots.missionbadge.loot.tooltip>
+  <improvedbots.missionbadge.gearup.tooltip>正在整備裝備。點擊取消。</improvedbots.missionbadge.gearup.tooltip>
+  <improvedbots.missionbadge.autobuild.tooltip>正在自動製造。點擊取消。</improvedbots.missionbadge.autobuild.tooltip>  <improvedbots.loadout.command.gearup.noloadout>此機器人尚未指派任何配裝。</improvedbots.loadout.command.gearup.noloadout>
   <improvedbots.loadout.editor.title>機器人配裝</improvedbots.loadout.editor.title>
   <improvedbots.loadout.editor.new>新增</improvedbots.loadout.editor.new>
   <improvedbots.loadout.editor.duplicate>複製</improvedbots.loadout.editor.duplicate>

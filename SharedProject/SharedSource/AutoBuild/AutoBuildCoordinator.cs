@@ -152,6 +152,40 @@ public static class AutoBuildCoordinator
         }
     }
 
+    /// <summary>
+    /// True while this bot is assigned to an in-flight Auto-build job (authority / singleplayer).
+    /// </summary>
+    public static bool IsBotBuilding(Character? bot)
+    {
+        if (bot == null || bot.Removed || bot.IsDead) { return false; }
+        return GetJobForBot(bot.ID) != null;
+    }
+
+    /// <summary>
+    /// Cancels (or detaches) the Auto-build job currently assigned to <paramref name="bot"/>.
+    /// Unstarted jobs are cancelled; jobs already fabricating leave the machine running for collection.
+    /// </summary>
+    public static void CancelJobForBot(Character? bot)
+    {
+        if (bot == null || bot.Removed) { return; }
+        if (!UpdateScheduler.IsScopeActive(TaskScope.InRound | TaskScope.Authority)) { return; }
+
+        var job = GetJobForBot(bot.ID);
+        if (job == null) { return; }
+
+        Guid jobId = job.Id;
+        DetachBotFromJob(jobId, abortIfUnstarted: true);
+
+        if (bot.AIController is HumanAIController hai)
+        {
+            var obj = hai.ObjectiveManager.Objectives.OfType<AutoBuildObjective>().FirstOrDefault();
+            if (obj != null && (obj.ActiveJobId == null || obj.ActiveJobId == jobId))
+            {
+                obj.ClearJob();
+            }
+        }
+    }
+
     public static void HookFabricatorOutput(Fabricator fab, AutoBuildJob job)
     {
         if (fab == null || job == null) { return; }

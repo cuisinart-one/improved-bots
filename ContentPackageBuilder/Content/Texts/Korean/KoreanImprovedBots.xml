@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <infotexts language="Korean" nowhitespace="true" translatedname="한국어">
   <improvedbots.modname>Improved Bots</improvedbots.modname>
   <improvedbots.loaded>Improved Bots가 초기화되었습니다.</improvedbots.loaded>
@@ -14,7 +14,9 @@
   <improvedbots.command.loadouts.edit.description>장비 구성 편집기를 엽니다.</improvedbots.command.loadouts.edit.description>
   <improvedbots.command.gearup>장비 챙기기</improvedbots.command.gearup>
   <improvedbots.command.gearup.description>이 봇에게 지정된 장비 구성 아이템을 즉시 모으도록 명령합니다.</improvedbots.command.gearup.description>
-  <improvedbots.loadout.command.gearup.noloadout>이 봇에 지정된 장비 구성이 없습니다.</improvedbots.loadout.command.gearup.noloadout>
+  <improvedbots.missionbadge.loot.tooltip>노획 중. 클릭하여 해제(들고 있는 전리품을 먼저 내려놓습니다).</improvedbots.missionbadge.loot.tooltip>
+  <improvedbots.missionbadge.gearup.tooltip>장비 준비 중. 클릭하여 취소.</improvedbots.missionbadge.gearup.tooltip>
+  <improvedbots.missionbadge.autobuild.tooltip>자동 제작 중. 클릭하여 취소.</improvedbots.missionbadge.autobuild.tooltip>  <improvedbots.loadout.command.gearup.noloadout>이 봇에 지정된 장비 구성이 없습니다.</improvedbots.loadout.command.gearup.noloadout>
   <improvedbots.loadout.editor.title>봇 장비 구성</improvedbots.loadout.editor.title>
   <improvedbots.loadout.editor.new>새로 만들기</improvedbots.loadout.editor.new>
   <improvedbots.loadout.editor.duplicate>복제</improvedbots.loadout.editor.duplicate>

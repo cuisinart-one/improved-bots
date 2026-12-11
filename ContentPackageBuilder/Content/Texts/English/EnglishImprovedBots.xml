@@ -14,6 +14,9 @@
   <improvedbots.command.loadouts.edit.description>Open the loadout editor.</improvedbots.command.loadouts.edit.description>
   <improvedbots.command.gearup>Gear up</improvedbots.command.gearup>
   <improvedbots.command.gearup.description>Order this bot to immediately gather its assigned loadout items.</improvedbots.command.gearup.description>
+  <improvedbots.missionbadge.loot.tooltip>Currently looting. Click to unassign (will drop off any carried loot first).</improvedbots.missionbadge.loot.tooltip>
+  <improvedbots.missionbadge.gearup.tooltip>Currently gearing up. Click to cancel.</improvedbots.missionbadge.gearup.tooltip>
+  <improvedbots.missionbadge.autobuild.tooltip>Currently auto-building. Click to cancel.</improvedbots.missionbadge.autobuild.tooltip>
   <improvedbots.loadout.command.gearup.noloadout>No loadout assigned to this bot.</improvedbots.loadout.command.gearup.noloadout>
   <improvedbots.loadout.editor.title>Bot Loadouts</improvedbots.loadout.editor.title>
   <improvedbots.loadout.editor.new>New</improvedbots.loadout.editor.new>

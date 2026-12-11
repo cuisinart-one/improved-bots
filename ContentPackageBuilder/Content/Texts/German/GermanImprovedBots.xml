@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <infotexts language="German" nowhitespace="false" translatedname="Deutsch">
   <improvedbots.modname>Improved Bots</improvedbots.modname>
   <improvedbots.loaded>Improved Bots initialisiert.</improvedbots.loaded>
@@ -14,7 +14,9 @@
   <improvedbots.command.loadouts.edit.description>Ausrüstungseditor öffnen.</improvedbots.command.loadouts.edit.description>
   <improvedbots.command.gearup>Ausrüsten</improvedbots.command.gearup>
   <improvedbots.command.gearup.description>Diesem Bot befehlen, sofort seine zugewiesene Ausrüstung einzusammeln.</improvedbots.command.gearup.description>
-  <improvedbots.loadout.command.gearup.noloadout>Diesem Bot ist keine Ausrüstung zugewiesen.</improvedbots.loadout.command.gearup.noloadout>
+  <improvedbots.missionbadge.loot.tooltip>Plündert gerade. Klicken zum Aufheben (legt getragene Beute zuerst ab).</improvedbots.missionbadge.loot.tooltip>
+  <improvedbots.missionbadge.gearup.tooltip>Rüstet gerade auf. Klicken zum Abbrechen.</improvedbots.missionbadge.gearup.tooltip>
+  <improvedbots.missionbadge.autobuild.tooltip>Baut gerade automatisch. Klicken zum Abbrechen.</improvedbots.missionbadge.autobuild.tooltip>  <improvedbots.loadout.command.gearup.noloadout>Diesem Bot ist keine Ausrüstung zugewiesen.</improvedbots.loadout.command.gearup.noloadout>
   <improvedbots.loadout.editor.title>Bot-Ausrüstungen</improvedbots.loadout.editor.title>
   <improvedbots.loadout.editor.new>Neu</improvedbots.loadout.editor.new>
   <improvedbots.loadout.editor.duplicate>Duplizieren</improvedbots.loadout.editor.duplicate>

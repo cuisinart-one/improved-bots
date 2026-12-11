@@ -1,29 +1,43 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
+using ImprovedBots.Client.Commands;
 using ImprovedBots.Commands;
 using ImprovedBots.Diagnostics;
-using ImprovedBots.LootCorpses;
-using ImprovedBots.MineResources;
 using Barotrauma;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
 
-namespace ImprovedBots.Client.Commands;
+namespace ImprovedBots.Client.UI;
 
 /// <summary>
-/// Displays a glowing circular mission badge (Mine resources / Loot corpses) in Barotrauma's native
-/// 4th crew-list objective slot (<c>extraicons/objectiveicon</c>) whenever a bot is actively running
-/// an ImprovedBots mission, even if all 3 vanilla order slots are filled. Clicking or right-clicking
-/// the badge recalls the bot.
+/// Visual + cancel callback for a glowing mission badge in the crew-list <c>objectiveicon</c> slot.
 /// </summary>
-internal static class CrewListMissionBadgePatch
+internal readonly record struct CrewListMissionBadge(
+    string Tag,
+    ExtendedCommandIcon Icon,
+    Color Color,
+    LocalizedString ToolTip,
+    Action<Character>? OnCancel = null);
+
+/// <summary>
+/// Provider registered with <see cref="CrewListMissionBadgeManager"/> for a single "bot is busy" feature.
+/// Only the highest-priority active provider (lowest <see cref="Order"/>) is shown per bot.
+/// </summary>
+internal sealed class CrewListMissionBadgeProvider
 {
-    private const string MineBadgeTag = "improvedbots.missionbadge.mine";
-    private const string LootBadgeTag = "improvedbots.missionbadge.loot";
+    public required string Id { get; init; }
+    public int Order { get; init; }
+    public required Func<Character, CrewListMissionBadge?> Resolve { get; init; }
+}
 
-    private static Harmony? _harmony;
-    private static bool _loggedError;
-
+/// <summary>
+/// Shared client HUD for ImprovedBots "bot is busy" missions: renders a glowing circular badge in
+/// Barotrauma's native 4th crew-list objective slot (<c>extraicons/objectiveicon</c>) even when all
+/// 3 vanilla order slots are filled. Features register providers with busy detection + cancel callbacks.
+/// </summary>
+internal static class CrewListMissionBadgeManager
+{
     private static readonly FieldInfo? CrewListField =
         AccessTools.Field(typeof(CrewManager), "crewList");
 
@@ -32,6 +46,12 @@ internal static class CrewListMissionBadgePatch
 
     private static readonly MethodInfo? GetObjectiveIconParentMethod =
         AccessTools.Method(typeof(CrewManager), "GetObjectiveIconParent", new[] { typeof(GUIComponent) });
+
+    private static readonly List<CrewListMissionBadgeProvider> Providers = new();
+    private static readonly HashSet<string> KnownTags = new(StringComparer.Ordinal);
+
+    private static Harmony? _harmony;
+    private static bool _loggedError;
 
     public static void Apply()
     {
@@ -45,7 +65,7 @@ internal static class CrewListMissionBadgePatch
         {
             _harmony.Patch(
                 updateMethod,
-                postfix: new HarmonyMethod(typeof(CrewListMissionBadgePatch), nameof(CrewManagerUpdatePostfix)));
+                postfix: new HarmonyMethod(typeof(CrewListMissionBadgeManager), nameof(CrewManagerUpdatePostfix)));
         }
 
         var createObjIconMethod = AccessTools.Method(
@@ -56,7 +76,7 @@ internal static class CrewListMissionBadgePatch
         {
             _harmony.Patch(
                 createObjIconMethod,
-                prefix: new HarmonyMethod(typeof(CrewListMissionBadgePatch), nameof(SuppressVanillaObjectiveIconPrefix)));
+                prefix: new HarmonyMethod(typeof(CrewListMissionBadgeManager), nameof(SuppressVanillaObjectiveIconPrefix)));
         }
 
         var removeObjIconMethod = AccessTools.Method(
@@ -67,34 +87,75 @@ internal static class CrewListMissionBadgePatch
         {
             _harmony.Patch(
                 removeObjIconMethod,
-                prefix: new HarmonyMethod(typeof(CrewListMissionBadgePatch), nameof(SuppressVanillaObjectiveIconPrefix)));
+                prefix: new HarmonyMethod(typeof(CrewListMissionBadgeManager), nameof(SuppressVanillaObjectiveIconPrefix)));
         }
 
         MissionDiagnosticsLog.Write(
             null,
             null,
             "ui",
-            "CrewListBadge",
+            "CrewListMissionBadge",
             "patch_applied",
             $"update={updateMethod != null}; createObj={createObjIconMethod != null}; removeObj={removeObjIconMethod != null}; crewListField={CrewListField != null}");
     }
 
     public static void Remove()
     {
+        Providers.Clear();
+        KnownTags.Clear();
         _harmony?.UnpatchSelf();
         _harmony = null;
     }
 
-    private static bool SuppressVanillaObjectiveIconPrefix(GUIComponent? characterComponent)
+    public static void RegisterProvider(CrewListMissionBadgeProvider provider)
     {
-        if (characterComponent?.UserData is Character bot && !bot.IsPlayer && !bot.Removed && !bot.IsDead)
+        if (provider == null) { return; }
+
+        Providers.RemoveAll(p => string.Equals(p.Id, provider.Id, StringComparison.Ordinal));
+        Providers.Add(provider);
+        Providers.Sort(static (a, b) =>
         {
-            if (MineResourcesCoordinator.IsBotMining(bot) || LootCorpsesCoordinator.IsBotLooting(bot))
+            int orderCmp = a.Order.CompareTo(b.Order);
+            return orderCmp != 0 ? orderCmp : string.CompareOrdinal(a.Id, b.Id);
+        });
+    }
+
+    public static void UnregisterProvider(string providerId)
+    {
+        if (string.IsNullOrEmpty(providerId)) { return; }
+        Providers.RemoveAll(p => string.Equals(p.Id, providerId, StringComparison.Ordinal));
+    }
+
+    public static bool IsBotBusy(Character? bot)
+    {
+        if (bot == null || bot.Removed || bot.IsDead || bot.IsPlayer) { return false; }
+        return TryResolveBadge(bot, out _);
+    }
+
+    private static bool TryResolveBadge(Character bot, out CrewListMissionBadge badge)
+    {
+        for (int i = 0; i < Providers.Count; i++)
+        {
+            var resolved = Providers[i].Resolve(bot);
+            if (resolved.HasValue)
             {
-                // Keep our custom mission badge intact so vanilla doesn't wipe it every frame.
-                return false;
+                badge = resolved.Value;
+                return true;
             }
         }
+
+        badge = default;
+        return false;
+    }
+
+    private static bool SuppressVanillaObjectiveIconPrefix(GUIComponent? characterComponent)
+    {
+        if (characterComponent?.UserData is Character bot && IsBotBusy(bot))
+        {
+            // Keep our custom mission badge intact so vanilla doesn't wipe it every frame.
+            return false;
+        }
+
         return true;
     }
 
@@ -102,7 +163,7 @@ internal static class CrewListMissionBadgePatch
     {
         try
         {
-            if (__instance == null || CrewListField == null) { return; }
+            if (__instance == null || CrewListField == null || Providers.Count == 0) { return; }
 
             var crewList = CrewListField.GetValue(__instance) as GUIListBox;
             if (crewList?.Content == null) { return; }
@@ -114,10 +175,7 @@ internal static class CrewListMissionBadgePatch
                 if (row?.UserData is not Character bot || bot.IsPlayer) { continue; }
 
                 bool alive = !bot.Removed && !bot.IsDead;
-                bool isMining = alive && MineResourcesCoordinator.IsBotMining(bot);
-                bool isLooting = alive && !isMining && LootCorpsesCoordinator.IsBotLooting(bot);
-
-                if (!isMining && !isLooting)
+                if (!alive || !TryResolveBadge(bot, out var badge))
                 {
                     var existingFrame = GetObjectiveFrame(__instance, row);
                     if (existingFrame != null)
@@ -127,60 +185,53 @@ internal static class CrewListMissionBadgePatch
                     continue;
                 }
 
+                KnownTags.Add(badge.Tag);
+
                 var objectiveFrame = GetOrCreateObjectiveFrame(__instance, row);
                 if (objectiveFrame == null) { continue; }
 
-                // Dim vanilla order glows so it's immediately clear the bot is actively mining/looting.
+                // Dim vanilla order glows so it's immediately clear the bot is on an ImprovedBots mission.
                 DisableOrderHighlightMethod?.Invoke(__instance, new object[] { row });
 
-                string desiredTag = isMining ? MineBadgeTag : LootBadgeTag;
-                GUIComponent? existing = objectiveFrame.GetChildByUserData(desiredTag);
+                GUIComponent? existing = objectiveFrame.GetChildByUserData(badge.Tag);
                 if (existing != null && objectiveFrame.Visible)
                 {
-                    // Support left-click recall in addition to right-click OnSecondaryClicked.
-                    if (GUI.MouseOn == existing && PlayerInput.PrimaryMouseButtonClicked())
+                    if (badge.OnCancel != null &&
+                        GUI.MouseOn == existing &&
+                        PlayerInput.PrimaryMouseButtonClicked())
                     {
-                        TriggerRecall(bot, isMining);
+                        badge.OnCancel(bot);
                     }
                     continue;
                 }
 
-                ExtendedCommandIcon iconDesc = isMining
-                    ? ExtendedCommandDefaults.MineResourcesIcon
-                    : ExtendedCommandDefaults.LootCorpsesIcon;
-                Sprite? sprite = ExtendedCommandIconCache.GetSprite(iconDesc);
+                Sprite? sprite = ExtendedCommandIconCache.GetSprite(badge.Icon);
                 if (sprite == null) { continue; }
-
-                string tooltip = isMining
-                    ? Localization.Get(
-                        "improvedbots.command.mineresources.active.description",
-                        "Currently mining resources. Click to recall this bot back to the sub.")
-                    : Localization.Get(
-                        "improvedbots.command.lootcorpses.active.description",
-                        "Currently looting corpses. Click to recall this bot back to the sub.");
 
                 objectiveFrame.ClearChildren();
 
-                Color badgeColor = Color.LightGreen;
+                Color badgeColor = badge.Color;
                 Character capturedBot = bot;
-                bool capturedIsMining = isMining;
+                Action<Character>? onCancel = badge.OnCancel;
 
                 // Match Barotrauma's native CrewManager.CreateObjectiveIcon structure directly inside objectiveFrame.
                 var img = new GUIImage(new RectTransform(Vector2.One, objectiveFrame.RectTransform), sprite, scaleToFit: true)
                 {
-                    UserData = desiredTag,
-                    ToolTip = tooltip,
+                    UserData = badge.Tag,
+                    ToolTip = badge.ToolTip,
                     CanBeFocused = true,
                     HoverCursor = CursorState.Hand,
                     Color = badgeColor * 0.85f,
                     HoverColor = badgeColor,
                     PressedColor = badgeColor,
                     SelectedColor = badgeColor,
-                    OnSecondaryClicked = (_, _) =>
-                    {
-                        TriggerRecall(capturedBot, capturedIsMining);
-                        return true;
-                    }
+                    OnSecondaryClicked = onCancel == null
+                        ? null
+                        : (_, _) =>
+                        {
+                            onCancel(capturedBot);
+                            return true;
+                        }
                 };
 
                 new GUIFrame(new RectTransform(new Vector2(1.5f), img.RectTransform, Anchor.Center), "OuterGlowCircular")
@@ -196,9 +247,9 @@ internal static class CrewListMissionBadgePatch
                     bot,
                     null,
                     "ui",
-                    isMining ? "MineBadge" : "LootBadge",
+                    "MissionBadge",
                     "badge_shown",
-                    $"rowRect={row.Rect}; objRect={objectiveFrame.Rect}; imgRect={img.Rect}");
+                    $"tag={badge.Tag}; rowRect={row.Rect}; objRect={objectiveFrame.Rect}; imgRect={img.Rect}");
             }
         }
         catch (Exception ex)
@@ -206,21 +257,8 @@ internal static class CrewListMissionBadgePatch
             if (!_loggedError)
             {
                 _loggedError = true;
-                MissionDiagnosticsLog.Write(null, null, "ui", "CrewListBadge", "badge_error", ex.ToString());
+                MissionDiagnosticsLog.Write(null, null, "ui", "CrewListMissionBadge", "badge_error", ex.ToString());
             }
-        }
-    }
-
-    private static void TriggerRecall(Character bot, bool isMining)
-    {
-        if (bot.Removed || bot.IsDead) { return; }
-        if (isMining)
-        {
-            MineResourcesNetworking.RequestToggle(bot, Character.Controlled, cancel: true);
-        }
-        else
-        {
-            LootCorpsesNetworking.RequestToggle(bot, Character.Controlled, cancel: true);
         }
     }
 
@@ -261,11 +299,14 @@ internal static class CrewListMissionBadgePatch
 
     private static void ClearOurBadgeIfPresent(GUIFrame objectiveFrame)
     {
-        if (objectiveFrame.GetChildByUserData(MineBadgeTag) != null ||
-            objectiveFrame.GetChildByUserData(LootBadgeTag) != null)
+        foreach (string tag in KnownTags)
         {
-            objectiveFrame.ClearChildren();
-            objectiveFrame.Visible = false;
+            if (objectiveFrame.GetChildByUserData(tag) != null)
+            {
+                objectiveFrame.ClearChildren();
+                objectiveFrame.Visible = false;
+                return;
+            }
         }
     }
 }

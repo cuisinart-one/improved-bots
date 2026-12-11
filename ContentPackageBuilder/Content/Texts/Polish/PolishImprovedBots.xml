@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <infotexts language="Polish" nowhitespace="false" translatedname="Polski">
   <improvedbots.modname>Improved Bots</improvedbots.modname>
   <improvedbots.loaded>Improved Bots uruchomiony.</improvedbots.loaded>
@@ -14,7 +14,9 @@
   <improvedbots.command.loadouts.edit.description>Otwórz edytor zestawów.</improvedbots.command.loadouts.edit.description>
   <improvedbots.command.gearup>Uzbrój się</improvedbots.command.gearup>
   <improvedbots.command.gearup.description>Rozkaż botowi natychmiast zebrać przedmioty z przypisanych zestawów.</improvedbots.command.gearup.description>
-  <improvedbots.loadout.command.gearup.noloadout>Temu botowi nie przypisano żadnego zestawu.</improvedbots.loadout.command.gearup.noloadout>
+  <improvedbots.missionbadge.loot.tooltip>Właśnie plądruje. Kliknij, aby odwołać (najpierw odłoży niesiony łup).</improvedbots.missionbadge.loot.tooltip>
+  <improvedbots.missionbadge.gearup.tooltip>Właśnie się wyposaża. Kliknij, aby anulować.</improvedbots.missionbadge.gearup.tooltip>
+  <improvedbots.missionbadge.autobuild.tooltip>Właśnie automatycznie buduje. Kliknij, aby anulować.</improvedbots.missionbadge.autobuild.tooltip>  <improvedbots.loadout.command.gearup.noloadout>Temu botowi nie przypisano żadnego zestawu.</improvedbots.loadout.command.gearup.noloadout>
   <improvedbots.loadout.editor.title>Zestawy botów</improvedbots.loadout.editor.title>
   <improvedbots.loadout.editor.new>Nowy</improvedbots.loadout.editor.new>
   <improvedbots.loadout.editor.duplicate>Duplikuj</improvedbots.loadout.editor.duplicate>

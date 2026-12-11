@@ -82,6 +82,7 @@ Outer and Inner clothing are empty in every default.
 - **Radial menu:**
   - "Loadouts" (`GetSubCommands`) lists each loadout, with a checkmark if it's assigned, plus "Edit loadouts…".
   - "Gear up" is a separate command. Hovering it on a bot shows the bot's assigned loadout(s) and lists each item it will pick up (with count when > 1) along with the loadout name(s) each item came from (or notes when all loadout items are already carried).
+- **Crew-list mission badge:** While `LoadoutCoordinator.IsBotGearingUp` is true, the shared glowing `objectiveicon` badge (`CrewListMissionBadgeManager` + `MissionIcon.png`) appears; click/right-click calls `LoadoutCoordinator.CancelGearUp`.
 - **Editor:**
   - **Left:** list of loadouts, with new, duplicate, delete and reset-to-default.
   - **Right:** wearable slot buttons (the picker filters by slot compatibility and excludes ID cards) and a general item list. Each entry has a count input. The "Add item" picker has a search box and an icon grid from `ItemPrefab.Prefabs`.
@@ -110,7 +111,7 @@ Outer and Inner clothing are empty in every default.
 - [ ] Partial fill: 2 of 4 magazines are taken, one chat message is sent, and the bot picks up the rest when more appear.
 - [ ] Highest quality is chosen even when it's farther away. A better item appearing later triggers a swap with a chat line.
 - [ ] A depleted oxygen tank or battery cell is swapped, and the empty one goes back into the refiller/charger.
-- [ ] A non-security bot never takes from the armory. A security bot does.
+- [ ] An unprivileged bot (not Captain/Security; never the Controlled character) never takes from the armory. A Security Officer does.
 - [ ] Two bots, one helmet: only one goes for it, and there is no tug-of-war.
 - [ ] A diving suit in the armor slot is not removed by vanilla tidy-up. After a vanilla emergency swap, the loadout restores it.
 - [ ] Inventory full: non-loadout items are dropped where the bot stands, but never a tool it's using for an order.

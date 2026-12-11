@@ -22,7 +22,7 @@ internal static class MineResourcesMenu
             NameKey = "improvedbots.command.mineresources",
             DescriptionKey = "improvedbots.command.mineresources.description",
             FallbackName = "Mine resources",
-            Icon = ExtendedCommandDefaults.MineResourcesIcon,
+            Icon = ExtendedCommandDefaults.MissionIcon,
             Color = ExtendedCommandDefaults.MenuColor,
             CheckedColor = Color.LightGreen,
             Order = 14,

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <infotexts language="Russian" nowhitespace="false" translatedname="Русский">
   <improvedbots.modname>Improved Bots</improvedbots.modname>
   <improvedbots.loaded>Improved Bots инициализирован.</improvedbots.loaded>
@@ -14,7 +14,9 @@
   <improvedbots.command.loadouts.edit.description>Открыть редактор наборов снаряжения.</improvedbots.command.loadouts.edit.description>
   <improvedbots.command.gearup>Снарядиться</improvedbots.command.gearup>
   <improvedbots.command.gearup.description>Приказать боту немедленно собрать назначенное снаряжение.</improvedbots.command.gearup.description>
-  <improvedbots.loadout.command.gearup.noloadout>Этому боту не назначено снаряжение.</improvedbots.loadout.command.gearup.noloadout>
+  <improvedbots.missionbadge.loot.tooltip>Сейчас собирает добычу. Нажмите, чтобы снять (сначала выгрузит переносимую добычу).</improvedbots.missionbadge.loot.tooltip>
+  <improvedbots.missionbadge.gearup.tooltip>Сейчас собирает снаряжение. Нажмите, чтобы отменить.</improvedbots.missionbadge.gearup.tooltip>
+  <improvedbots.missionbadge.autobuild.tooltip>Сейчас автоматически производит. Нажмите, чтобы отменить.</improvedbots.missionbadge.autobuild.tooltip>  <improvedbots.loadout.command.gearup.noloadout>Этому боту не назначено снаряжение.</improvedbots.loadout.command.gearup.noloadout>
   <improvedbots.loadout.editor.title>Снаряжение ботов</improvedbots.loadout.editor.title>
   <improvedbots.loadout.editor.new>Создать</improvedbots.loadout.editor.new>
   <improvedbots.loadout.editor.duplicate>Дублировать</improvedbots.loadout.editor.duplicate>

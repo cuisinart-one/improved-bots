@@ -30,7 +30,8 @@ An extensible radial command menu integrated side-by-side with Barotrauma's buil
 | Shared | `SharedProject/SharedSource/Commands/BuiltInCommands.cs` | Built-in command registrations (`improvedbots.sayhello`). |
 | Client | `ClientProject/ClientSource/Commands/ExtendedCommandMenuPatch.cs` | Harmony patches on `CrewManager.CreateOrderCategoryNodes` and `CrewManager.CreateNodes`. |
 | Client | `ClientProject/ClientSource/Commands/ExtendedCommandIconCache.cs` | Mod/vanilla `Sprite` resolution, caching, and cleanup on plugin unload. |
-| Content | `ContentPackageBuilder/Content/UI/ExtendedCommandIcons.png` | 256×128 icon atlas matching `CommandUIAtlas.png` (tile 0: lightbulb, tile 1: speech bubble). |
+| Content | `ContentPackageBuilder/Content/UI/ExtendedCommandIcons.png` | Icon atlas for radial command tiles (lightbulb, speech bubble, loadout, gear up, auto-build, loot, etc.). |
+| Content | `ContentPackageBuilder/Content/UI/MissionIcon.png` | Shared glowing crew-list mission badge for active "bot is busy" work (`CrewListMissionBadgeManager`). |
 | Content | `ContentPackageBuilder/Content/Texts/*/*ImprovedBots.xml` | Localized titles, descriptions, and bot speech strings. |
 
 ### Registering a New Command

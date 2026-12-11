@@ -110,7 +110,7 @@ internal static class LoadoutScenarios
         GameTestRegistry.Register(new GameTest
         {
             Name = "loadout.access.armory_respected",
-            Description = "Non-security crew cannot source items from secure armory cabinets; Security Officer can.",
+            Description = "Unprivileged crew (not Captain/Security) cannot source items from secure armory cabinets; Security Officer can.",
             TimeoutSeconds = 15f,
             RequiredSub = SandboxSub,
             Run = AccessArmoryRespected
@@ -535,12 +535,23 @@ internal static class LoadoutScenarios
     private static IEnumerable<GameTestWait?> AccessArmoryRespected(GameTestContext ctx)
     {
         ctx.RequireRunningRound();
+
+        // Captain is the default Controlled character in DevSandbox and has armory clearance —
+        // never use them (or Character.Controlled) as the "should be denied" subject.
+        static bool IsCrewBot(Character c) =>
+            !c.Removed && !c.IsDead && c.IsBot && !c.IsPlayer &&
+            !ReferenceEquals(c, Character.Controlled) &&
+            c.TeamID == CharacterTeamType.Team1;
+
+        static bool IsArmoryPrivilegedJob(Identifier jobId) =>
+            jobId == "securityofficer" || jobId == "captain";
+
         var secBot = Character.CharacterList.FirstOrDefault(c =>
-            !c.Removed && !c.IsDead && c.IsBot && c.TeamID == CharacterTeamType.Team1 &&
-            c.Info?.Job?.Prefab.Identifier == "securityofficer");
+            IsCrewBot(c) && c.Info?.Job?.Prefab.Identifier == "securityofficer");
         var nonSecBot = Character.CharacterList.FirstOrDefault(c =>
-            !c.Removed && !c.IsDead && c.IsBot && c.TeamID == CharacterTeamType.Team1 &&
-            c.Info?.Job?.Prefab.Identifier != "securityofficer");
+            IsCrewBot(c) &&
+            c.Info?.Job?.Prefab.Identifier is { } jobId &&
+            !IsArmoryPrivilegedJob(jobId));
         var armory = Item.ItemList.Select(i => i.GetComponent<ItemContainer>())
             .FirstOrDefault(c => c != null && !c.Item.Removed && c.Item.Submarine == Submarine.MainSub &&
                                  c.Item.Prefab.Identifier == "securesteelcabinet" &&
@@ -548,7 +559,7 @@ internal static class LoadoutScenarios
 
         if (secBot == null || nonSecBot == null || armory == null)
         {
-            ctx.Info("Skipping strict armory check: submarine/crew lacks securesteelcabinet or security/non-security pair.");
+            ctx.Info("Skipping strict armory check: submarine/crew lacks securesteelcabinet or security/unprivileged pair.");
             yield break;
         }
 
@@ -574,7 +585,7 @@ internal static class LoadoutScenarios
         var nonSecSubs = LoadoutHelpers.GetAllowedSubmarines(nonSecBot);
 
         ctx.Assert(!LoadoutHelpers.IsAllowedSource(target, nonSecBot, nonSecSubs),
-            $"Non-security bot '{nonSecBot.Name}' was allowed to take from securesteelcabinet.");
+            $"Unprivileged bot '{nonSecBot.Name}' ({nonSecBot.Info?.Job?.Prefab.Identifier}) was allowed to take from securesteelcabinet.");
         ctx.Assert(LoadoutHelpers.IsAllowedSource(target, secBot, secSubs),
             $"Security Officer '{secBot.Name}' was blocked from taking from securesteelcabinet.");
     }
