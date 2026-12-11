@@ -67,6 +67,11 @@ public sealed class MineResourcesObjective : AIObjective
     public MineResourcesPhase Phase { get; private set; } = MineResourcesPhase.GrabbingCutter;
     public string LastTransitionReason { get; private set; } = string.Empty;
 
+#if DEBUG
+    /// <summary>Test-only snapshot of the last open-water plan (stable enough to log on change).</summary>
+    public string DescribeOpenWaterNavForTesting() => _openWaterNav.LastPlanInfo;
+#endif
+
     private Submarine? _homeSub;
     private readonly Character? _issuer;
     private readonly bool _needsCutterAtStart;

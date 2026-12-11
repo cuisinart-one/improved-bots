@@ -16,6 +16,13 @@ Detailed guidance for writing and running in-game tests (`POST /test` via `Debug
 - Don't test protected tools in hands during `AIObjectiveIdle` (vanilla `UnequipUnnecessaryItems` drops/unequips them); put them in pockets with a matching active order (e.g. `fixleaks` for `weldingtool`).
 - Fill inventories with non-stackable items (e.g. `wrench`) when testing inventory-full drop logic.
 
+## Outside navigation (`outsidenav.*`)
+
+- Synthetic cave/ice geometry is spawned into `Level.Loaded.ExtraWalls` (`LevelWall` for permanent rock, `DestructibleLevelWall` for ice). Always `Dispose` + remove from `ExtraWalls` in `ctx.OnCleanup`.
+- Ice walls mirror vanilla `Level.CreateIceChunk`: local (relative) vertices, then set `Body.Position` (sim units) and `Cell.Translation` (display units); keep `BodyType.Static` so slabs don't drift.
+- Prefer Mine Resources for ice breakthrough (cutter borrow already proven); Loot for pure detours / unreachable sealed targets (`allowScooter: false`, no cutter).
+- Run with `mise run game:tests --prefix outsidenav.`.
+
 ## Cleanup & diagnostics
 
 - Prefer `ctx.SpawnCrewBot(...)` / `ctx.SpawnItem(...)` so removal is registered automatically; otherwise always register `ctx.OnCleanup(...)` for temp bots, items, presets, and assignments.

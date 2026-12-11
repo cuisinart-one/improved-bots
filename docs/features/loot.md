@@ -186,5 +186,7 @@ stateDiagram-v2
 - [ ] **`loot.unassign_drops_off_and_resumes`:** Unassigns a looter mid-trip while carrying looted items (via right-click badge / unassign API); verifies the badge disappears immediately, the bot returns to the sub, stows its suit, drops all carried loot on the floor, and resumes normal duties.
 - [ ] **`loot.range_slider_filtering`:** Lowers `improvedbots.loot.range` via `LootSettings` so a distant tagged item is out of range, verifies the bot ignores it, then raises range and verifies the bot retrieves it.
 - [ ] **`loot.openwater_detour_past_hull`:** Tags loot under the keel midships so a straight line through the sub AABB would clip the hull; verifies the looter retrieves it via `OpenWaterNavigator` detour and returns through the airlock.
+- [ ] **`outsidenav.cavewall_detour`:** Synthetic permanent rock slab between airlock exit and tagged loot; looter detours around it and retrieves the item (wall stays intact).
+- [ ] **`outsidenav.walled_off_unreachable`:** Tagged loot sealed in a permanent rock box; looter skips as unreachable and returns idle without retrieving it.
 - [ ] **`loot.reusable_crew_badges`:** Verifies `CrewListBadgeManager` renders Away Team and Loot badges cleanly without overlap and right-click unassign works on both.
 - [ ] **`loot.multi_looter_and_lifecycle`:** Two looters split multiple tagged targets without racing; killing/firing/ending round cleans up roster, reservations, and tagged items cleanly.

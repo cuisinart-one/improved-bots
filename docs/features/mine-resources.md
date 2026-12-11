@@ -37,4 +37,6 @@ Registered as `mineresources.*` via `MineResourcesScenarios` (`RequiredSub = Dug
 | `mineresources.no_cutter_preflight` | Attached ore + stock cutters reserved away → refuse |
 | `mineresources.cutter_borrow_and_return` | Borrow fueled plasma cutter, cut attached ore, return cutter to cabinet |
 
+Open-water pathfinding / ice breakthrough coverage lives under `outsidenav.*` (`OutsideNavScenarios`), including `outsidenav.icewall_breakthrough` (rock chamber sealed by a synthetic ice door).
+
 Unit coverage for pure selection/reservation/config lives under `Tests/MineResources/`.

@@ -112,6 +112,7 @@ internal sealed class OpenWaterNavigator
     private const float StuckProgressDistance = 40f;
     private const float StuckReplanSeconds = 3.5f;
     private const int MaxConsecutiveStuckReplans = 3;
+    private const int MaxConsecutiveUnreachableReplans = 2;
     private const float ObstacleCutNoProgressTimeoutSeconds = 8.0f;
 
     private static readonly Category ObstacleCategories = Physics.CollisionLevel | Physics.CollisionWall;
@@ -124,6 +125,7 @@ internal sealed class OpenWaterNavigator
     private float _stuckTimer;
     private Vector2 _lastProgressPos;
     private int _consecutiveStuckReplans;
+    private int _consecutiveUnreachableReplans;
     private bool _usingScooter;
     private bool _usedFineGrid;
     private readonly List<CaveHazardZone> _hazards = new();
@@ -147,6 +149,7 @@ internal sealed class OpenWaterNavigator
         _stuckTimer = 0f;
         _lastProgressPos = Vector2.Zero;
         _consecutiveStuckReplans = 0;
+        _consecutiveUnreachableReplans = 0;
         _usingScooter = false;
         _usedFineGrid = false;
         _hazards.Clear();
@@ -279,11 +282,6 @@ internal sealed class OpenWaterNavigator
                 _stuckTimer = 0f;
                 _lastProgressPos = botPos;
                 _consecutiveStuckReplans++;
-                if (_consecutiveStuckReplans > MaxConsecutiveStuckReplans)
-                {
-                    Reset();
-                    return OpenWaterNavStatus.Unreachable;
-                }
             }
 
             _plan = PlanRoute(botPos, goalWorldPos, goalAcceptanceRadius, ignoreHullForGoalSub, canBreakObstacles);
@@ -294,6 +292,11 @@ internal sealed class OpenWaterNavigator
 
             if (PendingObstacle != null && PendingObstacle.IsAlive && canBreakObstacles)
             {
+                // Actively breaking ice/spikes — never declare the goal unreachable mid-cut
+                // (pressing into the wall trips stuck detection and used to skip the ore with
+                // "no more reachable resources" while the ice was nearly destroyed).
+                _consecutiveStuckReplans = 0;
+                _consecutiveUnreachableReplans = 0;
                 float obsDist = Vector2.Distance(botPos, PendingObstacle.HitWorldPos);
                 if (obsDist <= PendingObstacle.SafeStandoffDistance + 55f &&
                     IsLineClearIgnoringObstacle(botPos, PendingObstacle.HitWorldPos, PendingObstacle))
@@ -302,11 +305,40 @@ internal sealed class OpenWaterNavigator
                     return OpenWaterNavStatus.BreakObstacle;
                 }
             }
+            else if (stuckReplan && _consecutiveStuckReplans > MaxConsecutiveStuckReplans)
+            {
+                _usingScooter = false;
+                Reset();
+                return OpenWaterNavStatus.Unreachable;
+            }
+
+            // Closest-cell fallbacks (ReachedGoal=false) let bots orbit sealed targets forever
+            // (perimeter swimming counts as progress). Require a couple of consecutive
+            // no-reach/no-cut replans before giving up so a single mid-cut replan blip
+            // (PlanRoute clears PendingObstacle first) does not abort a breakthrough.
+            bool noPath =
+                _plan == null ||
+                _plan.Waypoints.Count == 0 ||
+                (!_plan.ReachedGoal && PendingObstacle == null);
+            if (noPath)
+            {
+                _consecutiveUnreachableReplans++;
+                if (_consecutiveUnreachableReplans >= MaxConsecutiveUnreachableReplans)
+                {
+                    _usingScooter = false;
+                    Reset();
+                    return OpenWaterNavStatus.Unreachable;
+                }
+            }
+            else
+            {
+                _consecutiveUnreachableReplans = 0;
+            }
 
             if (_plan == null || _plan.Waypoints.Count == 0)
             {
                 _usingScooter = false;
-                return OpenWaterNavStatus.Unreachable;
+                return OpenWaterNavStatus.Moving;
             }
         }
 
@@ -530,6 +562,8 @@ internal sealed class OpenWaterNavigator
         bool canBreakObstacles)
     {
         CollectNearbyHazards(start, goal);
+        BreakableObstacleTarget? previousObstacle =
+            PendingObstacle != null && PendingObstacle.IsAlive ? PendingObstacle : null;
         ClearPendingObstacle();
 
         // Pass 1: Fast coarse 150 px A* avoiding all cave terrain, subs, and cave hazards.
@@ -589,6 +623,26 @@ internal sealed class OpenWaterNavigator
                     LastPlanInfo = $"breakthrough(exp={breakthrough.ExpandedNodes},obs={obstacle.Describe()})";
                     return new OpenWaterPathPlan(approachWaypoints, reachedGoal: true, isDirect: false, expandedNodes: breakthrough.ExpandedNodes);
                 }
+            }
+
+            // Keep cutting the previous ice/spike across replan frames where the new raycast
+            // briefly misses (bot pressed into the fixture, sweeping aim, etc.).
+            if (previousObstacle != null && previousObstacle.IsAlive)
+            {
+                PendingObstacle = previousObstacle;
+                _usedFineGrid = true;
+                LastPlanInfo = $"breakthroughKeep({previousObstacle.Describe()})";
+                Vector2 keepPos = previousObstacle.HitWorldPos;
+                Vector2 dir = start - keepPos;
+                float len = dir.Length();
+                Vector2 standoff = len > 1f
+                    ? keepPos + (dir / len) * previousObstacle.SafeStandoffDistance
+                    : start;
+                return new OpenWaterPathPlan(
+                    new[] { new NavPoint(standoff.X, standoff.Y) },
+                    reachedGoal: true,
+                    isDirect: false,
+                    expandedNodes: breakthrough?.ExpandedNodes ?? 0);
             }
         }
 
