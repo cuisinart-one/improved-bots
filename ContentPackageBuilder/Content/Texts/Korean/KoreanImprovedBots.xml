@@ -4,9 +4,6 @@
   <improvedbots.loaded>Improved Bots가 초기화되었습니다.</improvedbots.loaded>
   <improvedbots.commandmenu.title>확장 명령</improvedbots.commandmenu.title>
   <improvedbots.commandmenu.description>이 봇을 위한 추가 Improved Bots 명령입니다.</improvedbots.commandmenu.description>
-  <improvedbots.command.sayhello>인사하기</improvedbots.command.sayhello>
-  <improvedbots.command.sayhello.description>이 봇에게 인사하도록 시킵니다.</improvedbots.command.sayhello.description>
-  <improvedbots.command.sayhello.message>안녕하세요!</improvedbots.command.sayhello.message>
   <improvedbots.command.loadouts>장비 구성</improvedbots.command.loadouts>
   <improvedbots.command.loadouts.description>이 봇의 아이템 장비 구성을 지정하거나 편집합니다.</improvedbots.command.loadouts.description>
   <improvedbots.command.loadouts.assign.description>이 봇의 장비 구성을 전환합니다.</improvedbots.command.loadouts.assign.description>

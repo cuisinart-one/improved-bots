@@ -4,9 +4,6 @@
   <improvedbots.loaded>Improved Bots инициализирован.</improvedbots.loaded>
   <improvedbots.commandmenu.title>Расширенные команды</improvedbots.commandmenu.title>
   <improvedbots.commandmenu.description>Дополнительные команды Improved Bots для этого бота.</improvedbots.commandmenu.description>
-  <improvedbots.command.sayhello>Поздороваться</improvedbots.command.sayhello>
-  <improvedbots.command.sayhello.description>Попросить этого бота поздороваться.</improvedbots.command.sayhello.description>
-  <improvedbots.command.sayhello.message>Привет!</improvedbots.command.sayhello.message>
   <improvedbots.command.loadouts>Снаряжение</improvedbots.command.loadouts>
   <improvedbots.command.loadouts.description>Назначить или изменить наборы снаряжения для этого бота.</improvedbots.command.loadouts.description>
   <improvedbots.command.loadouts.assign.description>Переключить этот набор для бота.</improvedbots.command.loadouts.assign.description>

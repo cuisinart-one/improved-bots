@@ -4,9 +4,6 @@
   <improvedbots.loaded>Improved Bots 已初始化。</improvedbots.loaded>
   <improvedbots.commandmenu.title>扩展指令</improvedbots.commandmenu.title>
   <improvedbots.commandmenu.description>适用于此机器人的额外 Improved Bots 指令。</improvedbots.commandmenu.description>
-  <improvedbots.command.sayhello>打招呼</improvedbots.command.sayhello>
-  <improvedbots.command.sayhello.description>让这个机器人打个招呼。</improvedbots.command.sayhello.description>
-  <improvedbots.command.sayhello.message>你好！</improvedbots.command.sayhello.message>
   <improvedbots.command.loadouts>配装</improvedbots.command.loadouts>
   <improvedbots.command.loadouts.description>为此机器人分配或编辑物品配装。</improvedbots.command.loadouts.description>
   <improvedbots.command.loadouts.assign.description>切换此机器人的配装分配。</improvedbots.command.loadouts.assign.description>

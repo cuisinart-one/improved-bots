@@ -9,7 +9,7 @@ An extensible radial command menu integrated side-by-side with Barotrauma's buil
   - **Bot-targeted** (middle-click a bot in the crew list or in the world): selecting a subcommand executes immediately on that bot.
   - **General sub menu** (middle-click elsewhere on the sub): selecting a subcommand opens a crew bot-selection ring before executing.
 - Expands into subcommands with an **icon**, **hotkey**, **visible text label**, and **localized tooltip**, with full return-node navigation.
-- Ships with an initial built-in **`Say Hello`** subcommand that makes the target bot greet the crew.
+- Feature commands (Loadouts, Gear up, Loot, Mine resources, Auto-build, etc.) register themselves into the shared registry during plugin init.
 
 ## Requirements
 
@@ -18,8 +18,7 @@ An extensible radial command menu integrated side-by-side with Barotrauma's buil
 - [x] Expands into subcommands, each with an icon, hotkey, and text.
 - [x] Targets a specific bot (pre-selected or chosen via the bot-assignment ring).
 - [x] Extensible registry API so future features can register commands or nested submenus.
-- [x] All user-facing strings localized across English, Russian, Simplified Chinese, and Traditional Chinese.
-- [x] Includes initial `Say Hello` subcommand.
+- [x] All user-facing strings localized across the 13 official Barotrauma languages.
 
 ## Architecture & Extensibility
 
@@ -27,10 +26,9 @@ An extensible radial command menu integrated side-by-side with Barotrauma's buil
 | --- | --- | --- |
 | Shared | `SharedProject/SharedSource/Commands/ExtendedCommand.cs` | Command model, icon descriptor, execution context, and defaults. |
 | Shared | `SharedProject/SharedSource/Commands/ExtendedCommandRegistry.cs` | Central registry (`Register`, `Unregister`, `GetVisibleCommands`, `GetVisibleCommandsForAnyBot`). |
-| Shared | `SharedProject/SharedSource/Commands/BuiltInCommands.cs` | Built-in command registrations (`improvedbots.sayhello`). |
 | Client | `ClientProject/ClientSource/Commands/ExtendedCommandMenuPatch.cs` | Harmony patches on `CrewManager.CreateOrderCategoryNodes` and `CrewManager.CreateNodes`. |
 | Client | `ClientProject/ClientSource/Commands/ExtendedCommandIconCache.cs` | Mod/vanilla `Sprite` resolution, caching, and cleanup on plugin unload. |
-| Content | `ContentPackageBuilder/Content/UI/ExtendedCommandIcons.png` | Icon atlas for radial command tiles (lightbulb, speech bubble, loadout, gear up, auto-build, loot, etc.). |
+| Content | `ContentPackageBuilder/Content/UI/ExtendedCommandIcons.png` | Icon atlas for radial command tiles (lightbulb, loadout, gear up, auto-build, loot, etc.). |
 | Content | `ContentPackageBuilder/Content/UI/MissionIcon.png` | Shared glowing crew-list mission badge for active "bot is busy" work (`CrewListMissionBadgeManager`). |
 | Content | `ContentPackageBuilder/Content/Texts/*/*ImprovedBots.xml` | Localized titles, descriptions, and bot speech strings. |
 
@@ -70,18 +68,18 @@ Set `GetSubCommands` instead of `Execute` to create a nested submenu.
 
 ### 1. Controlled character command menu works in singleplayer
 - **Action:** `POST /commandmenu/open` with `{"character":"player"}`, inspect `GET /commandmenu`, then `POST /commandmenu/close`.
-- **Expected:** In singleplayer, `ExtendedMenuNodeData` appears alongside vanilla categories (`optionCount` = vanilla + 1) and executing `Say Hello` makes the controlled character speak `"Hello!"`.
+- **Expected:** In singleplayer, `ExtendedMenuNodeData` appears alongside vanilla categories (`optionCount` = vanilla + 1).
 
 ### 2. General sub command menu shows Extended Commands + bot picker
 - **Action:**
   1. `POST /commandmenu/open` with `{"character":"none"}` (simulates middle-clicking elsewhere on the sub).
   2. Click Extended Commands (`POST /commandmenu/click` with `{"hotkey": 5}`).
-  3. Click Say Hello (`POST /commandmenu/click` with `{"hotkey": 1}`) and capture a screenshot (~0.4s).
-  4. Click one of the bot assignment nodes (`POST /commandmenu/click` with `{"hotkey": 1}`), wait ~1.5s, and inspect `GET /chat`.
+  3. Click a bot-requiring subcommand (e.g. Gear up) and capture a screenshot (~0.4s).
+  4. Click one of the bot assignment nodes (`POST /commandmenu/click` with `{"hotkey": 1}`).
 - **Expected:**
   - Root menu includes `ExtendedMenuNodeData` alongside vanilla categories (`optionCount` = vanilla + 1).
-  - Clicking Say Hello opens the bot-selection ring (`optionNodes` have `userDataType: "Character"` for each alive bot).
-  - Clicking a bot closes the menu and makes that bot say `"Hello!"` in chat.
+  - Choosing a bot-targeted subcommand opens the bot-selection ring (`optionNodes` have `userDataType: "Character"` for each alive bot).
+  - Clicking a bot closes the menu and runs the command on that bot.
 
 ### 3. Bot-targeted command menu root displays Extended Commands node
 - **Action:** `POST /commandmenu/open` with `{}` (targets the first alive bot), inspect `GET /commandmenu`, and capture a screenshot (~0.4s).
@@ -91,20 +89,13 @@ Set `GetSubCommands` instead of `Execute` to create a nested submenu.
   - One node has `userDataType: "ExtendedMenuNodeData"`, the next hotkey (`5`), and tooltip containing `"Extended Commands"`.
   - Visually, the gold lightbulb icon sits symmetrically alongside the vanilla category nodes without overlapping the bottom shortcut branch.
 
-### 4. Expanding Extended Commands shows subcommands
+### 4. Expanding Extended Commands shows feature subcommands
 - **Action:** `POST /commandmenu/click` with the Extended Commands hotkey (e.g. `{"hotkey": 5}`), inspect `menu`, and capture a screenshot (~0.4s).
 - **Expected:**
-  - `menu.isOpen` is `true`, `menu.optionCount` is `1`, and `menu.returnNodeHotkey` is `"D2"`.
-  - `optionNodes[0]` has `userDataType: "ExtendedCommandNodeData"`, `hotkey: 1`, and `tooltip` containing `"Say Hello"`.
-  - Visually, the lightbulb moves to the center, the bot portrait becomes the return node (`2`), and the subcommand renders with its speech-bubble icon, hotkey `1`, and visible `"Say Hello"` label above the icon.
+  - `menu.isOpen` is `true` and `menu.returnNodeHotkey` is `"D2"`.
+  - `optionNodes` include registered feature commands (Loadouts, Gear up, Loot, Mine resources, etc.) as `ExtendedCommandNodeData` with icons, hotkeys, and localized tooltips.
+  - Visually, the lightbulb moves to the center and the bot portrait becomes the return node (`2`).
 
 ### 5. Return navigation restores root categories
 - **Action:** `POST /commandmenu/click` with `{"return": true}`.
 - **Expected:** `menu.isOpen` is `true` and `menu.optionCount` returns to vanilla category count + 1 (including the `ExtendedMenuNodeData` node).
-
-### 6. Executing "Say Hello" makes the target bot speak
-- **Action:** Re-open Extended Commands (`POST /commandmenu/click` with the Extended Commands hotkey), then trigger Say Hello (`POST /commandmenu/click` with `{"hotkey": 1}`). Wait ~1.5s, check `GET /chat`, and capture a screenshot.
-- **Expected:**
-  - The command menu closes (`menu.isOpen: false`).
-  - `GET /chat` contains a new message from the target bot with `"Hello!"` (or localized equivalent), and the message appears in the in-game chat box.
- 

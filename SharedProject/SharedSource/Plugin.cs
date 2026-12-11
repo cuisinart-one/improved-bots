@@ -104,7 +104,6 @@ public partial class Plugin : IBarotraumaPlugin
 
         UpdateScheduler.Init();
         GameNetwork.RegisterNetworkHeaders<PluginNetHeader>();
-        BuiltInCommands.RegisterAll();
         LoadoutRegistry.Init();
         LoadoutAssignments.Init();
         LoadoutNetworking.Init();

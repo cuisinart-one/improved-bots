@@ -19,9 +19,6 @@ public static class ExtendedCommandDefaults
     public static readonly ExtendedCommandIcon MenuCategoryIcon =
         new(DefaultIconAtlasPath, new Rectangle(0, 0, 128, 128));
 
-    public static readonly ExtendedCommandIcon SayHelloIcon =
-        new(DefaultIconAtlasPath, new Rectangle(128, 0, 128, 128));
-
     public static readonly ExtendedCommandIcon LoadoutsIcon =
         new(DefaultIconAtlasPath, new Rectangle(256, 0, 128, 128));
 

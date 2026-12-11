@@ -4,9 +4,6 @@
   <improvedbots.loaded>Improved Bots uruchomiony.</improvedbots.loaded>
   <improvedbots.commandmenu.title>Rozszerzone rozkazy</improvedbots.commandmenu.title>
   <improvedbots.commandmenu.description>Dodatkowe rozkazy Improved Bots dla tego bota.</improvedbots.commandmenu.description>
-  <improvedbots.command.sayhello>Przywitaj się</improvedbots.command.sayhello>
-  <improvedbots.command.sayhello.description>Poproś tego bota o przywitanie się.</improvedbots.command.sayhello.description>
-  <improvedbots.command.sayhello.message>Cześć!</improvedbots.command.sayhello.message>
   <improvedbots.command.loadouts>Zestawy</improvedbots.command.loadouts>
   <improvedbots.command.loadouts.description>Przypisz lub edytuj zestawy ekwipunku dla tego bota.</improvedbots.command.loadouts.description>
   <improvedbots.command.loadouts.assign.description>Przełącz ten zestaw dla bota.</improvedbots.command.loadouts.assign.description>

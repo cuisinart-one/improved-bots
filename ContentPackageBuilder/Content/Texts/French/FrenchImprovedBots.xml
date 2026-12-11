@@ -4,9 +4,6 @@
   <improvedbots.loaded>Improved Bots initialisé.</improvedbots.loaded>
   <improvedbots.commandmenu.title>Commandes Étendues</improvedbots.commandmenu.title>
   <improvedbots.commandmenu.description>Commandes Improved Bots supplémentaires pour ce bot.</improvedbots.commandmenu.description>
-  <improvedbots.command.sayhello>Dire Bonjour</improvedbots.command.sayhello>
-  <improvedbots.command.sayhello.description>Demander à ce bot de dire bonjour.</improvedbots.command.sayhello.description>
-  <improvedbots.command.sayhello.message>Bonjour !</improvedbots.command.sayhello.message>
   <improvedbots.command.loadouts>Équipements</improvedbots.command.loadouts>
   <improvedbots.command.loadouts.description>Assigner ou modifier les équipements d'objets de ce bot.</improvedbots.command.loadouts.description>
   <improvedbots.command.loadouts.assign.description>Activer ou désactiver cet équipement sur le bot.</improvedbots.command.loadouts.assign.description>

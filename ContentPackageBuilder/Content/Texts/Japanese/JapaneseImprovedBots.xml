@@ -4,9 +4,6 @@
   <improvedbots.loaded>Improved Bots を初期化しました。</improvedbots.loaded>
   <improvedbots.commandmenu.title>拡張コマンド</improvedbots.commandmenu.title>
   <improvedbots.commandmenu.description>このボット用の追加 Improved Bots コマンド。</improvedbots.commandmenu.description>
-  <improvedbots.command.sayhello>挨拶する</improvedbots.command.sayhello>
-  <improvedbots.command.sayhello.description>このボットに挨拶させます。</improvedbots.command.sayhello.description>
-  <improvedbots.command.sayhello.message>こんにちは！</improvedbots.command.sayhello.message>
   <improvedbots.command.loadouts>ロードアウト</improvedbots.command.loadouts>
   <improvedbots.command.loadouts.description>このボットの装備ロードアウトを割り当てまたは編集します。</improvedbots.command.loadouts.description>
   <improvedbots.command.loadouts.assign.description>このボットへのロードアウト割り当てを切り替えます。</improvedbots.command.loadouts.assign.description>

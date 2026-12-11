@@ -4,9 +4,6 @@
   <improvedbots.loaded>Improved Bots initialized.</improvedbots.loaded>
   <improvedbots.commandmenu.title>Extended Commands</improvedbots.commandmenu.title>
   <improvedbots.commandmenu.description>Additional Improved Bots commands for this bot.</improvedbots.commandmenu.description>
-  <improvedbots.command.sayhello>Say Hello</improvedbots.command.sayhello>
-  <improvedbots.command.sayhello.description>Ask this bot to say hello.</improvedbots.command.sayhello.description>
-  <improvedbots.command.sayhello.message>Hello!</improvedbots.command.sayhello.message>
   <improvedbots.command.loadouts>Loadouts</improvedbots.command.loadouts>
   <improvedbots.command.loadouts.description>Assign or edit item loadouts for this bot.</improvedbots.command.loadouts.description>
   <improvedbots.command.loadouts.assign.description>Toggle this loadout on the bot.</improvedbots.command.loadouts.assign.description>

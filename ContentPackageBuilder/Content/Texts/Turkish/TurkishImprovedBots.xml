@@ -4,9 +4,6 @@
   <improvedbots.loaded>Improved Bots başlatıldı.</improvedbots.loaded>
   <improvedbots.commandmenu.title>Genişletilmiş Komutlar</improvedbots.commandmenu.title>
   <improvedbots.commandmenu.description>Bu bot için ek Improved Bots komutları.</improvedbots.commandmenu.description>
-  <improvedbots.command.sayhello>Selam Ver</improvedbots.command.sayhello>
-  <improvedbots.command.sayhello.description>Bu bottan selam vermesini iste.</improvedbots.command.sayhello.description>
-  <improvedbots.command.sayhello.message>Merhaba!</improvedbots.command.sayhello.message>
   <improvedbots.command.loadouts>Teçhizatlar</improvedbots.command.loadouts>
   <improvedbots.command.loadouts.description>Bu bot için teçhizat setleri ata veya düzenle.</improvedbots.command.loadouts.description>
   <improvedbots.command.loadouts.assign.description>Bu teçhizatı bot için aç veya kapat.</improvedbots.command.loadouts.assign.description>
