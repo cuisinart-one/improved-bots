@@ -32,7 +32,7 @@ internal static class LoadoutAssignMenu
             Color = ExtendedCommandDefaults.MenuColor,
             Order = 10,
             RequireHearable = false,
-            IsVisible = (bot, _) => !bot.Removed && !bot.IsDead,
+            IsVisible = (bot, _) => LoadoutSettings.Enabled && !bot.Removed && !bot.IsDead,
             IsEnabled = (_, _) => BotPermissions.CanLocalClientManageBots(),
             GetDisabledReasonKey = (_, _) => BotPermissions.ManageBotsRequiredKey,
             GetSubCommands = BuildLoadoutSubCommands
@@ -48,7 +48,7 @@ internal static class LoadoutAssignMenu
             Color = ExtendedCommandDefaults.MenuColor,
             Order = 11,
             RequireHearable = true,
-            IsVisible = (bot, _) => !bot.Removed && !bot.IsDead,
+            IsVisible = (bot, _) => LoadoutSettings.Enabled && !bot.Removed && !bot.IsDead,
             IsEnabled = (bot, _) => bot == null || LoadoutAssignments.Has(bot),
             GetDisabledReasonKey = (_, _) => "improvedbots.loadout.command.gearup.noloadout",
             GetDynamicDescription = BuildGearUpDescription,

@@ -30,7 +30,7 @@ internal static class LootMenu
             Order = 15,
             RequireHearable = true,
             RequiresTargetBot = true,
-            IsVisible = static (bot, _) => LootCoordinator.IsEligibleLooter(bot),
+            IsVisible = static (bot, _) => LootSettings.Enabled && LootCoordinator.IsEligibleLooter(bot),
             IsChecked = static (bot, _) => bot != null && LootCoordinator.IsLooter(bot),
             GetAssignmentBadge = ResolveBotBadge,
             GetDynamicDescription = BuildDescription,

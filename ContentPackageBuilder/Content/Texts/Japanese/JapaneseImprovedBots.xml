@@ -166,4 +166,14 @@
   <improvedbots.mineresources.chat.toohurtstart>怪我がひどくて外に出て採掘できない！</improvedbots.mineresources.chat.toohurtstart>
   <improvedbots.settings.header.mineresources>資源採掘</improvedbots.settings.header.mineresources>
   <improvedbots.settings.header.repairsafety>修理安全装置</improvedbots.settings.header.repairsafety>
+  <improvedbots.loot.settings.enabled>回収と死体の漁りを有効化</improvedbots.loot.settings.enabled>
+  <improvedbots.loot.settings.enabled.tooltip>有効時、回収のマーク／担当割り当てと死体の漁り命令が利用できます。変更は次のラウンド開始時に反映されます。</improvedbots.loot.settings.enabled.tooltip>
+  <improvedbots.mineresources.settings.enabled>資源採掘を有効化</improvedbots.mineresources.settings.enabled>
+  <improvedbots.mineresources.settings.enabled.tooltip>有効時、資源採掘命令が利用できます。変更は次のラウンド開始時に反映されます。</improvedbots.mineresources.settings.enabled.tooltip>
+  <improvedbots.settings.header.loadout>ロードアウト</improvedbots.settings.header.loadout>
+  <improvedbots.loadout.settings.enabled>ロードアウトを有効化</improvedbots.loadout.settings.enabled>
+  <improvedbots.loadout.settings.enabled.tooltip>有効時、ロードアウト割り当てと装備準備が利用できます。変更は次のラウンド開始時に反映されます。</improvedbots.loadout.settings.enabled.tooltip>
+  <improvedbots.settings.header.autobuild>自動建造</improvedbots.settings.header.autobuild>
+  <improvedbots.autobuild.settings.enabled>自動建造を有効化</improvedbots.autobuild.settings.enabled>
+  <improvedbots.autobuild.settings.enabled.tooltip>有効時、コマンドメニューから自動建造を利用できます。変更は次のラウンド開始時に反映されます。有効中もウィンドウ内の一時停止トグルは引き続き適用されます。</improvedbots.autobuild.settings.enabled.tooltip>
 </infotexts>

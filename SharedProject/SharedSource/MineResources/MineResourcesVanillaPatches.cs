@@ -82,7 +82,7 @@ internal static class MineResourcesVanillaPatches
 
     private static void FindSafetyGetPriorityPostfix(AIObjectiveFindSafety __instance, ref float __result)
     {
-        if (__result <= 0f || __instance?.character == null) { return; }
+        if (!MineResourcesSettings.Enabled || __result <= 0f || __instance?.character == null) { return; }
 
         var character = __instance.character;
         if (character.CurrentHull != null || !character.IsBot) { return; }
@@ -98,7 +98,7 @@ internal static class MineResourcesVanillaPatches
 
     private static void IsValidCleanupTargetPostfix(Item item, Character character, ref bool __result)
     {
-        if (!__result || item == null || character == null || !character.IsBot) { return; }
+        if (!MineResourcesSettings.Enabled || !__result || item == null || character == null || !character.IsBot) { return; }
 
         if (MineResourcesCoordinator.IsTrackedMinedItem(item.ID))
         {
@@ -108,7 +108,7 @@ internal static class MineResourcesVanillaPatches
 
     private static void SetOrderPostfix(AIObjectiveManager __instance, Order order)
     {
-        if (order == null || __instance == null || ObjectiveManagerCharacterRef == null) { return; }
+        if (!MineResourcesSettings.Enabled || order == null || __instance == null || ObjectiveManagerCharacterRef == null) { return; }
 
         var character = ObjectiveManagerCharacterRef(__instance);
         if (character == null || !character.IsBot) { return; }

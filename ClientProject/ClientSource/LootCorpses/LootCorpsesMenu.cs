@@ -28,7 +28,7 @@ internal static class LootCorpsesMenu
             Order = 13,
             RequireHearable = true,
             RequiresTargetBot = true,
-            IsVisible = (bot, _) => !bot.Removed && !bot.IsDead,
+            IsVisible = (bot, _) => LootCorpsesSettings.Enabled && !bot.Removed && !bot.IsDead,
             IsChecked = (bot, _) => bot != null && LootCorpsesCoordinator.IsBotLooting(bot),
             GetDynamicDescription = BuildDescription,
             Execute = ExecuteLootCorpses

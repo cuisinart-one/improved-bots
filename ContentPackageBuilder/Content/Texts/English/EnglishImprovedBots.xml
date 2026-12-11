@@ -167,4 +167,14 @@
   <improvedbots.mineresources.chat.toohurtstart>I'm too hurt to go outside and mine!</improvedbots.mineresources.chat.toohurtstart>
   <improvedbots.settings.header.mineresources>Mine Resources</improvedbots.settings.header.mineresources>
   <improvedbots.settings.header.repairsafety>Repair Safety</improvedbots.settings.header.repairsafety>
+  <improvedbots.loot.settings.enabled>Enable Loot and Loot Corpses</improvedbots.loot.settings.enabled>
+  <improvedbots.loot.settings.enabled.tooltip>When enabled, Loot tagging/looter assignment and Loot Corpses orders are available. Changes take effect at the start of the next round.</improvedbots.loot.settings.enabled.tooltip>
+  <improvedbots.mineresources.settings.enabled>Enable Mine Resources</improvedbots.mineresources.settings.enabled>
+  <improvedbots.mineresources.settings.enabled.tooltip>When enabled, Mine Resources orders are available. Changes take effect at the start of the next round.</improvedbots.mineresources.settings.enabled.tooltip>
+  <improvedbots.settings.header.loadout>Loadouts</improvedbots.settings.header.loadout>
+  <improvedbots.loadout.settings.enabled>Enable Loadouts</improvedbots.loadout.settings.enabled>
+  <improvedbots.loadout.settings.enabled.tooltip>When enabled, loadout assignment and Gear up are available. Changes take effect at the start of the next round.</improvedbots.loadout.settings.enabled.tooltip>
+  <improvedbots.settings.header.autobuild>Auto-build</improvedbots.settings.header.autobuild>
+  <improvedbots.autobuild.settings.enabled>Enable Auto-build</improvedbots.autobuild.settings.enabled>
+  <improvedbots.autobuild.settings.enabled.tooltip>When enabled, Auto-build is available from the command menu. Changes take effect at the start of the next round. The in-window Pause toggle still applies when Auto-build is enabled.</improvedbots.autobuild.settings.enabled.tooltip>
 </infotexts>

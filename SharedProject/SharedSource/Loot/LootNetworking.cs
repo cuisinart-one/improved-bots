@@ -231,6 +231,7 @@ public static class LootNetworking
 
     private static void OnServerTagItem(NetLootTagItem data, Client sender)
     {
+        if (!LootSettings.Enabled) { return; }
         if (!BotPermissions.CanIssueBotOrder(sender)) { return; }
         Entity? entity = Entity.FindEntityByID(data.ItemEntityId);
         if (entity == null || entity.Removed) { return; }
@@ -246,6 +247,7 @@ public static class LootNetworking
 
     private static void OnServerToggleLooter(NetLootToggleLooter data, Client sender)
     {
+        if (!LootSettings.Enabled) { return; }
         if (!BotPermissions.CanIssueBotOrder(sender)) { return; }
 
         if (Entity.FindEntityByID(data.CharacterEntityId) is not Character bot ||

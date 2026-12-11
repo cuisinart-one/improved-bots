@@ -213,6 +213,8 @@ public static class LootCoordinator
 
     public static bool SetEntityTagged(Entity entity, Character? issuer, bool tag, bool includeStack = true)
     {
+        if (!LootSettings.Enabled) { return false; }
+
         if (entity is Item item)
         {
             return SetItemTagged(item, issuer, tag, includeStack);
@@ -237,6 +239,7 @@ public static class LootCoordinator
 
     public static bool SetLooter(Character bot, Character? issuer, bool assign, bool speak = true)
     {
+        if (!LootSettings.Enabled) { return false; }
         if (!UpdateScheduler.IsScopeActive(TaskScope.InRound | TaskScope.Authority)) { return false; }
         if (bot == null || bot.Removed || bot.Info == null) { return false; }
 
@@ -408,11 +411,13 @@ public static class LootCoordinator
 
     private static void OnTagRequested(Entity entity, Character? issuer, bool tag, bool includeStack)
     {
+        if (!LootSettings.Enabled) { return; }
         LootCoordinator.SetEntityTagged(entity, issuer, tag, includeStack);
     }
 
     private static void OnLooterToggleRequested(Character bot, Character? issuer, bool assign)
     {
+        if (!LootSettings.Enabled) { return; }
         SetLooter(bot, issuer, assign);
     }
 
@@ -452,6 +457,8 @@ public static class LootCoordinator
 
     private static void OnTick(float deltaTime)
     {
+        if (!LootSettings.Enabled) { return; }
+
         double now = Timing.TotalTimeUnpaused;
         Reservations.PruneExpired(now);
 

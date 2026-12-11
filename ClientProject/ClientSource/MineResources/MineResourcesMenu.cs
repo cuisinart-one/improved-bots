@@ -28,7 +28,7 @@ internal static class MineResourcesMenu
             Order = 14,
             RequireHearable = true,
             RequiresTargetBot = true,
-            IsVisible = (bot, _) => !bot.Removed && !bot.IsDead,
+            IsVisible = (bot, _) => MineResourcesSettings.Enabled && !bot.Removed && !bot.IsDead,
             IsChecked = (bot, _) => bot != null && MineResourcesCoordinator.IsBotMining(bot),
             GetDynamicDescription = BuildDescription,
             Execute = ExecuteMineResources

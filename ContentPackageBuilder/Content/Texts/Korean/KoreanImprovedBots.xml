@@ -166,4 +166,14 @@
   <improvedbots.mineresources.chat.toohurtstart>너무 다쳐서 밖에 나가 채굴할 수 없어!</improvedbots.mineresources.chat.toohurtstart>
   <improvedbots.settings.header.mineresources>자원 채굴</improvedbots.settings.header.mineresources>
   <improvedbots.settings.header.repairsafety>수리 안전 장치</improvedbots.settings.header.repairsafety>
+  <improvedbots.loot.settings.enabled>노획 및 시체 노획 활성화</improvedbots.loot.settings.enabled>
+  <improvedbots.loot.settings.enabled.tooltip>활성화하면 노획 표시/담당 배정과 시체 노획 명령이 사용됩니다. 변경 사항은 다음 라운드 시작 시 적용됩니다.</improvedbots.loot.settings.enabled.tooltip>
+  <improvedbots.mineresources.settings.enabled>자원 채굴 활성화</improvedbots.mineresources.settings.enabled>
+  <improvedbots.mineresources.settings.enabled.tooltip>활성화하면 자원 채굴 명령이 사용됩니다. 변경 사항은 다음 라운드 시작 시 적용됩니다.</improvedbots.mineresources.settings.enabled.tooltip>
+  <improvedbots.settings.header.loadout>로드아웃</improvedbots.settings.header.loadout>
+  <improvedbots.loadout.settings.enabled>로드아웃 활성화</improvedbots.loadout.settings.enabled>
+  <improvedbots.loadout.settings.enabled.tooltip>활성화하면 로드아웃 배정과 장비 준비가 사용됩니다. 변경 사항은 다음 라운드 시작 시 적용됩니다.</improvedbots.loadout.settings.enabled.tooltip>
+  <improvedbots.settings.header.autobuild>자동 제작</improvedbots.settings.header.autobuild>
+  <improvedbots.autobuild.settings.enabled>자동 제작 활성화</improvedbots.autobuild.settings.enabled>
+  <improvedbots.autobuild.settings.enabled.tooltip>활성화하면 명령 메뉴에서 자동 제작을 사용할 수 있습니다. 변경 사항은 다음 라운드 시작 시 적용됩니다. 활성화된 동안에도 창의 일시정지 토글은 그대로 적용됩니다.</improvedbots.autobuild.settings.enabled.tooltip>
 </infotexts>

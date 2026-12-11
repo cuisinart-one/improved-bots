@@ -166,4 +166,14 @@
   <improvedbots.mineresources.chat.toohurtstart>¡Estoy demasiado herido para salir a minar!</improvedbots.mineresources.chat.toohurtstart>
   <improvedbots.settings.header.mineresources>Minar Recursos</improvedbots.settings.header.mineresources>
   <improvedbots.settings.header.repairsafety>Seguridad de Reparación</improvedbots.settings.header.repairsafety>
+  <improvedbots.loot.settings.enabled>Activar Saqueo y Saquear Cadáveres</improvedbots.loot.settings.enabled>
+  <improvedbots.loot.settings.enabled.tooltip>Si está activado, el marcado/asignación de saqueadores y las órdenes de Saquear Cadáveres están disponibles. Los cambios se aplican al inicio de la siguiente ronda.</improvedbots.loot.settings.enabled.tooltip>
+  <improvedbots.mineresources.settings.enabled>Activar Minar Recursos</improvedbots.mineresources.settings.enabled>
+  <improvedbots.mineresources.settings.enabled.tooltip>Si está activado, las órdenes de Minar Recursos están disponibles. Los cambios se aplican al inicio de la siguiente ronda.</improvedbots.mineresources.settings.enabled.tooltip>
+  <improvedbots.settings.header.loadout>Equipamientos</improvedbots.settings.header.loadout>
+  <improvedbots.loadout.settings.enabled>Activar Equipamientos</improvedbots.loadout.settings.enabled>
+  <improvedbots.loadout.settings.enabled.tooltip>Si está activado, la asignación de equipamientos y Equipar están disponibles. Los cambios se aplican al inicio de la siguiente ronda.</improvedbots.loadout.settings.enabled.tooltip>
+  <improvedbots.settings.header.autobuild>Construcción automática</improvedbots.settings.header.autobuild>
+  <improvedbots.autobuild.settings.enabled>Activar Construcción automática</improvedbots.autobuild.settings.enabled>
+  <improvedbots.autobuild.settings.enabled.tooltip>Si está activado, la Construcción automática está disponible en el menú de comandos. Los cambios se aplican al inicio de la siguiente ronda. El interruptor de Pausa de la ventana sigue aplicando cuando está activada.</improvedbots.autobuild.settings.enabled.tooltip>
 </infotexts>

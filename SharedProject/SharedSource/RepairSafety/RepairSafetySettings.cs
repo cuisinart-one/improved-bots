@@ -27,6 +27,12 @@ public static class RepairSafetySettings
 
     public static bool Enabled => _testOverrideEnabled ?? _enabledSetting?.Value ?? RepairSafetyConfig.DefaultEnabled;
 
+    /// <summary>
+    /// Live Mod Settings checkbox state (including unapplied edits) used to grey out child controls.
+    /// </summary>
+    public static bool IsMasterUiEnabled =>
+        _testOverrideEnabled ?? _enabledSetting?.PendingValue ?? RepairSafetyConfig.DefaultEnabled;
+
     public static float MinPostFailureHealthPercent =>
         RepairSafetyConfig.ClampMinPostFailureHealthPercent(
             _testOverrideMinHpMargin ?? _minHpMarginSetting?.Value ?? RepairSafetyConfig.DefaultMinPostFailureHealthPercent);
@@ -85,12 +91,14 @@ public static class RepairSafetySettings
                 StepValue = RepairSafetyConfig.PostFailureHealthPercentStep,
                 UseSlider = true,
                 LabelFunc = static x => $"{MathF.Round(x)}%",
-                SyncMode = SettingSyncMode.ServerAuthority,
-                IsAllowedToSet = static (_, client) => client == null || BotPermissions.CanManageBots(client)
+                SyncMode = SettingSyncMode.ServerAuthority
             };
 
             _settingsService.RegisterSetting(_minHpMarginSetting);
         }
+
+        _minHpMarginSetting.IsAllowedToSet = static (_, client) =>
+            (client == null || BotPermissions.CanManageBots(client)) && IsMasterUiEnabled;
     }
 
     public static void SetEnabledForTesting(bool? enabled)

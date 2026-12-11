@@ -166,4 +166,14 @@
   <improvedbots.mineresources.chat.toohurtstart>Dışarı çıkıp maden kazmak için fazla yaralıyım!</improvedbots.mineresources.chat.toohurtstart>
   <improvedbots.settings.header.mineresources>Kaynak Madenciliği</improvedbots.settings.header.mineresources>
   <improvedbots.settings.header.repairsafety>Onarım Güvenliği</improvedbots.settings.header.repairsafety>
+  <improvedbots.loot.settings.enabled>Yağma ve Ceset Yağmasını Etkinleştir</improvedbots.loot.settings.enabled>
+  <improvedbots.loot.settings.enabled.tooltip>Etkinleştirildiğinde yağma işaretleme/yağmacı atama ve Ceset Yağması emirleri kullanılabilir. Değişiklikler bir sonraki turun başında geçerli olur.</improvedbots.loot.settings.enabled.tooltip>
+  <improvedbots.mineresources.settings.enabled>Kaynak Madenciliğini Etkinleştir</improvedbots.mineresources.settings.enabled>
+  <improvedbots.mineresources.settings.enabled.tooltip>Etkinleştirildiğinde Kaynak Madenciliği emirleri kullanılabilir. Değişiklikler bir sonraki turun başında geçerli olur.</improvedbots.mineresources.settings.enabled.tooltip>
+  <improvedbots.settings.header.loadout>Donanımlar</improvedbots.settings.header.loadout>
+  <improvedbots.loadout.settings.enabled>Donanımları Etkinleştir</improvedbots.loadout.settings.enabled>
+  <improvedbots.loadout.settings.enabled.tooltip>Etkinleştirildiğinde donanım atama ve Hazırlan kullanılabilir. Değişiklikler bir sonraki turun başında geçerli olur.</improvedbots.loadout.settings.enabled.tooltip>
+  <improvedbots.settings.header.autobuild>Otomatik İnşa</improvedbots.settings.header.autobuild>
+  <improvedbots.autobuild.settings.enabled>Otomatik İnşayı Etkinleştir</improvedbots.autobuild.settings.enabled>
+  <improvedbots.autobuild.settings.enabled.tooltip>Etkinleştirildiğinde Otomatik İnşa komut menüsünden kullanılabilir. Değişiklikler bir sonraki turun başında geçerli olur. Etkinken penceredeki Duraklat düğmesi hâlâ geçerlidir.</improvedbots.autobuild.settings.enabled.tooltip>
 </infotexts>

@@ -166,4 +166,14 @@
   <improvedbots.mineresources.chat.toohurtstart>Ich bin zu verletzt, um draußen abzubauen!</improvedbots.mineresources.chat.toohurtstart>
   <improvedbots.settings.header.mineresources>Ressourcen Abbauen</improvedbots.settings.header.mineresources>
   <improvedbots.settings.header.repairsafety>Reparatursicherheit</improvedbots.settings.header.repairsafety>
+  <improvedbots.loot.settings.enabled>Plündern und Leichen plündern aktivieren</improvedbots.loot.settings.enabled>
+  <improvedbots.loot.settings.enabled.tooltip>Wenn aktiviert, sind Markieren/Plünderer-Zuweisung und Leichen-plündern-Befehle verfügbar. Änderungen gelten ab dem Start der nächsten Runde.</improvedbots.loot.settings.enabled.tooltip>
+  <improvedbots.mineresources.settings.enabled>Ressourcen Abbauen aktivieren</improvedbots.mineresources.settings.enabled>
+  <improvedbots.mineresources.settings.enabled.tooltip>Wenn aktiviert, sind Ressourcen-Abbauen-Befehle verfügbar. Änderungen gelten ab dem Start der nächsten Runde.</improvedbots.mineresources.settings.enabled.tooltip>
+  <improvedbots.settings.header.loadout>Ausrüstungen</improvedbots.settings.header.loadout>
+  <improvedbots.loadout.settings.enabled>Ausrüstungen aktivieren</improvedbots.loadout.settings.enabled>
+  <improvedbots.loadout.settings.enabled.tooltip>Wenn aktiviert, sind Ausrüstungszuweisung und Ausrüsten verfügbar. Änderungen gelten ab dem Start der nächsten Runde.</improvedbots.loadout.settings.enabled.tooltip>
+  <improvedbots.settings.header.autobuild>Auto-Bau</improvedbots.settings.header.autobuild>
+  <improvedbots.autobuild.settings.enabled>Auto-Bau aktivieren</improvedbots.autobuild.settings.enabled>
+  <improvedbots.autobuild.settings.enabled.tooltip>Wenn aktiviert, ist Auto-Bau im Befehlsmenü verfügbar. Änderungen gelten ab dem Start der nächsten Runde. Der Pause-Schalter im Fenster gilt weiterhin, wenn Auto-Bau aktiviert ist.</improvedbots.autobuild.settings.enabled.tooltip>
 </infotexts>

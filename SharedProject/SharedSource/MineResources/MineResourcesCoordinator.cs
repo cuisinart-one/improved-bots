@@ -141,7 +141,7 @@ public static class MineResourcesCoordinator
             return;
         }
 
-        if (forceCancel) { return; }
+        if (forceCancel || !MineResourcesSettings.Enabled) { return; }
 
         // If this bot is currently looting corpses, cancel that excursion cleanly before starting mining.
         if (LootCorpsesCoordinator.IsBotLooting(bot))

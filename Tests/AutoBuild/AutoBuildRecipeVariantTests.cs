@@ -7,6 +7,9 @@ namespace ImprovedBots.Tests.AutoBuild;
 
 public class AutoBuildRecipeVariantTests
 {
+    private static readonly string[] UraniumIngredientTags = ["uranium"];
+    private static readonly string[] FuelRodIngredientTags = ["fuelrod"];
+
     [Fact]
     public void ConfigAndXml_PreserveMultipleRecipeVariantsForSamePrefab()
     {
@@ -56,8 +59,8 @@ public class AutoBuildRecipeVariantTests
                     },
                     Requirements = new[]
                     {
-                        new RecipeRequirementSnapshot(new[] { "uranium" }, 1, 0.5f, 1.0f, true, "Uranium"),
-                        new RecipeRequirementSnapshot(new[] { "fuelrod" }, 1, 0.0f, 0.1f, false, "Fuel Rod (<=10%)")
+                        new RecipeRequirementSnapshot(UraniumIngredientTags, 1, 0.5f, 1.0f, true, "Uranium"),
+                        new RecipeRequirementSnapshot(FuelRodIngredientTags, 1, 0.0f, 0.1f, false, "Fuel Rod (<=10%)")
                     },
                     IngredientPool = new[]
                     {

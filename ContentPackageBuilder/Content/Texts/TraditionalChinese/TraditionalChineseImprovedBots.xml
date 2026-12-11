@@ -166,4 +166,14 @@
   <improvedbots.mineresources.chat.toohurtstart>我傷得太重了，沒法出去採礦！</improvedbots.mineresources.chat.toohurtstart>
   <improvedbots.settings.header.mineresources>開採資源</improvedbots.settings.header.mineresources>
   <improvedbots.settings.header.repairsafety>維修安全保護</improvedbots.settings.header.repairsafety>
+  <improvedbots.loot.settings.enabled>啟用搜刮與搜刮屍體</improvedbots.loot.settings.enabled>
+  <improvedbots.loot.settings.enabled.tooltip>啟用後可使用搜刮標記／搜刮員指派以及搜刮屍體指令。變更將在下一回合開始時生效。</improvedbots.loot.settings.enabled.tooltip>
+  <improvedbots.mineresources.settings.enabled>啟用開採資源</improvedbots.mineresources.settings.enabled>
+  <improvedbots.mineresources.settings.enabled.tooltip>啟用後可使用開採資源指令。變更將在下一回合開始時生效。</improvedbots.mineresources.settings.enabled.tooltip>
+  <improvedbots.settings.header.loadout>配裝</improvedbots.settings.header.loadout>
+  <improvedbots.loadout.settings.enabled>啟用配裝</improvedbots.loadout.settings.enabled>
+  <improvedbots.loadout.settings.enabled.tooltip>啟用後可使用配裝指派與整裝待發。變更將在下一回合開始時生效。</improvedbots.loadout.settings.enabled.tooltip>
+  <improvedbots.settings.header.autobuild>自動建造</improvedbots.settings.header.autobuild>
+  <improvedbots.autobuild.settings.enabled>啟用自動建造</improvedbots.autobuild.settings.enabled>
+  <improvedbots.autobuild.settings.enabled.tooltip>啟用後可在指令選單中使用自動建造。變更將在下一回合開始時生效。啟用期間視窗內的暫停開關仍然有效。</improvedbots.autobuild.settings.enabled.tooltip>
 </infotexts>

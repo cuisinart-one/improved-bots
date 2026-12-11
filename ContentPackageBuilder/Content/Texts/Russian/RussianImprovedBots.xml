@@ -166,4 +166,14 @@
   <improvedbots.mineresources.chat.toohurtstart>Я слишком ранен, чтобы выходить наружу на добычу руды!</improvedbots.mineresources.chat.toohurtstart>
   <improvedbots.settings.header.mineresources>Добыча ресурсов</improvedbots.settings.header.mineresources>
   <improvedbots.settings.header.repairsafety>Безопасный ремонт</improvedbots.settings.header.repairsafety>
+  <improvedbots.loot.settings.enabled>Включить мародёрство и обыск трупов</improvedbots.loot.settings.enabled>
+  <improvedbots.loot.settings.enabled.tooltip>Если включено, доступны метки/назначение сборщиков и приказы обыска трупов. Изменения вступают в силу в начале следующего раунда.</improvedbots.loot.settings.enabled.tooltip>
+  <improvedbots.mineresources.settings.enabled>Включить добычу ресурсов</improvedbots.mineresources.settings.enabled>
+  <improvedbots.mineresources.settings.enabled.tooltip>Если включено, доступны приказы добычи ресурсов. Изменения вступают в силу в начале следующего раунда.</improvedbots.mineresources.settings.enabled.tooltip>
+  <improvedbots.settings.header.loadout>Снаряжение</improvedbots.settings.header.loadout>
+  <improvedbots.loadout.settings.enabled>Включить снаряжение</improvedbots.loadout.settings.enabled>
+  <improvedbots.loadout.settings.enabled.tooltip>Если включено, доступны назначение снаряжения и Приготовиться. Изменения вступают в силу в начале следующего раунда.</improvedbots.loadout.settings.enabled.tooltip>
+  <improvedbots.settings.header.autobuild>Автостройка</improvedbots.settings.header.autobuild>
+  <improvedbots.autobuild.settings.enabled>Включить автостройку</improvedbots.autobuild.settings.enabled>
+  <improvedbots.autobuild.settings.enabled.tooltip>Если включено, автостройка доступна в меню приказов. Изменения вступают в силу в начале следующего раунда. Переключатель Паузы в окне по-прежнему действует при включённой функции.</improvedbots.autobuild.settings.enabled.tooltip>
 </infotexts>

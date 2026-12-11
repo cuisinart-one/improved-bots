@@ -46,7 +46,10 @@ internal static class LootCrewListBadge
 
     private static CrewListBadge? ResolveBadge(Character character)
     {
-        if (character == null || character.Removed || !LootCoordinator.IsLooter(character))
+        if (!LootSettings.Enabled ||
+            character == null ||
+            character.Removed ||
+            !LootCoordinator.IsLooter(character))
         {
             return null;
         }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using ImprovedBots.Core.Settings;
 using Barotrauma;
 using Barotrauma.Networking;
 using Microsoft.Xna.Framework;
@@ -146,6 +147,10 @@ public static class MineResourcesNetworking
     private static void OnServerCommand(NetMineResourcesCommand data, Client sender)
     {
         if (!BotPermissions.CanIssueBotOrder(sender)) { return; }
+        if (!FeatureGateRules.ShouldAcceptMissionCommand(MineResourcesSettings.Enabled, data.Cancel))
+        {
+            return;
+        }
 
         if (Entity.FindEntityByID(data.CharacterEntityId) is not Character bot ||
             bot.Removed ||

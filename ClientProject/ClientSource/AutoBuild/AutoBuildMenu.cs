@@ -1,3 +1,4 @@
+using ImprovedBots.AutoBuild;
 using ImprovedBots.Commands;
 using Barotrauma;
 using Microsoft.Xna.Framework;
@@ -24,7 +25,7 @@ internal static class AutoBuildMenu
             Order = 12,
             RequireHearable = false,
             RequiresTargetBot = false,
-            IsVisible = (_, _) => true,
+            IsVisible = (_, _) => AutoBuildSettings.Enabled,
             IsEnabled = (_, _) => BotPermissions.CanLocalClientManageBots(),
             GetDisabledReasonKey = (_, _) => BotPermissions.ManageBotsRequiredKey,
             Execute = _ => AutoBuildEditor.Open()

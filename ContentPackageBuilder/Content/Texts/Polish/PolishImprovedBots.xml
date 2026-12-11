@@ -166,4 +166,14 @@
   <improvedbots.mineresources.chat.toohurtstart>Jestem zbyt ranny, by wyjść na zewnątrz i wydobywać!</improvedbots.mineresources.chat.toohurtstart>
   <improvedbots.settings.header.mineresources>Wydobycie Zasobów</improvedbots.settings.header.mineresources>
   <improvedbots.settings.header.repairsafety>Bezpieczeństwo Napraw</improvedbots.settings.header.repairsafety>
+  <improvedbots.loot.settings.enabled>Włącz Plądrowanie i Plądrowanie zwłok</improvedbots.loot.settings.enabled>
+  <improvedbots.loot.settings.enabled.tooltip>Gdy włączone, oznaczanie/przypisywanie plądrujących oraz rozkazy Plądrowania zwłok są dostępne. Zmiany obowiązują od początku następnej rundy.</improvedbots.loot.settings.enabled.tooltip>
+  <improvedbots.mineresources.settings.enabled>Włącz Wydobycie Zasobów</improvedbots.mineresources.settings.enabled>
+  <improvedbots.mineresources.settings.enabled.tooltip>Gdy włączone, rozkazy Wydobycia Zasobów są dostępne. Zmiany obowiązują od początku następnej rundy.</improvedbots.mineresources.settings.enabled.tooltip>
+  <improvedbots.settings.header.loadout>Wyposażenie</improvedbots.settings.header.loadout>
+  <improvedbots.loadout.settings.enabled>Włącz Wyposażenie</improvedbots.loadout.settings.enabled>
+  <improvedbots.loadout.settings.enabled.tooltip>Gdy włączone, przypisywanie wyposażenia i Przygotuj ekwipunek są dostępne. Zmiany obowiązują od początku następnej rundy.</improvedbots.loadout.settings.enabled.tooltip>
+  <improvedbots.settings.header.autobuild>Auto-budowa</improvedbots.settings.header.autobuild>
+  <improvedbots.autobuild.settings.enabled>Włącz Auto-budowę</improvedbots.autobuild.settings.enabled>
+  <improvedbots.autobuild.settings.enabled.tooltip>Gdy włączone, Auto-budowa jest dostępna w menu rozkazów. Zmiany obowiązują od początku następnej rundy. Przełącznik Pauzy w oknie nadal działa, gdy funkcja jest włączona.</improvedbots.autobuild.settings.enabled.tooltip>
 </infotexts>

@@ -111,7 +111,7 @@ internal static class LootContextMenuPatch
 
     private static void CreateContextualOrderNodesPostfix(CrewManager __instance)
     {
-        if (__instance == null) { return; }
+        if (!LootSettings.Enabled || __instance == null) { return; }
 
         var itemContext = ItemContextField?.GetValue(__instance) as Item;
         if (itemContext != null && !itemContext.Removed && LootHelpers.CanTagForLooting(itemContext, Character.Controlled))
@@ -232,7 +232,7 @@ internal static class LootContextMenuPatch
 
     private static void CharacterHudDrawPostfix(SpriteBatch spriteBatch, Character character, Camera cam)
     {
-        if (character == null || character.Removed || cam == null) { return; }
+        if (!LootSettings.Enabled || character == null || character.Removed || cam == null) { return; }
         if (TaggedLootRegistry.Count == 0) { return; }
 
         var sprite = ExtendedCommandIconCache.GetSprite(ExtendedCommandDefaults.LootIcon);
@@ -274,7 +274,7 @@ internal static class LootContextMenuPatch
         bool drawItem,
         InvSlotType type)
     {
-        if (!drawItem || item == null || item.Removed || slot == null) { return; }
+        if (!LootSettings.Enabled || !drawItem || item == null || item.Removed || slot == null) { return; }
         if (TaggedLootRegistry.Count == 0 || !TaggedLootRegistry.IsTagged(item.ID)) { return; }
 
         var sprite = ExtendedCommandIconCache.GetSprite(ExtendedCommandDefaults.LootIcon);

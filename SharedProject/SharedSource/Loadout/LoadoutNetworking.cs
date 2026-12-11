@@ -229,6 +229,7 @@ public static class LoadoutNetworking
 
     private static void OnServerUpsertLoadout(NetLoadoutUpsert data, Client client)
     {
+        if (!LoadoutSettings.Enabled) { return; }
         if (!BotPermissions.CanManageBots(client)) { return; }
         if (string.IsNullOrWhiteSpace(data.LoadoutXml) || data.LoadoutXml.Length > MaxXmlPayloadLength) { return; }
 
@@ -250,6 +251,7 @@ public static class LoadoutNetworking
 
     private static void OnServerDeleteLoadout(NetLoadoutId data, Client client)
     {
+        if (!LoadoutSettings.Enabled) { return; }
         if (!BotPermissions.CanManageBots(client)) { return; }
         if (string.IsNullOrWhiteSpace(data.LoadoutId)) { return; }
 
@@ -262,6 +264,7 @@ public static class LoadoutNetworking
 
     private static void OnServerResetDefaults(NetLoadoutEmpty _, Client client)
     {
+        if (!LoadoutSettings.Enabled) { return; }
         if (!BotPermissions.CanManageBots(client)) { return; }
         LoadoutRegistry.ResetToDefaults(save: true);
         AuthorityStateChanged?.Invoke(null);
@@ -270,6 +273,7 @@ public static class LoadoutNetworking
 
     private static void OnServerToggleAssignment(NetToggleAssignment data, Client client)
     {
+        if (!LoadoutSettings.Enabled) { return; }
         if (!BotPermissions.CanManageBots(client)) { return; }
         if (string.IsNullOrWhiteSpace(data.LoadoutId)) { return; }
         if (LoadoutRegistry.GetById(data.LoadoutId) == null) { return; }
@@ -288,6 +292,7 @@ public static class LoadoutNetworking
 
     private static void OnServerGearUp(NetGearUp data, Client client)
     {
+        if (!LoadoutSettings.Enabled) { return; }
         if (!BotPermissions.CanIssueBotOrder(client)) { return; }
         var bot = Entity.FindEntityByID(data.CharacterEntityId) as Character;
         if (bot == null || bot.Removed || bot.IsDead || !bot.IsBot) { return; }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using ImprovedBots.Core.AutoBuild;
+using ImprovedBots.Core.Settings;
 using ImprovedBots.Loot;
 using ImprovedBots.Loadout;
 using ImprovedBots.Scheduling;
@@ -418,8 +419,14 @@ public static class AutoBuildCoordinator
         var machineSubs = AutoBuildHelpers.GetMachineSubmarines(allowedSubs);
         var config = AutoBuildRegistry.GetConfig();
         bool enemiesAboard = AutoBuildHelpers.AnyEnemiesAboard;
+        bool enabled = FeatureGateRules.IsAutoBuildDispatchEnabled(AutoBuildSettings.Enabled, config.Enabled);
 
-        ValidateActiveJobs(allowedSubs, machineSubs, config.Enabled, enemiesAboard, now);
+        ValidateActiveJobs(allowedSubs, machineSubs, enabled, enemiesAboard, now);
+
+        if (!AutoBuildSettings.Enabled)
+        {
+            return;
+        }
 
         var fabricators = AutoBuildHelpers.FindOnboardFabricators(allowedSubs, machineSubs);
         var deconstructors = AutoBuildHelpers.FindOnboardNormalDeconstructors(allowedSubs, machineSubs);

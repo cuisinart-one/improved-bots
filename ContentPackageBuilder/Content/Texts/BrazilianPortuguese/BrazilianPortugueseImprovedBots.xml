@@ -166,4 +166,14 @@
   <improvedbots.mineresources.chat.toohurtstart>Estou ferido demais para sair e minerar!</improvedbots.mineresources.chat.toohurtstart>
   <improvedbots.settings.header.mineresources>Minerar Recursos</improvedbots.settings.header.mineresources>
   <improvedbots.settings.header.repairsafety>Segurança de Reparo</improvedbots.settings.header.repairsafety>
+  <improvedbots.loot.settings.enabled>Ativar Saque e Saquear Cadáveres</improvedbots.loot.settings.enabled>
+  <improvedbots.loot.settings.enabled.tooltip>Quando ativado, marcação/saqueadores e ordens de Saquear Cadáveres ficam disponíveis. As alterações entram em vigor no início da próxima rodada.</improvedbots.loot.settings.enabled.tooltip>
+  <improvedbots.mineresources.settings.enabled>Ativar Mineração de Recursos</improvedbots.mineresources.settings.enabled>
+  <improvedbots.mineresources.settings.enabled.tooltip>Quando ativado, as ordens de Mineração de Recursos ficam disponíveis. As alterações entram em vigor no início da próxima rodada.</improvedbots.mineresources.settings.enabled.tooltip>
+  <improvedbots.settings.header.loadout>Equipamentos</improvedbots.settings.header.loadout>
+  <improvedbots.loadout.settings.enabled>Ativar Equipamentos</improvedbots.loadout.settings.enabled>
+  <improvedbots.loadout.settings.enabled.tooltip>Quando ativado, atribuição de equipamentos e Equipar ficam disponíveis. As alterações entram em vigor no início da próxima rodada.</improvedbots.loadout.settings.enabled.tooltip>
+  <improvedbots.settings.header.autobuild>Construção automática</improvedbots.settings.header.autobuild>
+  <improvedbots.autobuild.settings.enabled>Ativar Construção automática</improvedbots.autobuild.settings.enabled>
+  <improvedbots.autobuild.settings.enabled.tooltip>Quando ativado, a Construção automática fica disponível no menu de comandos. As alterações entram em vigor no início da próxima rodada. O botão Pausar da janela ainda se aplica quando a função está ativada.</improvedbots.autobuild.settings.enabled.tooltip>
 </infotexts>

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using ImprovedBots.Core.Settings;
 using Barotrauma;
 using Barotrauma.Networking;
 using Microsoft.Xna.Framework;
@@ -146,6 +147,10 @@ public static class LootCorpsesNetworking
     private static void OnServerCommand(NetLootCorpsesCommand data, Client sender)
     {
         if (!CanIssueCrewOrder(sender)) { return; }
+        if (!FeatureGateRules.ShouldAcceptMissionCommand(LootCorpsesSettings.Enabled, data.Cancel))
+        {
+            return;
+        }
 
         if (Entity.FindEntityByID(data.CharacterEntityId) is not Character bot ||
             bot.Removed ||

@@ -74,7 +74,7 @@ internal static class CrewListMissionBadges
 
     private static CrewListMissionBadge? ResolveMine(Character bot)
     {
-        if (!MineResourcesCoordinator.IsBotMining(bot)) { return null; }
+        if (!MineResourcesSettings.Enabled || !MineResourcesCoordinator.IsBotMining(bot)) { return null; }
 
         return new CrewListMissionBadge(
             Tag: "improvedbots.missionbadge.mine",
@@ -92,7 +92,7 @@ internal static class CrewListMissionBadges
 
     private static CrewListMissionBadge? ResolveLootCorpses(Character bot)
     {
-        if (!LootCorpsesCoordinator.IsBotLooting(bot)) { return null; }
+        if (!LootCorpsesSettings.Enabled || !LootCorpsesCoordinator.IsBotLooting(bot)) { return null; }
 
         return new CrewListMissionBadge(
             Tag: "improvedbots.missionbadge.lootcorpses",
@@ -110,7 +110,7 @@ internal static class CrewListMissionBadges
 
     private static CrewListMissionBadge? ResolveLoot(Character bot)
     {
-        if (!LootCoordinator.IsBotActivelyLooting(bot)) { return null; }
+        if (!LootSettings.Enabled || !LootCoordinator.IsBotActivelyLooting(bot)) { return null; }
 
         return new CrewListMissionBadge(
             Tag: "improvedbots.missionbadge.loot",
@@ -128,7 +128,7 @@ internal static class CrewListMissionBadges
 
     private static CrewListMissionBadge? ResolveGearUp(Character bot)
     {
-        if (!LoadoutCoordinator.IsBotGearingUp(bot)) { return null; }
+        if (!LoadoutSettings.Enabled || !LoadoutCoordinator.IsBotGearingUp(bot)) { return null; }
 
         return new CrewListMissionBadge(
             Tag: "improvedbots.missionbadge.gearup",
@@ -146,7 +146,7 @@ internal static class CrewListMissionBadges
 
     private static CrewListMissionBadge? ResolveAutoBuild(Character bot)
     {
-        if (!AutoBuildCoordinator.IsBotBuilding(bot)) { return null; }
+        if (!AutoBuildSettings.Enabled || !AutoBuildCoordinator.IsBotBuilding(bot)) { return null; }
 
         return new CrewListMissionBadge(
             Tag: "improvedbots.missionbadge.autobuild",

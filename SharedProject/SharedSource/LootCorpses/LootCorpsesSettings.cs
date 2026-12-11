@@ -1,8 +1,8 @@
 using System;
 using ImprovedBots.Core.LootCorpses;
+using ImprovedBots.Loot;
 using ImprovedBots.Settings;
 using Barotrauma;
-using Barotrauma.Networking;
 using Barotrauma.Plugins;
 using Microsoft.Xna.Framework;
 
@@ -10,9 +10,13 @@ namespace ImprovedBots.LootCorpses;
 
 /// <summary>
 /// Registers and exposes the configurable corpse loot radius via Barotrauma's native Mod Settings menu.
+/// Master enablement is shared with Loot via <see cref="LootSettings.Enabled"/>.
 /// </summary>
 public static class LootCorpsesSettings
 {
+    /// <summary>Shared with Loot — round-latched master gate.</summary>
+    public static bool Enabled => LootSettings.Enabled;
+
     public static readonly Identifier HeaderSettingId = "improvedbots.header.lootcorpses".ToIdentifier();
     public static readonly Identifier RangeSettingId = "improvedbots.lootcorpses.range".ToIdentifier();
     public static readonly Identifier UseScooterSettingId = "improvedbots.lootcorpses.usescooter".ToIdentifier();
@@ -64,8 +68,7 @@ public static class LootCorpsesSettings
                 StepValue = LootCorpsesConfig.RangeStepMeters,
                 UseSlider = true,
                 LabelFunc = static x => $"{MathF.Round(x)} m",
-                SyncMode = SettingSyncMode.ServerAuthority,
-                IsAllowedToSet = static (_, client) => client == null || BotPermissions.CanManageBots(client)
+                SyncMode = SettingSyncMode.ServerAuthority
             };
 
             _settingsService.RegisterSetting(_rangeSetting);
@@ -85,12 +88,17 @@ public static class LootCorpsesSettings
             {
                 ShowInUI = true,
                 ToolTip = TextManager.Get("improvedbots.lootcorpses.settings.usescooter.tooltip"),
-                SyncMode = SettingSyncMode.ServerAuthority,
-                IsAllowedToSet = static (_, client) => client == null || BotPermissions.CanManageBots(client)
+                SyncMode = SettingSyncMode.ServerAuthority
             };
 
             _settingsService.RegisterSetting(_useScooterSetting);
         }
+
+        // Shared with Loot master enable — greys out while that checkbox is unchecked in the UI.
+        _rangeSetting.IsAllowedToSet = static (_, client) =>
+            (client == null || BotPermissions.CanManageBots(client)) && LootSettings.IsMasterUiEnabled;
+        _useScooterSetting.IsAllowedToSet = static (_, client) =>
+            (client == null || BotPermissions.CanManageBots(client)) && LootSettings.IsMasterUiEnabled;
     }
 
     public static void SetRangeMetersForTesting(float? meters)

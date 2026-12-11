@@ -72,7 +72,7 @@ internal static class AutoBuildVanillaPatches
 
     private static void IsValidCleanupTargetPostfix(Item item, Character character, ref bool __result)
     {
-        if (!__result || item == null || character == null || !character.IsBot)
+        if (!AutoBuildSettings.Enabled || !__result || item == null || character == null || !character.IsBot)
         {
             return;
         }

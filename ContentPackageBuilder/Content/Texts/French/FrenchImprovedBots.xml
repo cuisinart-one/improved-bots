@@ -166,4 +166,14 @@
   <improvedbots.mineresources.chat.toohurtstart>Je suis trop blessé pour sortir miner !</improvedbots.mineresources.chat.toohurtstart>
   <improvedbots.settings.header.mineresources>Miner des Ressources</improvedbots.settings.header.mineresources>
   <improvedbots.settings.header.repairsafety>Sécurité de Réparation</improvedbots.settings.header.repairsafety>
+  <improvedbots.loot.settings.enabled>Activer Pillage et Pillage des Cadavres</improvedbots.loot.settings.enabled>
+  <improvedbots.loot.settings.enabled.tooltip>Si activé, le marquage/affectation des pilleurs et les ordres de Pillage des Cadavres sont disponibles. Les changements prennent effet au début du prochain round.</improvedbots.loot.settings.enabled.tooltip>
+  <improvedbots.mineresources.settings.enabled>Activer Miner des Ressources</improvedbots.mineresources.settings.enabled>
+  <improvedbots.mineresources.settings.enabled.tooltip>Si activé, les ordres Miner des Ressources sont disponibles. Les changements prennent effet au début du prochain round.</improvedbots.mineresources.settings.enabled.tooltip>
+  <improvedbots.settings.header.loadout>Équipements</improvedbots.settings.header.loadout>
+  <improvedbots.loadout.settings.enabled>Activer les Équipements</improvedbots.loadout.settings.enabled>
+  <improvedbots.loadout.settings.enabled.tooltip>Si activé, l'affectation d'équipements et S'équiper sont disponibles. Les changements prennent effet au début du prochain round.</improvedbots.loadout.settings.enabled.tooltip>
+  <improvedbots.settings.header.autobuild>Construction auto</improvedbots.settings.header.autobuild>
+  <improvedbots.autobuild.settings.enabled>Activer la Construction auto</improvedbots.autobuild.settings.enabled>
+  <improvedbots.autobuild.settings.enabled.tooltip>Si activé, la Construction auto est disponible dans le menu de commandes. Les changements prennent effet au début du prochain round. L'interrupteur Pause de la fenêtre s'applique toujours lorsqu'elle est activée.</improvedbots.autobuild.settings.enabled.tooltip>
 </infotexts>
