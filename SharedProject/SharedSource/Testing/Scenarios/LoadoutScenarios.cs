@@ -199,8 +199,12 @@ internal static class LoadoutScenarios
 
         int beforeWake = count;
         UpdateScheduler.Wake(taskId);
-        yield return GameTestWait.Frames(2);
-        ctx.Assert(count > beforeWake, "UpdateScheduler.Wake did not fire the task within 2 frames.");
+        // GameTestRunner advances on GameMain.Update postfix; UpdateScheduler runs on fixed-step
+        // PluginOnPostUpdateDelegate. Wall-clock Until covers frames that skip a fixed step.
+        yield return GameTestWait.Until(
+            () => count > beforeWake,
+            1.0f,
+            "UpdateScheduler.Wake fires the task");
     }
 
     private static IEnumerable<GameTestWait?> DefaultsSeeded(GameTestContext ctx)

@@ -135,6 +135,7 @@ internal static class MineResourcesScenarios
         var getBot = ctx.SpawnCrewBot("MineTesterEmpty", spawnHull!.WorldPosition);
         yield return GameTestWait.Until(() => getBot() != null, 10f, "spawn crew bot");
         var bot = getBot()!;
+        RemoveCompetingOutsideResources(ctx, bot, keep: null);
 
         MineResourcesCoordinator.StartOrToggle(bot, null);
         yield return GameTestWait.Frames(5);
@@ -507,6 +508,27 @@ internal static class MineResourcesScenarios
     }
 
     /// <summary>
+    /// Remove every eligible outside mining target except <paramref name="keep"/> so the bot
+    /// cannot finish (or stall) on a natural level mineral.
+    /// </summary>
+    private static void RemoveCompetingOutsideResources(GameTestContext ctx, Character bot, Item? keep)
+    {
+        int removed = 0;
+        foreach (Item item in Item.ItemList.ToArray())
+        {
+            if (item == null || item.Removed || ReferenceEquals(item, keep)) { continue; }
+            if (item.Submarine != null || item.CurrentHull != null) { continue; }
+            if (!MineResourcesHelpers.IsEligibleResourceItem(item, bot, includePlants: true)) { continue; }
+
+            Entity.Spawner?.AddEntityToRemoveQueue(item);
+            removed++;
+        }
+
+        Entity.Spawner?.Update();
+        ctx.Info($"Removed {removed} competing outside resource(s).");
+    }
+
+    /// <summary>
     /// Reserves every existing plasma cutter so preflight / grab logic cannot use stock Dugong tools.
     /// Uses a long TTL and releases on cleanup so later scenarios are unaffected.
     /// </summary>
@@ -661,6 +683,8 @@ internal static class MineResourcesScenarios
                 Entity.Spawner?.AddEntityToRemoveQueue(spawned);
             }
         });
+        // Natural DevSandbox minerals must not steal or stall the scenario after our target is handled.
+        RemoveCompetingOutsideResources(ctx, bot, keep: spawned);
         ctx.Info($"Spawned outside resource '{prefabId}' at {spawned.WorldPosition}.");
         return spawned;
     }
