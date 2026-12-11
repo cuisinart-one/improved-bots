@@ -6,6 +6,7 @@ using ImprovedBots.Core.LootCorpses;
 using ImprovedBots.Core.Looting;
 using ImprovedBots.Core.Spatial;
 using ImprovedBots.Diagnostics;
+using ImprovedBots.AwayTeam;
 using ImprovedBots.Loadout;
 using ImprovedBots.MineResources;
 using ImprovedBots.Navigation;
@@ -112,6 +113,11 @@ public sealed class LootCorpsesObjective : AIObjective
 
     private void TransitionTo(LootCorpsesPhase next, string reason)
     {
+        if (TryCompleteInPlaceForAwayTeam(next, reason))
+        {
+            return;
+        }
+
         LootCorpsesPhase prev = Phase;
         if (next != LootCorpsesPhase.GoingToCorpse)
         {
@@ -1235,7 +1241,7 @@ public sealed class LootCorpsesObjective : AIObjective
         if (character.CurrentHull == null || character.Submarine == null || !allowedSubs.Contains(character.Submarine))
         {
             RemoveSubObjective(ref _goToObjective);
-            Phase = LootCorpsesPhase.ReturningToSub;
+            TransitionTo(LootCorpsesPhase.ReturningToSub, "left_home_sub_moving_dry");
             return;
         }
 
@@ -1564,6 +1570,44 @@ public sealed class LootCorpsesObjective : AIObjective
             LootCorpsesCoordinator.Reservations.Release(_targetCorpse.ID, character.ID);
         }
         LootCorpsesCoordinator.Reservations.ReleaseAllForBot(character.ID);
+    }
+
+    private static bool IsAwayTeamReturnOrStowPhase(LootCorpsesPhase phase) =>
+        phase is LootCorpsesPhase.ReturningToSub or
+        LootCorpsesPhase.MovingToDryHull or
+        LootCorpsesPhase.StowingDivingSuit or
+        LootCorpsesPhase.DroppingLoot or
+        LootCorpsesPhase.ReturningScooter;
+
+    private bool TryCompleteInPlaceForAwayTeam(LootCorpsesPhase next, string reason)
+    {
+        if (!AwayTeamCoordinator.ShouldCompleteOutsideMissionInPlace(character) ||
+            !IsAwayTeamReturnOrStowPhase(next))
+        {
+            return false;
+        }
+
+        ReleaseCurrentCorpseReservation();
+        ReleaseScooterReservation();
+        RemoveSubObjective(ref _getScooterObjective);
+        RemoveSubObjective(ref _findDivingGearObjective);
+        RemoveSubObjective(ref _goToObjective);
+        RemoveSubObjective(ref _returnObjective);
+        RemoveSubObjective(ref _stowSuitObjective);
+        RemoveSubObjective(ref _returnScooterMoveObjective);
+        RemoveSubObjective(ref _returnScooterGoToObjective);
+        _targetCorpse = null;
+        _openWaterNav.Reset();
+        _exitingHomeSub = false;
+        _enteringForeignSub = false;
+
+        LastTransitionReason = reason;
+        bool aborted = reason.Contains("low_o2", StringComparison.Ordinal) ||
+                       reason.Contains("recalled", StringComparison.Ordinal);
+        LogDiag("awayteam_complete_in_place", reason);
+        FinishMission(aborted ? LootCorpsesPhase.Aborted : LootCorpsesPhase.Completed);
+        AwayTeamCoordinator.EvaluateImmediate();
+        return true;
     }
 
     private void FinishMission(LootCorpsesPhase finalPhase)

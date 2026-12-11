@@ -236,6 +236,13 @@ public static class LoadoutRegistry
                 if (parsed.Count > 0)
                 {
                     Loadouts.AddRange(parsed);
+                    // Drop the retired Away Team dedicated loadout if an older save still has it.
+                    int removedLegacy = Loadouts.RemoveAll(static l =>
+                        string.Equals(l.Id, "awayteam", StringComparison.OrdinalIgnoreCase));
+                    if (removedLegacy > 0)
+                    {
+                        SaveToDiskLocked();
+                    }
                     return;
                 }
             }

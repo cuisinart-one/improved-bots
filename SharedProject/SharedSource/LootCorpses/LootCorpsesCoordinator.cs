@@ -278,6 +278,12 @@ public static class LootCorpsesCoordinator
     {
         if (bot == null || order == null) { return; }
 
+        // Away Team silently rewrites Follow/Hold under active outside missions; do not cancel.
+        if (AwayTeam.AwayTeamOrders.IsIssuingInternalOrder)
+        {
+            return;
+        }
+
         // Only cancel if a non-dismissal order is issued, or a full "dismiss all" order is issued.
         if (order.IsDismissal && order.Option != Identifier.Empty)
         {

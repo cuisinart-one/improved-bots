@@ -291,6 +291,12 @@ public static class MineResourcesCoordinator
     {
         if (bot == null || order == null) { return; }
 
+        // Away Team silently rewrites Follow/Hold under the miner; do not cancel the mission.
+        if (AwayTeam.AwayTeamOrders.IsIssuingInternalOrder)
+        {
+            return;
+        }
+
         if (order.IsDismissal && order.Option != Identifier.Empty)
         {
             return;

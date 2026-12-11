@@ -86,6 +86,7 @@ internal sealed class DebugBridge : IDisposable
             Testing.Scenarios.LootScenarios.Register();
             Testing.Scenarios.MineResourcesScenarios.Register();
             Testing.Scenarios.OutsideNavScenarios.Register();
+            Testing.Scenarios.AwayTeamScenarios.Register();
             Testing.Scenarios.AutoDeconstructScenarios.Register();
 #if CLIENT
             _harmony = new Harmony($"ImprovedBots.DebugBridge.{TargetName}");

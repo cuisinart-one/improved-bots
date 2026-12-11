@@ -4,6 +4,7 @@ using System.Linq;
 using ImprovedBots.Core.Loadout;
 using ImprovedBots.Loot;
 using ImprovedBots.LootCorpses;
+using ImprovedBots.MineResources;
 using Barotrauma;
 using Barotrauma.Items.Components;
 using Microsoft.Xna.Framework;
@@ -120,7 +121,10 @@ public sealed class LoadoutObjective : AIObjective
             return 0f;
         }
 
-        if (!IsGearUp && (LootCorpsesCoordinator.IsBotLooting(character) || LootCoordinator.IsBotActivelyLooting(character)))
+        // One-shot outside missions and active looting beat loadout fetch.
+        if (MineResourcesCoordinator.IsBotMining(character) ||
+            LootCorpsesCoordinator.IsBotLooting(character) ||
+            (!IsGearUp && LootCoordinator.IsBotActivelyLooting(character)))
         {
             return 0f;
         }

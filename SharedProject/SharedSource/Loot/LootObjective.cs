@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ImprovedBots.AwayTeam;
 using ImprovedBots.Common;
 using ImprovedBots.Core.Loot;
 using ImprovedBots.Core.Looting;
@@ -200,6 +201,11 @@ public sealed class LootObjective : AIObjective
 
     private void TransitionTo(LootPhase next, string reason)
     {
+        if (TryYieldInPlaceForAwayTeam(next, reason))
+        {
+            return;
+        }
+
         if (next != LootPhase.GoingToTarget)
         {
             _exitingHomeSub = false;
@@ -1497,6 +1503,36 @@ public sealed class LootObjective : AIObjective
         }
 
         EnterIdleOrCleanup("nothing_left_after_drop");
+    }
+
+    private static bool IsAwayTeamReturnOrDropPhase(LootPhase phase) =>
+        phase is LootPhase.ReturningToSub or
+        LootPhase.MovingToDryHull or
+        LootPhase.StowingDivingSuit or
+        LootPhase.DroppingLoot;
+
+    private bool TryYieldInPlaceForAwayTeam(LootPhase next, string reason)
+    {
+        if (_drainingOnUnassign ||
+            !AwayTeamCoordinator.ShouldCompleteOutsideMissionInPlace(character) ||
+            !IsAwayTeamReturnOrDropPhase(next))
+        {
+            return false;
+        }
+
+        ReleaseCurrentTargetReservation();
+        _targetEntity = null;
+        RemoveSubObjective(ref _goToObjective);
+        RemoveSubObjective(ref _returnObjective);
+        RemoveSubObjective(ref _stowSuitObjective);
+        RemoveSubObjective(ref _oxygenGearObjective);
+        _exitingHomeSub = false;
+        _enteringForeignSub = false;
+        _keepSuitForNextTrip = true;
+
+        TransitionTo(LootPhase.Idle, reason);
+        AwayTeamCoordinator.EvaluateImmediate();
+        return true;
     }
 
     private void EnterIdleOrCleanup(string reason)

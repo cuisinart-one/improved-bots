@@ -7,6 +7,7 @@ using ImprovedBots.Core.Looting;
 using ImprovedBots.Core.MineResources;
 using ImprovedBots.Core.Spatial;
 using ImprovedBots.Diagnostics;
+using ImprovedBots.AwayTeam;
 using ImprovedBots.Loadout;
 using ImprovedBots.LootCorpses;
 using ImprovedBots.Navigation;
@@ -157,6 +158,11 @@ public sealed class MineResourcesObjective : AIObjective
 
     private void TransitionTo(MineResourcesPhase next, string reason)
     {
+        if (TryCompleteInPlaceForAwayTeam(next, reason))
+        {
+            return;
+        }
+
         MineResourcesPhase prev = Phase;
         if (next != MineResourcesPhase.GoingToResource)
         {
@@ -2439,6 +2445,52 @@ public sealed class MineResourcesObjective : AIObjective
             MineResourcesCoordinator.Reservations.Release(_targetResource.ID, character.ID);
         }
         MineResourcesCoordinator.Reservations.ReleaseAllForBot(character.ID);
+    }
+
+    private static bool IsAwayTeamReturnOrStowPhase(MineResourcesPhase phase) =>
+        phase is MineResourcesPhase.ReturningToSub or
+        MineResourcesPhase.MovingToDryHull or
+        MineResourcesPhase.StowingDivingSuit or
+        MineResourcesPhase.DroppingLoot or
+        MineResourcesPhase.ReturningScooter or
+        MineResourcesPhase.ReturningCutter;
+
+    private bool TryCompleteInPlaceForAwayTeam(MineResourcesPhase next, string reason)
+    {
+        if (!AwayTeamCoordinator.ShouldCompleteOutsideMissionInPlace(character) ||
+            !IsAwayTeamReturnOrStowPhase(next))
+        {
+            return false;
+        }
+
+        ReleaseCurrentResourceReservation();
+        ReleaseCutterReservation();
+        ReleaseRefuelO2Reservation();
+        if (_parkedScooter == null || _parkedScooter != _borrowedScooter)
+        {
+            ReleaseScooterReservation();
+        }
+
+        RemoveSubObjective(ref _getCutterObjective);
+        RemoveSubObjective(ref _refuelCutterObjective);
+        RemoveSubObjective(ref _getScooterObjective);
+        RemoveSubObjective(ref _findDivingGearObjective);
+        RemoveSubObjective(ref _goToObjective);
+        RemoveSubObjective(ref _returnObjective);
+        RemoveSubObjective(ref _stowSuitObjective);
+        RemoveSubObjective(ref _returnGearMoveObjective);
+        RemoveSubObjective(ref _returnGearGoToObjective);
+        _targetResource = null;
+        _openWaterNav.Reset();
+        _exitingHomeSub = false;
+
+        LastTransitionReason = reason;
+        bool aborted = reason.Contains("low_o2", StringComparison.Ordinal) ||
+                       reason.Contains("recalled", StringComparison.Ordinal);
+        LogDiag("awayteam_complete_in_place", reason);
+        FinishMission(aborted ? MineResourcesPhase.Aborted : MineResourcesPhase.Completed);
+        AwayTeamCoordinator.EvaluateImmediate();
+        return true;
     }
 
     private void FinishMission(MineResourcesPhase finalPhase)

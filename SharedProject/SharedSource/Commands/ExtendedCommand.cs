@@ -43,6 +43,12 @@ public static class ExtendedCommandDefaults
     public static readonly ExtendedCommandIcon DontLootIcon =
         new(DefaultIconAtlasPath, new Rectangle(128, 256, 128, 128));
 
+    public static readonly ExtendedCommandIcon AwayTeamIcon =
+        new(DefaultIconAtlasPath, new Rectangle(0, 384, 128, 128));
+
+    public static readonly ExtendedCommandIcon AwayTeamDisbandIcon =
+        new(DefaultIconAtlasPath, new Rectangle(128, 384, 128, 128));
+
     /// <summary>
     /// Shared glowing crew-list mission badge icon for any ImprovedBots "bot is busy" activity
     /// (mine resources, loot, gear up, auto-build, etc.). Also used by the Mine resources radial command.

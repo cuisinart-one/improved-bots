@@ -116,8 +116,46 @@ public static class LoadoutAssignments
     public static void Assign(CharacterInfo info, string loadoutId) =>
         SetAssigned(GetCharacterKey(info), loadoutId, assign: true);
 
+    /// <summary>
+    /// Assigns <paramref name="loadoutId"/> at index 0 so it takes slot precedence over other assigned loadouts.
+    /// </summary>
+    public static void AssignFront(CharacterInfo info, string loadoutId)
+    {
+        if (info == null || string.IsNullOrWhiteSpace(loadoutId)) { return; }
+        int charId = GetCharacterKey(info);
+        bool changed = false;
+        lock (SyncRoot)
+        {
+            if (!Map.TryGetValue(charId, out var list))
+            {
+                list = new List<string>();
+                Map[charId] = list;
+            }
+
+            int existingIdx = list.FindIndex(id => string.Equals(id, loadoutId, StringComparison.OrdinalIgnoreCase));
+            if (existingIdx > 0)
+            {
+                list.RemoveAt(existingIdx);
+                list.Insert(0, loadoutId);
+                changed = true;
+            }
+            else if (existingIdx < 0)
+            {
+                list.Insert(0, loadoutId);
+                changed = true;
+            }
+        }
+
+        if (changed)
+        {
+            Changed?.Invoke(charId);
+        }
+    }
+
     public static void Unassign(CharacterInfo info, string loadoutId) =>
         SetAssigned(GetCharacterKey(info), loadoutId, assign: false);
+
+    public static void UnassignAll(string loadoutId) => OnLoadoutDeleted(loadoutId);
 
     public static void SetAssigned(int charInfoId, string loadoutId, bool assign)
     {

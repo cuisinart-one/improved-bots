@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using ImprovedBots.AwayTeam;
 using ImprovedBots.Core.AutoBuild;
 using ImprovedBots.Core.Settings;
 using ImprovedBots.Loot;
@@ -901,6 +902,7 @@ public static class AutoBuildCoordinator
     private static bool IsBotBusyForAutoBuild(Character bot, out bool idleTurretPreemptible)
     {
         idleTurretPreemptible = false;
+        if (AwayTeamCoordinator.IsMember(bot)) { return true; }
         if (GetJobForBot(bot.ID) != null) { return true; }
         if (bot.AIController is not HumanAIController hai) { return true; }
 

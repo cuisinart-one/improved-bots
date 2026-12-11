@@ -1,4 +1,5 @@
 using ImprovedBots.AutoBuild;
+using ImprovedBots.AwayTeam;
 using ImprovedBots.Commands;
 using ImprovedBots.Loadout;
 using ImprovedBots.Loot;
@@ -16,6 +17,7 @@ namespace ImprovedBots.Client.UI;
 internal static class CrewListMissionBadges
 {
     private static readonly Color BusyColor = Color.LightGreen;
+    private static readonly Color AwayTeamColor = new(130, 230, 150, 255);
 
     private static bool _applied;
 
@@ -24,6 +26,7 @@ internal static class CrewListMissionBadges
         if (_applied) { return; }
         _applied = true;
 
+        // Lower Order = higher priority. Active missions win over membership badge.
         CrewListMissionBadgeManager.RegisterProvider(new CrewListMissionBadgeProvider
         {
             Id = "improvedbots.mission.mine",
@@ -58,6 +61,13 @@ internal static class CrewListMissionBadges
             Order = 50,
             Resolve = ResolveAutoBuild
         });
+
+        CrewListMissionBadgeManager.RegisterProvider(new CrewListMissionBadgeProvider
+        {
+            Id = "improvedbots.mission.awayteam",
+            Order = 60,
+            Resolve = ResolveAwayTeam
+        });
     }
 
     public static void Remove()
@@ -70,6 +80,7 @@ internal static class CrewListMissionBadges
         CrewListMissionBadgeManager.UnregisterProvider("improvedbots.mission.loot");
         CrewListMissionBadgeManager.UnregisterProvider("improvedbots.mission.gearup");
         CrewListMissionBadgeManager.UnregisterProvider("improvedbots.mission.autobuild");
+        CrewListMissionBadgeManager.UnregisterProvider("improvedbots.mission.awayteam");
     }
 
     private static CrewListMissionBadge? ResolveMine(Character bot)
@@ -159,6 +170,24 @@ internal static class CrewListMissionBadges
             {
                 if (c.Removed || c.IsDead) { return; }
                 AutoBuildCoordinator.CancelJobForBot(c);
+            });
+    }
+
+    private static CrewListMissionBadge? ResolveAwayTeam(Character bot)
+    {
+        if (!GameMain.IsSingleplayer || !AwayTeamCoordinator.IsMember(bot)) { return null; }
+
+        return new CrewListMissionBadge(
+            Tag: "improvedbots.missionbadge.awayteam",
+            Icon: ExtendedCommandDefaults.AwayTeamIcon,
+            Color: AwayTeamColor,
+            ToolTip: Localization.Get(
+                "improvedbots.awayteam.badge.tooltip",
+                "Away team (click to leave)"),
+            OnCancel: static c =>
+            {
+                if (c.Removed || c.IsDead || !AwayTeamCoordinator.IsMember(c)) { return; }
+                AwayTeamCoordinator.RemoveMember(c, restoreOrders: true, speak: true);
             });
     }
 }

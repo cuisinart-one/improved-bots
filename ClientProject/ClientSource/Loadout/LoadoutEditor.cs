@@ -382,9 +382,14 @@ internal static class LoadoutEditor
 
     private static void RebuildRightPaneContents()
     {
+        if (_deleteButton != null)
+        {
+            _deleteButton.Enabled = LoadoutRegistry.GetAll().Count > 1;
+        }
         if (_nameBox != null)
         {
             _nameBox.Text = _editingCopy?.Name ?? string.Empty;
+            _nameBox.Enabled = true;
         }
 
         RebuildWearableSlots();

@@ -1,4 +1,5 @@
 using ImprovedBots.Client.AutoBuild;
+using ImprovedBots.Client.AwayTeam;
 using ImprovedBots.Client.Commands;
 using ImprovedBots.Client.Loadout;
 using ImprovedBots.Client.Loot;
@@ -26,12 +27,14 @@ public partial class Plugin
         LootMenu.Register();
         LootCrewListBadge.Apply();
         LootContextMenuPatch.Apply();
+        AwayTeamMenu.Register();
         DebugConsole.NewMessage("[ImprovedBots] Client initialized.", Color.Cyan);
     }
 
     public static partial void DisposeProjectSpecific()
     {
         AutoBuildEditor.Close();
+        AwayTeamMenu.Unregister();
         LootContextMenuPatch.Remove();
         LootCrewListBadge.Remove();
         LootMenu.Unregister();

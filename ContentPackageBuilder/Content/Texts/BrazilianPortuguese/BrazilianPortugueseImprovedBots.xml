@@ -176,4 +176,20 @@
   <improvedbots.settings.header.autobuild>Construção automática</improvedbots.settings.header.autobuild>
   <improvedbots.autobuild.settings.enabled>Ativar Construção automática</improvedbots.autobuild.settings.enabled>
   <improvedbots.autobuild.settings.enabled.tooltip>Quando ativado, a Construção automática fica disponível no menu de comandos. As alterações entram em vigor no início da próxima rodada. O botão Pausar da janela ainda se aplica quando a função está ativada.</improvedbots.autobuild.settings.enabled.tooltip>
+  <improvedbots.command.awayteam>Away team</improvedbots.command.awayteam>
+  <improvedbots.command.awayteam.description>Assign this crew member to the away team. Members follow whichever away team member you control and hold position otherwise.</improvedbots.command.awayteam.description>
+  <improvedbots.command.awayteam.active.description>Currently on the away team. Open to remove or disband.</improvedbots.command.awayteam.active.description>
+  <improvedbots.command.awayteam.join>Join away team</improvedbots.command.awayteam.join>
+  <improvedbots.command.awayteam.join.description>Add this crew member to the away team.</improvedbots.command.awayteam.join.description>
+  <improvedbots.command.awayteam.leave>Leave away team</improvedbots.command.awayteam.leave>
+  <improvedbots.command.awayteam.leave.description>Remove this crew member from the away team and restore previous orders.</improvedbots.command.awayteam.leave.description>
+  <improvedbots.command.awayteam.disband>Disband away team</improvedbots.command.awayteam.disband>
+  <improvedbots.command.awayteam.disband.description>Remove all crew members from the away team and restore their previous orders.</improvedbots.command.awayteam.disband.description>
+  <improvedbots.awayteam.badge.tooltip>Away team (click to leave)</improvedbots.awayteam.badge.tooltip>
+  <improvedbots.awayteam.settings.followdistance>Away Team Follow Distance</improvedbots.awayteam.settings.followdistance>
+  <improvedbots.awayteam.settings.followdistance.tooltip>Maximum distance (in meters) that away team members stay behind the leader while following.</improvedbots.awayteam.settings.followdistance.tooltip>
+  <improvedbots.awayteam.chat.joined>Joining the away team.</improvedbots.awayteam.chat.joined>
+  <improvedbots.awayteam.chat.left>Leaving the away team.</improvedbots.awayteam.chat.left>
+  <improvedbots.awayteam.chat.disbanded>Away team disbanded.</improvedbots.awayteam.chat.disbanded>
+  <improvedbots.settings.header.awayteam>Away Team</improvedbots.settings.header.awayteam>
 </infotexts>
